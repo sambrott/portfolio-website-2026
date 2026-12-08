@@ -117,6 +117,7 @@
         }
 
         .archive-hero p {
+            max-width: 600px;
             font-size: 14px;
             color: var(--text-muted);
             margin-top: 8px;
@@ -149,11 +150,8 @@
         }
 
         /* Grid: 6 columns, no gutter, items centered (after the reference archive). */
-        /* Grid: same margins as the rest of the site, hairlines between cells only
-           (after the reference archive). Lines are drawn per cell, so the
-           first-row/first-column selectors change with the column count. */
+        /* Grid: same margins as the rest of the site, 6 columns (after the reference archive). */
         .archive-grid {
-            --line: var(--text);
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 40px;
@@ -162,21 +160,15 @@
             gap: 0;
         }
 
-        .archive-grid > button {
-            border: 0;
-            border-top: 1px solid var(--line);
-            border-left: 1px solid var(--line);
-        }
-        .archive-grid > button:nth-child(-n+6) { border-top: 0; }
-        .archive-grid > button:nth-child(6n+1) { border-left: 0; }
 
         .archive-grid button {
             display: block;
+            border: 0;
             padding: 0;
             background: none;
             cursor: zoom-in;
             aspect-ratio: 1;
-            padding: 11%;
+            padding: 3%;
         }
 
         .archive-grid img {
@@ -410,10 +402,6 @@
         }
         @media (max-width: 1024px) {
             .archive-grid { grid-template-columns: repeat(4, 1fr); }
-            .archive-grid > button:nth-child(-n+6) { border-top: 1px solid var(--line); }
-            .archive-grid > button:nth-child(6n+1) { border-left: 1px solid var(--line); }
-            .archive-grid > button:nth-child(-n+4) { border-top: 0; }
-            .archive-grid > button:nth-child(4n+1) { border-left: 0; }
         }
         @media (max-width: 768px) {
             .header-content, .archive-hero { padding: 0 16px; }
@@ -424,10 +412,6 @@
             .archive-hero { flex-direction: column; align-items: flex-start; margin-bottom: 24px; }
             .archive-hero h1 { font-size: 28px; }
             .archive-grid { grid-template-columns: repeat(2, 1fr); padding: 0 16px; }
-            .archive-grid > button:nth-child(-n+4) { border-top: 1px solid var(--line); }
-            .archive-grid > button:nth-child(4n+1) { border-left: 1px solid var(--line); }
-            .archive-grid > button:nth-child(-n+2) { border-top: 0; }
-            .archive-grid > button:nth-child(2n+1) { border-left: 0; }
             .trail-bar { padding: 16px; }
             .lb-prev { left: 8px; }
             .lb-next { right: 8px; }
@@ -463,7 +447,7 @@
       <section class="archive-hero">
         <div>
           <h1>Color Transparency</h1>
-          <p>An archive of digitized 35mm film slides. <span id="slide-count"></span></p>
+          <p>An archive of digitized 35 mm slides collected from my grandfather's studio. Each image is a part of my family's story, and I've used the slides to make my own pieces of artwork.</p>
         </div>
         <div class="archive-controls" role="group" aria-label="View">
           <button class="mode-btn" id="mode-grid" aria-pressed="true">Grid</button>
@@ -549,7 +533,6 @@
         }
 
         /* Grid */
-        document.getElementById('slide-count').textContent = COUNT + ' slides.';
         const grid = document.getElementById('archive-grid');
         const frag = document.createDocumentFragment();
         IDS.forEach((n, i) => {
