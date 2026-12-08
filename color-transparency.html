@@ -149,22 +149,34 @@
         }
 
         /* Grid: 6 columns, no gutter, items centered (after the reference archive). */
+        /* Grid: same margins as the rest of the site, hairlines between cells only
+           (after the reference archive). Lines are drawn per cell, so the
+           first-row/first-column selectors change with the column count. */
         .archive-grid {
+            --line: var(--text);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
             display: grid;
             grid-template-columns: repeat(6, 1fr);
             gap: 0;
-            padding: 0 24px;
-            align-items: center;
         }
+
+        .archive-grid > button {
+            border: 0;
+            border-top: 1px solid var(--line);
+            border-left: 1px solid var(--line);
+        }
+        .archive-grid > button:nth-child(-n+6) { border-top: 0; }
+        .archive-grid > button:nth-child(6n+1) { border-left: 0; }
 
         .archive-grid button {
             display: block;
-            border: 0;
             padding: 0;
             background: none;
             cursor: zoom-in;
             aspect-ratio: 1;
-            padding: 3%;
+            padding: 11%;
         }
 
         .archive-grid img {
@@ -195,8 +207,8 @@
         .lightbox.active { display: flex; }
 
         .lightbox img {
-            max-width: 90vw;
-            max-height: 90vh;
+            width: min(90vw, 90vh);
+            height: min(90vw, 90vh);
             object-fit: contain;
             user-select: none;
         }
@@ -398,6 +410,10 @@
         }
         @media (max-width: 1024px) {
             .archive-grid { grid-template-columns: repeat(4, 1fr); }
+            .archive-grid > button:nth-child(-n+6) { border-top: 1px solid var(--line); }
+            .archive-grid > button:nth-child(6n+1) { border-left: 1px solid var(--line); }
+            .archive-grid > button:nth-child(-n+4) { border-top: 0; }
+            .archive-grid > button:nth-child(4n+1) { border-left: 0; }
         }
         @media (max-width: 768px) {
             .header-content, .archive-hero { padding: 0 16px; }
@@ -407,7 +423,11 @@
             main { padding-top: 80px; padding-bottom: 60px; }
             .archive-hero { flex-direction: column; align-items: flex-start; margin-bottom: 24px; }
             .archive-hero h1 { font-size: 28px; }
-            .archive-grid { grid-template-columns: repeat(2, 1fr); padding: 0 8px; }
+            .archive-grid { grid-template-columns: repeat(2, 1fr); padding: 0 16px; }
+            .archive-grid > button:nth-child(-n+4) { border-top: 1px solid var(--line); }
+            .archive-grid > button:nth-child(4n+1) { border-left: 1px solid var(--line); }
+            .archive-grid > button:nth-child(-n+2) { border-top: 0; }
+            .archive-grid > button:nth-child(2n+1) { border-left: 0; }
             .trail-bar { padding: 16px; }
             .lb-prev { left: 8px; }
             .lb-next { right: 8px; }
@@ -566,13 +586,18 @@
         function show(i) {
             current = wrap(i);
             const n = IDS[current];
-            lbImg.src = sm(n);
             lbImg.alt = 'Film slide ' + n;
             lbCounter.textContent = (current + 1) + ' / ' + COUNT;
-            const want = current;
             const hi = new Image();
-            hi.onload = () => { if (want === current) lbImg.src = hi.src; };
             hi.src = lg(n);
+            if (hi.complete) {
+                lbImg.src = hi.src;
+            } else {
+                // Not cached yet: show the small version in the same frame, then sharpen.
+                lbImg.src = sm(n);
+                const want = current;
+                hi.onload = () => { if (want === current) lbImg.src = hi.src; };
+            }
             // Warm the neighbours so arrowing through feels instant.
             [current + 1, current - 1].forEach((k) => { new Image().src = lg(IDS[wrap(k)]); });
         }
