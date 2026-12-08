@@ -55,7 +55,7 @@
       while (live.length > o.max) {
         const old = live.shift();
         old.classList.add('is-leaving');
-        setTimeout(() => old.remove(), 400);
+        setTimeout(() => old.remove(), 1000);
       }
     }
 
@@ -92,6 +92,20 @@
         points.forEach(([x, y]) => drop(x, y));
       },
       setActive(v) { active = v; last = null; },
+      // Touch screens have no cursor: drop slides on a timer instead, scattered
+      // around the centre so they stack over one another. Returns a stop function.
+      autoplay(every) {
+        every = every || 550;
+        let timer = null;
+        const tick = () => {
+          const w = el.clientWidth, h = el.clientHeight;
+          if (document.hidden || !w || !h) return; // skip while off screen or not laid out
+          drop(w * (0.5 + (Math.random() - 0.5) * 0.6), h * (0.5 + (Math.random() - 0.5) * 0.5));
+        };
+        tick();
+        timer = setInterval(tick, every);
+        return () => { clearInterval(timer); };
+      },
     };
   };
 })();
