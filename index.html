@@ -632,6 +632,41 @@
                 min-height: 200px;
             }
         }
+        /* Color Transparency banner: wordmark over a slide trail that follows the cursor */
+        .ct-stage {
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+        .ct-title {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(70%, 900px);
+            height: auto;
+            z-index: 100000;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.5));
+        }
+        .ct-stage .trail-slide {
+            position: absolute;
+            width: clamp(90px, 16vmin, 220px);
+            aspect-ratio: 1;
+            object-fit: contain;
+            transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+            pointer-events: none;
+            user-select: none;
+            animation: ct-in 0.25s ease-out;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .ct-stage .trail-slide.is-leaving {
+            opacity: 0;
+            transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.85);
+        }
+        @keyframes ct-in {
+            from { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.85); }
+            to   { opacity: 1; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1); }
+        }
     </style>
 </head>
 <body>
@@ -713,6 +748,11 @@
                     <source src="https://res.cloudinary.com/dz9d0grpe/video/upload/v1770054449/Wide_angle_3_sauce_vid_mpxzm1.mov" type="video/mp4" />
                 </video>
                 <span class="project-title">Hot Sauce</span>
+            </a>
+            <a href="color-transparency.html" class="project-card" id="ct-card" aria-label="Color Transparency">
+                <div class="project-image ct-stage" id="ct-stage">
+                    <img class="ct-title" src="archive/title.svg" alt="Color Transparency" />
+                </div>
             </a>
         </div>
     </main>
@@ -1002,6 +1042,27 @@
     else { timeStart=performance.now(); rafId=requestAnimationFrame(tickDesktop); }
   });
 })();
+    </script>
+    <script src="archive/trail.js"></script>
+    <script>
+        (function () {
+            const stage = document.getElementById('ct-stage');
+            if (!stage || !window.SlideTrail) return;
+            let trail = null;
+            const io = new IntersectionObserver((entries) => {
+                if (!entries[0].isIntersecting || trail) return;
+                io.disconnect();
+                trail = SlideTrail(stage, { max: 14, spacing: 70 });
+                // Opening composition: a gentle wave of slides across the banner.
+                const w = stage.clientWidth, h = stage.clientHeight, pts = [];
+                for (let i = 0; i < 14; i++) {
+                    const t = i / 13;
+                    pts.push([w * (0.06 + 0.88 * t), h * (0.5 + 0.28 * Math.sin(t * Math.PI * 2))]);
+                }
+                trail.seed(pts);
+            }, { rootMargin: '200px' });
+            io.observe(stage);
+        })();
     </script>
     <script src="portfolio-grain.js"></script>
 </body>

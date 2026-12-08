@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="favicon.ico" sizes="120x120" />
+    <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="portfolio-scrollbar.css" />
+    <link rel="stylesheet" href="portfolio-grain.css" />
+    <title>Color Transparency | sam.brott</title>
+    <meta property="og:title" content="sam.brott" />
+    <meta property="og:description" content="Portfolio of Sam Brott — branding, graphics, and web design." />
+    <meta property="og:image" content="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772868648/portfolio_thumbnail_enxqyt.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="sam.brott" />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772868648/portfolio_thumbnail_enxqyt.jpg" />
+    <style>
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --text-muted: #888;
+            --border: #222;
+            --card-bg: #111;
+        }
+
+        [data-theme="light"] {
+            --bg: #fff;
+            --text: #21211F;
+            --text-muted: #666;
+            --border: #e0e0e0;
+            --card-bg: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--bg);
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.6;
+        }
+
+
+        main {
+            padding-top: 100px;
+            padding-bottom: 80px;
+        }
+
+        .archive-hero {
+            max-width: 1200px;
+            margin: 0 auto 32px;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+        }
+
+        .archive-hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .archive-hero p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .archive-controls {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .mode-btn {
+            font: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 6px 16px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .mode-btn:hover { border-color: var(--text); }
+
+        .mode-btn[aria-pressed="true"] {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+        }
+
+        /* Grid: 6 columns, no gutter, items centered (after the reference archive). */
+        .archive-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0;
+            padding: 0 24px;
+            align-items: center;
+        }
+
+        .archive-grid button {
+            display: block;
+            border: 0;
+            padding: 0;
+            background: none;
+            cursor: zoom-in;
+            aspect-ratio: 1;
+            padding: 3%;
+        }
+
+        .archive-grid img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: opacity 0.4s ease, transform 0.25s ease;
+        }
+
+        .archive-grid img.loaded { opacity: 1; }
+        .archive-grid button:hover img { transform: scale(1.04); }
+        .archive-grid button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            user-select: none;
+        }
+
+        .lb-btn {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .lb-btn:hover { background: rgba(255, 255, 255, 0.15); }
+        .lb-close { top: 20px; right: 20px; }
+        .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+        .lb-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Trail mode: a blank screen that slides appear on as the cursor moves. */
+        .trail-stage {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1500;
+            background: var(--bg);
+            overflow: hidden;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .trail-stage.active { display: block; }
+
+        .trail-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100000;
+            pointer-events: none;
+        }
+
+        .trail-bar > * { pointer-events: auto; }
+
+        .trail-hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            color: var(--text-muted);
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .trail-stage.touched .trail-hint { opacity: 0; }
+
+        .trail-slide {
+            position: absolute;
+            width: clamp(140px, 22vmin, 300px);
+            aspect-ratio: 1;
+            object-fit: contain;
+            transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+            pointer-events: none;
+            user-select: none;
+            animation: slide-in 0.25s ease-out;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .trail-slide.is-leaving {
+            opacity: 0;
+            transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.85);
+        }
+
+        @keyframes slide-in {
+            from { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.85); }
+            to   { opacity: 1; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .trail-slide { animation: none; transition: none; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1001;
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text);
+            transition: opacity 0.3s ease;
+        }
+
+        .moon-icon { display: block; }
+        .sun-icon { display: none; }
+
+        [data-theme="light"] .moon-icon { display: none; }
+        [data-theme="light"] .sun-icon { display: block; }
+
+        /* Mobile menu button */
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1002;
+        }
+        .menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg);
+            z-index: 1001;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+        .mobile-nav.active { display: flex; }
+        .mobile-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 500;
+        }
+        .close-menu {
+            position: absolute;
+            top: 24px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 32px;
+            cursor: pointer;
+        }
+        @media (max-width: 1024px) {
+            .archive-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .header-content, .archive-hero { padding: 0 16px; }
+            header { padding: 16px 0; }
+            nav { display: none; }
+            .menu-btn { display: block; }
+            main { padding-top: 80px; padding-bottom: 60px; }
+            .archive-hero { flex-direction: column; align-items: flex-start; margin-bottom: 24px; }
+            .archive-hero h1 { font-size: 28px; }
+            .archive-grid { grid-template-columns: repeat(2, 1fr); padding: 0 8px; }
+            .trail-bar { padding: 16px; }
+            .lb-prev { left: 8px; }
+            .lb-next { right: 8px; }
+            .lb-close { top: 12px; right: 12px; }
+            .theme-toggle { bottom: 16px; right: 16px; width: 44px; height: 44px; }
+        }
+    </style>
+  </head>
+  <body>
+    <header id="main-header">
+        <div class="header-content">
+            <a href="index.html" class="logo">sam.brott</a>
+            <nav>
+                <a href="index.html">Work</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button class="menu-btn" onclick="openMobileNav()" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-nav" id="mobile-nav">
+        <button class="close-menu" onclick="closeMobileNav()" aria-label="Close menu">&times;</button>
+        <a href="index.html" onclick="closeMobileNav()">Work</a>
+        <a href="about.html" onclick="closeMobileNav()">About</a>
+        <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+    </div>
+
+    <main>
+      <section class="archive-hero">
+        <div>
+          <h1>Color Transparency</h1>
+          <p>An archive of digitized 35mm film slides. <span id="slide-count"></span></p>
+        </div>
+        <div class="archive-controls" role="group" aria-label="View">
+          <button class="mode-btn" id="mode-grid" aria-pressed="true">Grid</button>
+          <button class="mode-btn" id="mode-trail" aria-pressed="false">Trail</button>
+        </div>
+      </section>
+
+      <div class="archive-grid" id="archive-grid"></div>
+    </main>
+    <footer>sam.brott © All Rights Reserved.</footer>
+
+    <div class="trail-stage" id="trail-stage" aria-hidden="true">
+      <div class="trail-bar">
+        <a href="index.html" class="logo">sam.brott</a>
+        <button class="mode-btn" id="trail-exit">Grid</button>
+      </div>
+      <div class="trail-hint">Move your cursor</div>
+    </div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Slide viewer">
+      <img id="lb-img" alt="" />
+      <button class="lb-btn lb-close" id="lb-close" aria-label="Close">&times;</button>
+      <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">&lsaquo;</button>
+      <button class="lb-btn lb-next" id="lb-next" aria-label="Next">&rsaquo;</button>
+      <div class="lb-counter" id="lb-counter"></div>
+    </div>
+
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="moon-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="5" fill="#000"/>
+            <line x1="12" y1="1" x2="12" y2="3" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="21" x2="12" y2="23" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="1" y1="12" x2="3" y2="12" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="21" y1="12" x2="23" y2="12" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <script src="archive/trail.js"></script>
+    <script>
+        const COUNT = 205;
+        const pad = (n) => String(n).padStart(3, '0');
+        const sm = (n) => 'archive/sm/' + pad(n) + '.webp';
+        const lg = (n) => 'archive/lg/' + pad(n) + '.webp';
+
+        /* Theme (shared with the rest of the portfolio) */
+        function toggleTheme() {
+            const html = document.documentElement;
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        }
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+
+        /* Header hides on scroll down */
+        let lastScrollTop = 0;
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            const st = window.pageYOffset;
+            if (st > 100) header.classList.toggle('hidden', st > lastScrollTop);
+            else header.classList.remove('hidden');
+            lastScrollTop = st <= 0 ? 0 : st;
+        }, { passive: true });
+
+        function openMobileNav() {
+            document.getElementById('mobile-nav').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileNav() {
+            document.getElementById('mobile-nav').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        /* Grid */
+        document.getElementById('slide-count').textContent = COUNT + ' slides.';
+        const grid = document.getElementById('archive-grid');
+        const frag = document.createDocumentFragment();
+        for (let n = 1; n <= COUNT; n++) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Open slide ' + n);
+            b.dataset.n = n;
+            const img = document.createElement('img');
+            img.src = sm(n);
+            img.alt = 'Film slide ' + n;
+            img.width = 640;
+            img.height = 640;
+            img.loading = n <= 24 ? 'eager' : 'lazy';
+            img.decoding = 'async';
+            img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+            b.appendChild(img);
+            frag.appendChild(b);
+        }
+        grid.appendChild(frag);
+        grid.querySelectorAll('img').forEach((img) => { if (img.complete) img.classList.add('loaded'); });
+        grid.addEventListener('click', (e) => {
+            const b = e.target.closest('button[data-n]');
+            if (b) openLightbox(+b.dataset.n);
+        });
+
+        /* Lightbox: show the small image at once, swap in the large one when it arrives */
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lb-img');
+        const lbCounter = document.getElementById('lb-counter');
+        let current = 1;
+        let opener = null;
+
+        function show(n) {
+            current = ((n - 1 + COUNT) % COUNT) + 1;
+            lbImg.src = sm(current);
+            lbImg.alt = 'Film slide ' + current;
+            lbCounter.textContent = current + ' / ' + COUNT;
+            const want = current;
+            const hi = new Image();
+            hi.onload = () => { if (want === current) lbImg.src = hi.src; };
+            hi.src = lg(current);
+            // Warm the neighbours so arrowing through feels instant.
+            [current + 1, current - 1].forEach((k) => { new Image().src = lg(((k - 1 + COUNT) % COUNT) + 1); });
+        }
+        function openLightbox(n) {
+            opener = document.activeElement;
+            show(n);
+            lb.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('lb-close').focus();
+        }
+        function closeLightbox() {
+            lb.classList.remove('active');
+            document.body.style.overflow = '';
+            if (opener) opener.focus();
+        }
+        document.getElementById('lb-close').onclick = closeLightbox;
+        document.getElementById('lb-prev').onclick = (e) => { e.stopPropagation(); show(current - 1); };
+        document.getElementById('lb-next').onclick = (e) => { e.stopPropagation(); show(current + 1); };
+        lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbImg) closeLightbox(); });
+
+        /* Trail mode */
+        const stage = document.getElementById('trail-stage');
+        const trail = SlideTrail(stage, { count: COUNT, max: 14 });
+        const btnGrid = document.getElementById('mode-grid');
+        const btnTrail = document.getElementById('mode-trail');
+
+        function setMode(mode) {
+            const on = mode === 'trail';
+            stage.classList.toggle('active', on);
+            stage.setAttribute('aria-hidden', String(!on));
+            btnTrail.setAttribute('aria-pressed', String(on));
+            btnGrid.setAttribute('aria-pressed', String(!on));
+            document.body.style.overflow = on ? 'hidden' : '';
+            if (!on) { trail.clear(); stage.classList.remove('touched'); btnTrail.focus(); }
+            else document.getElementById('trail-exit').focus();
+        }
+        btnTrail.onclick = () => setMode('trail');
+        btnGrid.onclick = () => setMode('grid');
+        document.getElementById('trail-exit').onclick = () => setMode('grid');
+        stage.addEventListener('pointermove', () => stage.classList.add('touched'));
+
+        document.addEventListener('keydown', (e) => {
+            if (lb.classList.contains('active')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') show(current - 1);
+                if (e.key === 'ArrowRight') show(current + 1);
+            } else if (stage.classList.contains('active') && e.key === 'Escape') {
+                setMode('grid');
+            }
+        });
+    </script>
+    <script src="portfolio-grain.js"></script>
+  </body>
+</html>
