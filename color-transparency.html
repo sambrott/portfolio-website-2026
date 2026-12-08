@@ -129,6 +129,31 @@
             flex-shrink: 0;
         }
 
+        .trail-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            transition: transform 0.3s ease, border-color 0.2s;
+        }
+
+        .trail-btn:hover { transform: scale(1.1); border-color: var(--text); }
+
+        .trail-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--text);
+            stroke: var(--text);
+            stroke-width: 1.5;
+            stroke-linejoin: round;
+        }
+
         .mode-btn {
             font: inherit;
             font-size: 14px;
@@ -449,9 +474,12 @@
           <h1>Color Transparency</h1>
           <p>An archive of digitized 35 mm slides collected from my grandfather's studio. Each image is a part of my family's story, and I've used the slides to make my own pieces of artwork.</p>
         </div>
-        <div class="archive-controls" role="group" aria-label="View">
-          <button class="mode-btn" id="mode-grid" aria-pressed="true">Grid</button>
-          <button class="mode-btn" id="mode-trail" aria-pressed="false">Trail</button>
+        <div class="archive-controls">
+          <button class="trail-btn" id="mode-trail" aria-label="Trail mode" title="Trail mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3v15.5l4.2-4 2.8 6.3 2.4-1.1-2.8-6.2H18.5z" />
+            </svg>
+          </button>
         </div>
       </section>
 
@@ -604,21 +632,17 @@
         /* Trail mode */
         const stage = document.getElementById('trail-stage');
         const trail = SlideTrail(stage, { ids: IDS, max: 14 });
-        const btnGrid = document.getElementById('mode-grid');
         const btnTrail = document.getElementById('mode-trail');
 
         function setMode(mode) {
             const on = mode === 'trail';
             stage.classList.toggle('active', on);
             stage.setAttribute('aria-hidden', String(!on));
-            btnTrail.setAttribute('aria-pressed', String(on));
-            btnGrid.setAttribute('aria-pressed', String(!on));
             document.body.style.overflow = on ? 'hidden' : '';
             if (!on) { trail.clear(); stage.classList.remove('touched'); btnTrail.focus(); }
             else document.getElementById('trail-exit').focus();
         }
         btnTrail.onclick = () => setMode('trail');
-        btnGrid.onclick = () => setMode('grid');
         document.getElementById('trail-exit').onclick = () => setMode('grid');
         stage.addEventListener('pointermove', () => stage.classList.add('touched'));
 
