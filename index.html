@@ -659,6 +659,12 @@
             animation: ct-in 0.25s ease-out;
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
+        .ct-stage.trail-auto .trail-slide {
+            animation-duration: 0.7s;
+            animation-timing-function: ease-in-out;
+            transition-duration: 0.9s;
+            transition-timing-function: ease-in-out;
+        }
         .ct-stage .trail-slide.is-leaving {
             opacity: 0;
             transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.85);
@@ -1063,7 +1069,14 @@
                     const t = i / 13;
                     pts.push([w * (0.06 + 0.88 * t), h * (0.5 + 0.28 * Math.sin(t * Math.PI * 2))]);
                 }
-                trail.seed(pts);
+                if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+                    // Touch: no cursor to follow, so the banner plays on its own.
+                    stage.classList.add('trail-auto');
+                    trail.setActive(false);
+                    trail.autoplay(650);
+                } else {
+                    trail.seed(pts);
+                }
             }, { rootMargin: '200px' });
             io.observe(stage);
         })();

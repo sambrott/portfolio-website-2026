@@ -316,6 +316,14 @@
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
+        /* Autoplay (touch screens): slower, softer cross-fade. */
+        .trail-auto .trail-slide {
+            animation-duration: 0.7s;
+            animation-timing-function: ease-in-out;
+            transition-duration: 0.9s;
+            transition-timing-function: ease-in-out;
+        }
+
         .trail-slide.is-leaving {
             opacity: 0;
             transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.85);
@@ -634,13 +642,24 @@
         const trail = SlideTrail(stage, { ids: IDS, max: 14 });
         const btnTrail = document.getElementById('mode-trail');
 
+        const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        let stopAuto = null;
+        if (isTouch) {
+            stage.classList.add('trail-auto', 'touched');
+            trail.setActive(false);
+        }
+
         function setMode(mode) {
             const on = mode === 'trail';
+            if (isTouch && !on && stopAuto) { stopAuto(); stopAuto = null; }
             stage.classList.toggle('active', on);
             stage.setAttribute('aria-hidden', String(!on));
             document.body.style.overflow = on ? 'hidden' : '';
             if (!on) { trail.clear(); stage.classList.remove('touched'); btnTrail.focus(); }
-            else document.getElementById('trail-exit').focus();
+            else {
+                document.getElementById('trail-exit').focus();
+                if (isTouch && !stopAuto) stopAuto = trail.autoplay(550); // start once the stage is visible
+            }
         }
         btnTrail.onclick = () => setMode('trail');
         document.getElementById('trail-exit').onclick = () => setMode('grid');
