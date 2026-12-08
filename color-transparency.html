@@ -490,7 +490,12 @@
 
     <script src="archive/trail.js"></script>
     <script>
-        const COUNT = 205;
+        // Graphic surgical slides, hidden for now. To restore one, take its number out
+        // of this list and regenerate its images in archive/sm and archive/lg.
+        const HIDDEN = new Set([46, 47, 48, 50, 51, 52, 54, 55, 56, 57, 58, 59,
+                                62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 112]);
+        const IDS = Array.from({ length: 205 }, (_, i) => i + 1).filter((n) => !HIDDEN.has(n));
+        const COUNT = IDS.length;
         const pad = (n) => String(n).padStart(3, '0');
         const sm = (n) => 'archive/sm/' + pad(n) + '.webp';
         const lg = (n) => 'archive/lg/' + pad(n) + '.webp';
@@ -527,47 +532,49 @@
         document.getElementById('slide-count').textContent = COUNT + ' slides.';
         const grid = document.getElementById('archive-grid');
         const frag = document.createDocumentFragment();
-        for (let n = 1; n <= COUNT; n++) {
+        IDS.forEach((n, i) => {
             const b = document.createElement('button');
             b.type = 'button';
             b.setAttribute('aria-label', 'Open slide ' + n);
-            b.dataset.n = n;
+            b.dataset.i = i;
             const img = document.createElement('img');
             img.src = sm(n);
             img.alt = 'Film slide ' + n;
             img.width = 640;
             img.height = 640;
-            img.loading = n <= 24 ? 'eager' : 'lazy';
+            img.loading = i < 24 ? 'eager' : 'lazy';
             img.decoding = 'async';
             img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
             b.appendChild(img);
             frag.appendChild(b);
-        }
+        });
         grid.appendChild(frag);
         grid.querySelectorAll('img').forEach((img) => { if (img.complete) img.classList.add('loaded'); });
         grid.addEventListener('click', (e) => {
-            const b = e.target.closest('button[data-n]');
-            if (b) openLightbox(+b.dataset.n);
+            const b = e.target.closest('button[data-i]');
+            if (b) openLightbox(+b.dataset.i);
         });
 
         /* Lightbox: show the small image at once, swap in the large one when it arrives */
         const lb = document.getElementById('lightbox');
         const lbImg = document.getElementById('lb-img');
         const lbCounter = document.getElementById('lb-counter');
-        let current = 1;
+        let current = 0; // index into IDS
         let opener = null;
 
-        function show(n) {
-            current = ((n - 1 + COUNT) % COUNT) + 1;
-            lbImg.src = sm(current);
-            lbImg.alt = 'Film slide ' + current;
-            lbCounter.textContent = current + ' / ' + COUNT;
+        const wrap = (i) => ((i % COUNT) + COUNT) % COUNT;
+        function show(i) {
+            current = wrap(i);
+            const n = IDS[current];
+            lbImg.src = sm(n);
+            lbImg.alt = 'Film slide ' + n;
+            lbCounter.textContent = (current + 1) + ' / ' + COUNT;
             const want = current;
             const hi = new Image();
             hi.onload = () => { if (want === current) lbImg.src = hi.src; };
-            hi.src = lg(current);
+            hi.src = lg(n);
             // Warm the neighbours so arrowing through feels instant.
-            [current + 1, current - 1].forEach((k) => { new Image().src = lg(((k - 1 + COUNT) % COUNT) + 1); });
+            [current + 1, current - 1].forEach((k) => { new Image().src = lg(IDS[wrap(k)]); });
         }
         function openLightbox(n) {
             opener = document.activeElement;
@@ -588,7 +595,7 @@
 
         /* Trail mode */
         const stage = document.getElementById('trail-stage');
-        const trail = SlideTrail(stage, { count: COUNT, max: 14 });
+        const trail = SlideTrail(stage, { ids: IDS, max: 14 });
         const btnGrid = document.getElementById('mode-grid');
         const btnTrail = document.getElementById('mode-trail');
 

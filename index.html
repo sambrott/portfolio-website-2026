@@ -1052,7 +1052,11 @@
             const io = new IntersectionObserver((entries) => {
                 if (!entries[0].isIntersecting || trail) return;
                 io.disconnect();
-                trail = SlideTrail(stage, { max: 14, spacing: 70 });
+                // Same hidden list as color-transparency.html.
+                const hidden = new Set([46, 47, 48, 50, 51, 52, 54, 55, 56, 57, 58, 59,
+                                        62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 112]);
+                const ids = Array.from({ length: 205 }, (_, i) => i + 1).filter((n) => !hidden.has(n));
+                trail = SlideTrail(stage, { ids, max: 14, spacing: 70 });
                 // Opening composition: a gentle wave of slides across the banner.
                 const w = stage.clientWidth, h = stage.clientHeight, pts = [];
                 for (let i = 0; i < 14; i++) {

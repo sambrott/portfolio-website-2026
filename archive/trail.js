@@ -18,7 +18,7 @@
       className: 'trail-slide',
     }, opts || {});
 
-    const order = shuffle(Array.from({ length: o.count }, (_, i) => i + 1));
+    const order = shuffle(o.ids ? o.ids.slice() : Array.from({ length: o.count }, (_, i) => i + 1));
     let cursor = 0;
     let z = 1;
     let last = null;
