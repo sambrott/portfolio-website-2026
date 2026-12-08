@@ -53,3 +53,9 @@ body > * {
   display: block;
   opacity: var(--grain-opacity, 0.2);
 }
+
+/* Grain shows in light mode only. */
+[data-theme="dark"] .grain-layer,
+[data-theme="dark"] .grain-header-layer {
+  display: none;
+}

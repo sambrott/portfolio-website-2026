@@ -109,8 +109,9 @@
     }
   }
 
+  // Grain is a light-mode effect only; dark mode skips painting entirely.
   function animate() {
-    paintNoise();
+    if (getTheme() === "light") paintNoise();
     requestAnimationFrame(animate);
   }
 
