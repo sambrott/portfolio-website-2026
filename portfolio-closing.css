@@ -43,6 +43,12 @@
   display: block;
 }
 
+.closing-contact {          /* same line as the one above About, full width of the block */
+  margin: 0 -40px;
+  padding: 60px 40px 0;
+  border-top: 1px solid var(--border);
+}
+
 .closing-links {
   display: flex;
   flex-wrap: wrap;
@@ -76,7 +82,8 @@
 }
 
 @media (max-width: 768px) {
-  .closing { margin-top: 60px; padding: 40px 16px 0; gap: 80px; }   /* gap: About to Contact */
+  .closing { margin-top: 60px; padding: 40px 16px 0; gap: 60px; }
+  .closing-contact { margin: 0 -16px; padding: 40px 16px 0; }   /* 60px above the line, 40px below, as above About */
   .closing h2 { font-size: 28px; }
   .closing p { font-size: 17px; }
   .closing-about { grid-template-columns: 1fr; gap: 24px; }
