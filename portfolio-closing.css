@@ -76,7 +76,7 @@
 }
 
 @media (max-width: 768px) {
-  .closing { margin-top: 60px; padding: 40px 16px 0; gap: 40px; }
+  .closing { margin-top: 60px; padding: 40px 16px 0; gap: 80px; }   /* gap: About to Contact */
   .closing h2 { font-size: 28px; }
   .closing p { font-size: 17px; }
   .closing-about { grid-template-columns: 1fr; gap: 24px; }
