@@ -14,8 +14,7 @@
       <div>
         <h2>About</h2>
         <p>Hey, I’m Sam, a designer based in Knoxville, Tennessee. I specialize in branding, vibrant graphics, and learning any new skill I need to get the job done.</p>
-        <p>I work in print, digital, and web design.</p>
-        <p>With me, you’ll get a Swiss Army knife who can design it, build it, and make it work.</p>
+        <p>I work in print, digital, and web design. With me, you’ll get a Swiss Army knife who can design it, build it, and make it work.</p>
       </div>
     </div>
     <div class="closing-contact">

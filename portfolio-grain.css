@@ -1,3 +1,6 @@
+/* iPhone Safari enlarges long paragraphs by itself; keep the sizes set in the CSS */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
 /* Animated grain layer placed behind all content. */
 :root {
   --grain-strength: 1;

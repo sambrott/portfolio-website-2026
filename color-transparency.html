@@ -191,7 +191,7 @@
         .stack > img, .stack > video { height: 100%; object-fit: cover; }
         .two-col, .four-col { display: grid; gap: 16px; }
         /* Copy over one square that fades from slide to vector; together as tall as the 3:4 video */
-        .process-row { display: grid; grid-template-columns: 595fr 509fr; gap: 16px; margin-top: 36px; }
+        .process-row { display: grid; grid-template-columns: 595fr 509fr; gap: 16px; }
         .process-side { display: flex; flex-direction: column; justify-content: flex-end; gap: 24px; }
         .process-fade { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 4px; }
         .process-fade img { position: absolute; inset: 0; height: 100%; object-fit: contain; }
@@ -389,7 +389,7 @@
             cursor: zoom-out;
         }
         .lightbox.active { display: flex; }
-        .lightbox img {
+        .lightbox > img {
             max-width: 90vw;
             max-height: 90vh;
             width: auto;
@@ -398,7 +398,9 @@
             border-radius: 4px;
             user-select: none;
         }
-        .lightbox.square img { width: min(90vw, 90vh); height: min(90vw, 90vh); }
+        .lightbox > img[hidden] { display: none; }
+        .lightbox .tilt-crop { width: min(90vw, 90vh * var(--shape)); aspect-ratio: var(--shape); cursor: zoom-out; }   /* same angle and crop as on the page */
+        .lightbox.square > img { width: min(90vw, 90vh); height: min(90vw, 90vh); }
         .lb-btn, .trail-close {
             position: absolute;
             width: 40px;
@@ -697,7 +699,7 @@
           <div class="split fade-in" style="--cols: 664fr 715fr;">
             <img src="projects/color-transparency/collage-poster.webp" alt="Collage poster" loading="lazy" width="1381" height="1800" />
             <div class="stack">
-              <div class="tilt-crop tilt-crop--collage" style="--f: 378.7; --ar: 707 / 378.7;" data-full="projects/color-transparency/collage-poster-full.webp">
+              <div class="tilt-crop tilt-crop--collage" style="--f: 378.7; --ar: 707 / 378.7;">
                 <img src="projects/color-transparency/collage-poster-full.webp" alt="Collage poster detail" loading="lazy" width="3141" height="4096" srcset="projects/color-transparency/collage-poster-full-sm.webp 1200w, projects/color-transparency/collage-poster-full.webp 3141w" sizes="(max-width: 768px) 100vw, 1120px" />
               </div>
               <img src="projects/color-transparency/collage-mockup.webp" alt="Collage poster mockups" loading="lazy" style="--f: 476.7;" width="1430" height="954" srcset="projects/color-transparency/collage-mockup-sm.webp 1200w, projects/color-transparency/collage-mockup.webp 1430w" sizes="(max-width: 768px) 100vw, 1120px" />
@@ -712,7 +714,7 @@
           <div class="split fade-in" style="--cols: 669fr 730fr;">
             <img src="projects/color-transparency/poster-final.webp" alt="Color Transparency poster" loading="lazy" width="1350" height="1800" />
             <div class="stack">
-              <div class="tilt-crop tilt-crop--poster" style="--f: 390.6; --ar: 730 / 390.6;" data-full="projects/color-transparency/poster-detail.webp">
+              <div class="tilt-crop tilt-crop--poster" style="--f: 390.6; --ar: 730 / 390.6;">
                 <img src="projects/color-transparency/poster-detail.webp" alt="Poster detail" loading="lazy" width="2473" height="1323" srcset="projects/color-transparency/poster-detail-sm.webp 1200w, projects/color-transparency/poster-detail.webp 2473w" sizes="(max-width: 768px) 100vw, 1120px" />
               </div>
               <img src="projects/color-transparency/poster-mockup.webp" alt="Poster on a concrete wall" loading="lazy" style="--f: 487;" width="1800" height="1200" srcset="projects/color-transparency/poster-mockup-sm.webp 1200w, projects/color-transparency/poster-mockup.webp 1800w" sizes="(max-width: 768px) 100vw, 1120px" />
@@ -984,7 +986,19 @@
             current = wrap(i);
             const it = items[current];
             lbImg.alt = it.alt;
+            const old = lb.querySelector('.tilt-crop');
+            if (old) old.remove();
+            lbImg.hidden = !!it.crop;
             lbCounter.textContent = (current + 1) + ' / ' + items.length;
+            if (it.crop) {                                  // angled detail: a larger copy of its frame
+                const box = it.crop.getBoundingClientRect(), copy = it.crop.cloneNode(true), pic = copy.querySelector('img');
+                copy.removeAttribute('style');
+                copy.style.setProperty('--shape', box.width / box.height);
+                pic.removeAttribute('srcset');
+                pic.loading = 'eager';
+                lb.prepend(copy);
+                return;
+            }
             if (!it.hi) { lbImg.src = it.src; return; }
             const hi = new Image();
             hi.src = it.hi;
@@ -1013,15 +1027,15 @@
         document.getElementById('lb-close').onclick = closeLightbox;
         document.getElementById('lb-prev').onclick = (e) => { e.stopPropagation(); show(current - 1); };
         document.getElementById('lb-next').onclick = (e) => { e.stopPropagation(); show(current + 1); };
-        lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbImg) closeLightbox(); });
+        lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbImg || e.target.closest('.tilt-crop')) closeLightbox(); });
 
-        // Project images in page order; tilt crops open the whole artwork; marquee copies skipped.
+        // Project images in page order; angled details open at the same angle; marquee copies skipped.
         const projectView = document.getElementById('project-view');
         const projectEls = Array.from(projectView.querySelectorAll('.content img, .tilt-crop'))
             .filter((el) => !el.closest('.tilt-crop') || el.classList.contains('tilt-crop'))
             .filter((el) => !el.dataset.dup && !el.hasAttribute('data-no-lightbox'));
         const projectItems = projectEls.map((el) => el.classList.contains('tilt-crop')
-            ? { src: el.dataset.full, alt: el.querySelector('img').alt }
+            ? { crop: el, alt: el.querySelector('img').alt }
             : { src: el.currentSrc || el.src, alt: el.alt });
         projectView.addEventListener('click', (e) => {
             let el = e.target.closest('.tilt-crop') || e.target.closest('.content img');
