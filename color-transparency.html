@@ -188,6 +188,13 @@
         .stack > * { flex: var(--f, 1) 1 0; min-height: 0; }
         .stack > img, .stack > video { height: 100%; object-fit: cover; }
         .two-col, .four-col { display: grid; gap: 16px; }
+        /* Large 3:4 video; the two squares centre on it, the copy sits directly above them */
+        .process-row { display: grid; grid-template-columns: 604fr 500fr; gap: 16px; margin-top: 36px; }
+        .process-side { display: grid; grid-template-rows: 1fr auto 1fr; row-gap: 24px; }
+        .process-side .copy { align-self: end; }
+        .process-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .process-pair img { aspect-ratio: 1; object-fit: contain; }
+        .process-row > video { aspect-ratio: 3 / 4; object-fit: cover; }
         .two-col { grid-template-columns: repeat(2, 1fr); }
         .four-col { grid-template-columns: repeat(4, 1fr); }
         .two-col > img, .four-col > img { height: 100%; object-fit: cover; }
@@ -302,7 +309,7 @@
             width: max-content;
             animation: marquee 50s linear infinite;
         }
-        .marquee:hover .marquee-track { animation-play-state: paused; }
+        @media (hover: hover) { .marquee:hover .marquee-track { animation-play-state: paused; } }   /* a tap must not stop it on phones */
         .marquee-track img {
             width: 456px;
             aspect-ratio: 3 / 4;
@@ -479,8 +486,6 @@
 
         @media (prefers-reduced-motion: reduce) {
             .trail-slide { animation: none; transition: none; }
-            .marquee { overflow-x: auto; }
-            .marquee-track { animation: none; }
         }
 
         .theme-toggle {
@@ -559,7 +564,9 @@
             nav { display: none; }
             .menu-btn { display: block; }
             main { padding-top: 80px; padding-bottom: 60px; }
-            .hero { margin-bottom: 24px; align-items: flex-start; }
+            .hero { display: block; position: relative; margin-bottom: 24px; }
+            .hero h1 { padding-right: 96px; }            /* room for the archive buttons; the copy runs full width */
+            .view-controls { position: absolute; top: -6px; right: 16px; }
             .hero h1 { font-size: 28px; }
             .hero p { font-size: 17px; }
             .content { gap: 16px; }
@@ -569,7 +576,12 @@
             .split, .two-col { grid-template-columns: 1fr; gap: 12px; }
             .four-col { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .stack { contain: none; gap: 12px; }
+            .process-row { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+            .process-side { grid-template-rows: auto auto; row-gap: 16px; }
+            .process-pair { gap: 12px; }
             .stack > * { flex: none; }
+            /* stacked rows: natural heights, or items spill over the next section */
+            .split > img, .split > video, .stack > img, .stack > video, .two-col > img, .four-col > img { height: auto; }
             .stack > .tilt-crop, .split > .tilt-crop { aspect-ratio: var(--ar); }
             .stack > .media-missing { aspect-ratio: var(--ar, 1); }
             .marquee-track img { width: 60vw; margin-right: 12px; }
@@ -646,12 +658,12 @@
               <p>Through film photography, my grandfather documented the lives of his family, his career as a cardiothoracic surgeon and as an artist, preserving hundreds of memories as film slides.</p>
               <p>I digitized these slides and adapted them into various mediums including posters, books, and animations. These works retell old stories that otherwise would have been lost to time.</p>
             </div>
-            <img src="projects/color-transparency/story-slide.webp" alt="A family photo mounted in a 35 mm film slide" loading="lazy" />
+            <img src="projects/color-transparency/story-slide.webp" alt="A family photo mounted in a 35 mm film slide" loading="lazy" width="912" height="910" />
           </div>
 
           <!-- Figma "for color transparency": scanning setup beside the slide sequence (animated WebP, transparent) -->
           <div class="split fade-in" style="--cols: 1.3333fr 1.0077fr;">
-            <img src="projects/color-transparency/slide-scanning-setup.webp" alt="Camera on a light box, photographing film slides" width="1800" height="1350" loading="lazy" />
+            <img src="projects/color-transparency/slide-scanning-setup.webp" alt="Camera on a light box, photographing film slides" width="1800" height="1350" loading="lazy" srcset="projects/color-transparency/slide-scanning-setup-sm.webp 1200w, projects/color-transparency/slide-scanning-setup.webp 1800w" sizes="(max-width: 768px) 100vw, 1120px" />
             <img src="projects/color-transparency/slides-sequence.webp?v=2" alt="Sequence of digitized family film slides" width="782" height="776" loading="lazy" style="object-fit: contain; object-position: right center; border-radius: 0;" />
           </div>
 
@@ -661,7 +673,7 @@
             <p>A presentation of my research on film transparency and the story of how all of its content was collected and adapted into its final forms.</p>
           </div>
           <button type="button" class="video-soon fade-in" id="video-soon" aria-label="Color Transparency video, coming soon">
-            <img src="projects/color-transparency/video-thumbnail.webp" alt="" loading="lazy" data-no-lightbox />
+            <img src="projects/color-transparency/video-thumbnail.webp" alt="" loading="lazy" data-no-lightbox width="2400" height="1356" srcset="projects/color-transparency/video-thumbnail-sm.webp 1200w, projects/color-transparency/video-thumbnail.webp 2400w" sizes="(max-width: 768px) 100vw, 1120px" />
             <span class="soon-glass" aria-live="polite">Video coming soon</span>
           </button>
 
@@ -671,12 +683,12 @@
             <p>This large-scale poster uses a portrait of my grandfather overlayed in a blur over a grid of the many images that he captured and stored. By taking a close look you can get lost in the stories it contains.</p>
           </div>
           <div class="split fade-in" style="--cols: 664fr 715fr;">
-            <img src="projects/color-transparency/collage-poster.webp" alt="Collage poster" loading="lazy" />
+            <img src="projects/color-transparency/collage-poster.webp" alt="Collage poster" loading="lazy" width="1381" height="1800" />
             <div class="stack">
               <div class="tilt-crop tilt-crop--collage" style="--f: 378.7; --ar: 707 / 378.7;" data-full="projects/color-transparency/collage-poster-full.webp">
-                <img src="projects/color-transparency/collage-poster-full.webp" alt="Collage poster detail" loading="lazy" />
+                <img src="projects/color-transparency/collage-poster-full.webp" alt="Collage poster detail" loading="lazy" width="3141" height="4096" srcset="projects/color-transparency/collage-poster-full-sm.webp 1200w, projects/color-transparency/collage-poster-full.webp 3141w" sizes="(max-width: 768px) 100vw, 1120px" />
               </div>
-              <img src="projects/color-transparency/collage-mockup.webp" alt="Collage poster mockups" loading="lazy" style="--f: 476.7;" />
+              <img src="projects/color-transparency/collage-mockup.webp" alt="Collage poster mockups" loading="lazy" style="--f: 476.7;" width="1430" height="954" srcset="projects/color-transparency/collage-mockup-sm.webp 1200w, projects/color-transparency/collage-mockup.webp 1430w" sizes="(max-width: 768px) 100vw, 1120px" />
             </div>
           </div>
 
@@ -686,31 +698,46 @@
             <p>These are the product of printing images out on transparent film and scanning them stacked on top of one another inside of a photo scanner. The color blending happens naturally through the overlap.</p>
           </div>
           <div class="split fade-in" style="--cols: 669fr 730fr;">
-            <img src="projects/color-transparency/poster-final.webp" alt="Color Transparency poster" loading="lazy" />
+            <img src="projects/color-transparency/poster-final.webp" alt="Color Transparency poster" loading="lazy" width="1350" height="1800" />
             <div class="stack">
               <div class="tilt-crop tilt-crop--poster" style="--f: 390.6; --ar: 730 / 390.6;" data-full="projects/color-transparency/poster-detail.webp">
-                <img src="projects/color-transparency/poster-detail.webp" alt="Poster detail" loading="lazy" />
+                <img src="projects/color-transparency/poster-detail.webp" alt="Poster detail" loading="lazy" width="2473" height="1323" srcset="projects/color-transparency/poster-detail-sm.webp 1200w, projects/color-transparency/poster-detail.webp 2473w" sizes="(max-width: 768px) 100vw, 1120px" />
               </div>
-              <img src="projects/color-transparency/poster-mockup.webp" alt="Poster on a concrete wall" loading="lazy" style="--f: 487;" />
+              <img src="projects/color-transparency/poster-mockup.webp" alt="Poster on a concrete wall" loading="lazy" style="--f: 487;" width="1800" height="1200" srcset="projects/color-transparency/poster-mockup-sm.webp 1200w, projects/color-transparency/poster-mockup.webp 1800w" sizes="(max-width: 768px) 100vw, 1120px" />
             </div>
           </div>
-          <img class="fade-in" src="projects/color-transparency/poster-series-wall.webp" alt="Poster series pasted on a wall" loading="lazy" />
+          <!-- Figma "for color transparency 2": copy over slide and vector, beside the print on film -->
+          <div class="process-row fade-in">
+            <div class="process-side">
+              <div class="copy">
+                <p>I was able to take photos from the slides and vectorize them. I then printed these out on transparent film paper.</p>
+              </div>
+              <div class="process-pair">
+                <img src="projects/color-transparency/vector-slide.webp" alt="Film slide of a golden retriever in the snow" width="1074" height="1075" loading="lazy" />
+                <img src="projects/color-transparency/vector-dog.svg" alt="The dog from the slide as a pink vector drawing" width="800" height="800" loading="lazy" />
+              </div>
+            </div>
+            <video muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/vector-film-poster.webp">
+              <source src="projects/color-transparency/vector-film.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <img class="fade-in" src="projects/color-transparency/poster-series-wall.webp" alt="Poster series pasted on a wall" loading="lazy" width="2400" height="1761" srcset="projects/color-transparency/poster-series-wall-sm.webp 1200w, projects/color-transparency/poster-series-wall.webp 2400w" sizes="(max-width: 768px) 100vw, 1120px" />
           <div class="marquee fade-in" id="poster-marquee" aria-label="Poster series">
             <div class="marquee-track" id="marquee-track">
-              <img src="projects/color-transparency/poster-series-01.webp" alt="Poster series 1" loading="lazy" />
-              <img src="projects/color-transparency/poster-series-02.webp" alt="Poster series 2" loading="lazy" />
-              <img src="projects/color-transparency/poster-series-03.webp" alt="Poster series 3" loading="lazy" />
-              <img src="projects/color-transparency/poster-series-04.webp" alt="Poster series 4" loading="lazy" />
-              <img src="projects/color-transparency/poster-series-05.webp" alt="Poster series 5" loading="lazy" />
-              <img src="projects/color-transparency/poster-series-06.webp" alt="Poster series 6" loading="lazy" />
-              <img src="projects/color-transparency/poster-series-07.webp" alt="Poster series 7" loading="lazy" />
-              <img src="projects/color-transparency/poster-series-08.webp" alt="Poster series 8" loading="lazy" />
-              <img src="projects/color-transparency/poster-series-09.webp" alt="Poster series 9" loading="lazy" />
-              <img src="projects/color-transparency/poster-series-10.webp" alt="Poster series 10" loading="lazy" />
-              <img src="projects/color-transparency/poster-series-11.webp" alt="Poster series 11" loading="lazy" />
+              <img src="projects/color-transparency/poster-series-01.webp" alt="Poster series 1" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/poster-series-02.webp" alt="Poster series 2" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/poster-series-03.webp" alt="Poster series 3" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/poster-series-04.webp" alt="Poster series 4" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/poster-series-05.webp" alt="Poster series 5" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/poster-series-06.webp" alt="Poster series 6" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/poster-series-07.webp" alt="Poster series 7" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/poster-series-08.webp" alt="Poster series 8" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/poster-series-09.webp" alt="Poster series 9" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/poster-series-10.webp" alt="Poster series 10" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/poster-series-11.webp" alt="Poster series 11" loading="lazy" width="1350" height="1800" />
             </div>
           </div>
-          <video class="fade-in" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/scanner-poster.webp" style="aspect-ratio: 4 / 3;">
+          <video class="fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/scanner-poster.webp" style="aspect-ratio: 4 / 3;">
             <source src="projects/color-transparency/scanner.mp4" type="video/mp4" />
           </video>
 
@@ -720,11 +747,11 @@
             <p>A saddle-stitched 8.5 x 6.5” zine made fully with transparent film. Images overlap and create a new composition at the flip of each page. Notice the shadows created from the transparency of the pages.</p>
           </div>
           <div class="split fade-in" style="--cols: 883fr 500fr;">
-            <img src="projects/color-transparency/book-cover.webp" alt="The Color Transparency zine held up in sunlight" loading="lazy" />
+            <img src="projects/color-transparency/book-cover.webp" alt="The Color Transparency zine held up in sunlight" loading="lazy" width="1350" height="1800" />
             <div class="stack">
-              <img src="projects/color-transparency/book-1.webp" alt="Book spread" loading="lazy" />
-              <img src="projects/color-transparency/book-2.webp" alt="Book spread" loading="lazy" />
-              <img src="projects/color-transparency/book-3.webp" alt="Book spread" loading="lazy" />
+              <img src="projects/color-transparency/book-1.webp" alt="Book spread" loading="lazy" width="1800" height="1350" />
+              <img src="projects/color-transparency/book-2.webp" alt="Book spread" loading="lazy" width="1800" height="1350" srcset="projects/color-transparency/book-2-sm.webp 1200w, projects/color-transparency/book-2.webp 1800w" sizes="(max-width: 768px) 100vw, 1120px" />
+              <img src="projects/color-transparency/book-3.webp" alt="Book spread" loading="lazy" width="1800" height="1350" />
             </div>
           </div>
 
@@ -733,18 +760,18 @@
             <h2>Analog Motion</h2>
             <p>A gif sequenced from custom-made film slides and projected onto the wall using a custom-made handheld projector made from a flashlight, 3d printed parts, and a camera lens. Special thanks to @madewithade for advice on the build.</p>
           </div>
-          <video class="fade-in" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/eyeball-square-poster.webp" style="aspect-ratio: 1 / 1; object-fit: cover; width: 100%; max-width: 640px; margin: 0 auto;">
+          <video class="fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/eyeball-square-poster.webp" style="aspect-ratio: 1 / 1; object-fit: cover; width: 100%; max-width: 640px; margin: 0 auto;">
             <source src="projects/color-transparency/eyeball-square.mp4" type="video/mp4" />
           </video>
           <div class="split fade-in" style="--cols: 827fr 543fr;">
-            <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/slides-window-poster.webp" style="aspect-ratio: 3 / 4;">
+            <video muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/slides-window-poster.webp" style="aspect-ratio: 3 / 4;">
               <source src="projects/color-transparency/slides-window.mp4" type="video/mp4" />
             </video>
             <div class="stack">
-              <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/laser-cutter-1-poster.webp" style="aspect-ratio: 1 / 1;">
+              <video muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/laser-cutter-1-poster.webp" style="aspect-ratio: 1 / 1;">
               <source src="projects/color-transparency/laser-cutter-1.mp4" type="video/mp4" />
             </video>
-              <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/laser-cutter-2-poster.webp" style="aspect-ratio: 1 / 1;">
+              <video muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/laser-cutter-2-poster.webp" style="aspect-ratio: 1 / 1;">
               <source src="projects/color-transparency/laser-cutter-2.mp4" type="video/mp4" />
             </video>
             </div>
@@ -753,12 +780,12 @@
           <div class="section-head fade-in">
             <p style="max-width: 630px;" data-rag-below="630">This is a handheld projector made from 3D-printed parts, a flashlight, and multiple adapters that connect it all to a camera lens. I can put any film slide into it, and it projects onto any surface. I use my phone’s camera to capture all of the slides frame by frame.</p>
           </div>
-          <video class="fade-in" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/projector-assembly-poster.webp" style="aspect-ratio: 4 / 3;">
+          <video class="fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/projector-assembly-poster.webp" style="aspect-ratio: 4 / 3;">
             <source src="projects/color-transparency/projector-assembly.mp4" type="video/mp4" />
           </video>
           <div class="split fade-in" style="--cols: 779fr 598fr;">
-            <img src="projects/color-transparency/motion-slides.webp" alt="Custom film slides for the animation" loading="lazy" />
-            <img src="projects/color-transparency/motion-projector-hand.webp" alt="The handheld projector" loading="lazy" />
+            <img src="projects/color-transparency/motion-slides.webp" alt="Custom film slides for the animation" loading="lazy" width="1559" height="1610" srcset="projects/color-transparency/motion-slides-sm.webp 1200w, projects/color-transparency/motion-slides.webp 1559w" sizes="(max-width: 768px) 100vw, 1120px" />
+            <img src="projects/color-transparency/motion-projector-hand.webp" alt="The handheld projector" loading="lazy" width="1200" height="1600" />
           </div>
 
           <!-- Lamp -->
@@ -767,19 +794,19 @@
             <p>With an aim to make with the physical material of film slides, I took the images that were most abundant, photos taken mid-operation, and used them to cover a lampshade. The lampshade illuminates all images at once, allowing the viewer to simultaneously see dozens of moments of life being saved.</p>
           </div>
           <div class="split fade-in" style="--cols: 697fr 681fr;">
-            <img src="projects/color-transparency/lamp-1.webp" alt="Open Heart Surgery lamp" loading="lazy" />
+            <img src="projects/color-transparency/lamp-1.webp" alt="Open Heart Surgery lamp" loading="lazy" width="1350" height="1800" />
             <div class="stack">
-              <img src="projects/color-transparency/lamp-2.webp" alt="Lampshade detail" loading="lazy" />
-              <img src="projects/color-transparency/lamp-3.webp" alt="Lampshade lit red" loading="lazy" />
+              <img src="projects/color-transparency/lamp-2.webp" alt="Lampshade detail" loading="lazy" width="1800" height="1201" srcset="projects/color-transparency/lamp-2-sm.webp 1200w, projects/color-transparency/lamp-2.webp 1800w" sizes="(max-width: 768px) 100vw, 1120px" />
+              <img src="projects/color-transparency/lamp-3.webp" alt="Lampshade lit red" loading="lazy" width="1800" height="1201" srcset="projects/color-transparency/lamp-3-sm.webp 1200w, projects/color-transparency/lamp-3.webp 1800w" sizes="(max-width: 768px) 100vw, 1120px" />
             </div>
           </div>
           <div class="two-col fade-in">
-            <img src="projects/color-transparency/lamp-4.webp" alt="Lamp lit red" loading="lazy" />
-            <img src="projects/color-transparency/lamp-5.webp" alt="Lamp outdoors" loading="lazy" />
+            <img src="projects/color-transparency/lamp-4.webp" alt="Lamp lit red" loading="lazy" width="1201" height="1800" />
+            <img src="projects/color-transparency/lamp-5.webp" alt="Lamp outdoors" loading="lazy" width="1201" height="1800" />
           </div>
           <div class="split fade-in" style="--cols: 923fr 424fr;">
-            <img src="projects/color-transparency/lamp-6.webp" alt="Slides laid out for the lampshade" loading="lazy" />
-            <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/lamp-timelapse-poster.webp" style="aspect-ratio: 423.9 / 614.9;">
+            <img src="projects/color-transparency/lamp-6.webp" alt="Slides laid out for the lampshade" loading="lazy" width="1800" height="1201" srcset="projects/color-transparency/lamp-6-sm.webp 1200w, projects/color-transparency/lamp-6.webp 1800w" sizes="(max-width: 768px) 100vw, 1120px" />
+            <video muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/lamp-timelapse-poster.webp" style="aspect-ratio: 423.9 / 614.9;">
               <source src="projects/color-transparency/lamp-timelapse.mp4" type="video/mp4" />
             </video>
           </div>
@@ -790,22 +817,22 @@
             <p>Using the idea of image overlay, these postcards aim to create a modified scene that goes beyond what one image could express on its own. Through these collages, motion can be insinuated, or new meaning formed.</p>
           </div>
           <div class="four-col fade-in">
-            <img src="projects/color-transparency/postcard-1.webp" alt="Postcard 1" loading="lazy" />
-            <img src="projects/color-transparency/postcard-2.webp" alt="Postcard 2" loading="lazy" />
-            <img src="projects/color-transparency/postcard-3.webp" alt="Postcard 3" loading="lazy" />
-            <img src="projects/color-transparency/postcard-4.webp" alt="Postcard 4" loading="lazy" />
+            <img src="projects/color-transparency/postcard-1.webp" alt="Postcard 1" loading="lazy" width="1350" height="1800" />
+            <img src="projects/color-transparency/postcard-2.webp" alt="Postcard 2" loading="lazy" width="1350" height="1800" />
+            <img src="projects/color-transparency/postcard-3.webp" alt="Postcard 3" loading="lazy" width="1350" height="1800" />
+            <img src="projects/color-transparency/postcard-4.webp" alt="Postcard 4" loading="lazy" width="1350" height="1800" />
           </div>
-          <img class="fade-in" src="projects/color-transparency/postcards-spread.webp" alt="The postcard series" loading="lazy" />
+          <img class="fade-in" src="projects/color-transparency/postcards-spread.webp" alt="The postcard series" loading="lazy" width="2400" height="1669" srcset="projects/color-transparency/postcards-spread-sm.webp 1200w, projects/color-transparency/postcards-spread.webp 2400w" sizes="(max-width: 768px) 100vw, 1120px" />
 
           <!-- Title card intro -->
           <div class="section-head fade-in">
             <h2>Title Card Intro</h2>
             <p>This motion was captured by filming inside the eyehole of a ViewMaster 3D. The film reel are images from Thomas Jefferson’s Estate in Virginia, the Monticello, which was a common stop my dad’s family made while on their trips to and from Maryland.</p>
           </div>
-          <video class="fade-in" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/title-card-poster.webp" style="aspect-ratio: 970 / 600;">
+          <video class="fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/title-card-poster.webp" style="aspect-ratio: 970 / 600;">
               <source src="projects/color-transparency/title-card.mp4" type="video/mp4" />
             </video>
-          <video class="fade-in" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/lightbox-scanning-poster.webp" style="aspect-ratio: 4 / 3;">
+          <video class="fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/lightbox-scanning-poster.webp" style="aspect-ratio: 4 / 3;">
             <source src="projects/color-transparency/lightbox-scanning.mp4" type="video/mp4" />
           </video>
         </div>
@@ -903,8 +930,14 @@
             entries.forEach((e) => {
                 if (e.isIntersecting) { e.target.classList.add('visible'); revealer.unobserve(e.target); }
             });
-        }, { threshold: 0.1 });
+        }, { rootMargin: '0px 0px -40px 0px' });   // by pixels, so tall stacked rows don't stay blank on phones
         document.querySelectorAll('.fade-in').forEach((el) => revealer.observe(el));
+
+        /* Videos load and play only near the screen, so phones never run them all at once */
+        const player = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); });
+        }, { rootMargin: '300px 0px' });
+        document.querySelectorAll('.content video').forEach((v) => player.observe(v));
 
         /* Poster marquee: a second copy of the set makes the loop seamless */
         const track = document.getElementById('marquee-track');
@@ -915,6 +948,14 @@
             copy.dataset.dup = '1';
             track.appendChild(copy);
         });
+
+        /* Load the whole strip before it comes into view, so no blank poster shows where the loop joins */
+        const marqueeLoader = new IntersectionObserver((entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            marqueeLoader.disconnect();
+            Array.from(track.children).forEach((img) => { img.loading = 'eager'; });
+        }, { rootMargin: '1500px 0px' });
+        marqueeLoader.observe(track.parentElement);
 
         /* Lightbox: one viewer for project images and archive slides */
         const lb = document.getElementById('lightbox');
