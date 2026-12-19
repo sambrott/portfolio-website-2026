@@ -166,6 +166,8 @@
             text-wrap: pretty;
         }
         .copy p + p { margin-top: 20px; }
+        .handle { color: inherit; font-weight: 700; text-decoration: none; transition: color 0.2s; }
+        .handle:hover, .handle:focus-visible { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
         /* Rows: split = big item + stacked column, ratios from the Figma widths */
         .split {
@@ -188,17 +190,26 @@
         .stack > * { flex: var(--f, 1) 1 0; min-height: 0; }
         .stack > img, .stack > video { height: 100%; object-fit: cover; }
         .two-col, .four-col { display: grid; gap: 16px; }
-        /* Large 3:4 video; the two squares centre on it, the copy sits directly above them */
-        .process-row { display: grid; grid-template-columns: 604fr 500fr; gap: 16px; margin-top: 36px; }
-        .process-side { display: grid; grid-template-rows: 1fr auto 1fr; row-gap: 24px; }
-        .process-side .copy { align-self: end; }
-        .process-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .process-pair img { aspect-ratio: 1; object-fit: contain; }
-        .process-row > video { aspect-ratio: 3 / 4; object-fit: cover; }
+        /* Copy over one square that fades from slide to vector; together as tall as the 3:4 video */
+        .process-row { display: grid; grid-template-columns: 595fr 509fr; gap: 16px; margin-top: 36px; }
+        .process-side { display: flex; flex-direction: column; justify-content: flex-end; gap: 24px; }
+        .process-fade { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 4px; }
+        .process-fade img { position: absolute; inset: 0; height: 100%; object-fit: contain; }
+        .process-fade img:hover { transform: none; }
+        .process-fade img + img { opacity: 0; visibility: hidden; }
+        .process-row.visible .process-fade img + img { animation: slide-to-vector 12s ease-in-out infinite; }
+        @keyframes slide-to-vector {           /* hold slide, slow fade, hold vector, fade back */
+            0%, 20% { opacity: 0; visibility: hidden; }
+            45%, 80% { opacity: 1; visibility: visible; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+        .process-row > video { aspect-ratio: 3 / 4; min-height: 100%; object-fit: cover; }
         .two-col { grid-template-columns: repeat(2, 1fr); }
         .four-col { grid-template-columns: repeat(4, 1fr); }
         .two-col > img, .four-col > img { height: 100%; object-fit: cover; }
+        .postcard-set { display: flex; flex-direction: column; gap: inherit; }
         .story { align-items: start; column-gap: 48px; margin-top: 36px; }   /* text sits further from the slide (Figma ≈ 49px) */
+        .story > img { height: auto; }      /* never cropped to the height of the copy */
 
         /* Detail crop: the full artwork turned inside a clipped frame, as set in Figma */
         .tilt-crop {
@@ -577,8 +588,8 @@
             .four-col { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .stack { contain: none; gap: 12px; }
             .process-row { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
-            .process-side { grid-template-rows: auto auto; row-gap: 16px; }
-            .process-pair { gap: 12px; }
+            .process-side { gap: 16px; }
+            .postcard-set > img { order: -1; }          /* phones: mockup first, then the cards */
             .stack > * { flex: none; }
             /* stacked rows: natural heights, or items spill over the next section */
             .split > img, .split > video, .stack > img, .stack > video, .two-col > img, .four-col > img { height: auto; }
@@ -652,7 +663,8 @@
           </video>
 
           <!-- The Story -->
-          <div class="split story fade-in" style="--cols: 841fr 455fr;">
+          <!-- right column = the GIF column in the row below: 1.0077 / 2.341 of the width minus its 16px gap -->
+          <div class="split story fade-in" style="--cols: minmax(0, 1fr) calc((100% - 16px) * 0.43046);">
             <div class="copy">
               <h2>The Story</h2>
               <p>Through film photography, my grandfather documented the lives of his family, his career as a cardiothoracic surgeon and as an artist, preserving hundreds of memories as film slides.</p>
@@ -710,9 +722,9 @@
           <div class="process-row fade-in">
             <div class="process-side">
               <div class="copy">
-                <p>I was able to take photos from the slides and vectorize them. I then printed these out on transparent film paper.</p>
+                <p>I vectorized images from the slides and then printed them out on transparent film paper.</p>
               </div>
-              <div class="process-pair">
+              <div class="process-fade">
                 <img src="projects/color-transparency/vector-slide.webp" alt="Film slide of a golden retriever in the snow" width="1074" height="1075" loading="lazy" />
                 <img src="projects/color-transparency/vector-dog.svg" alt="The dog from the slide as a pink vector drawing" width="800" height="800" loading="lazy" />
               </div>
@@ -721,6 +733,9 @@
               <source src="projects/color-transparency/vector-film.mp4" type="video/mp4" />
             </video>
           </div>
+          <video class="fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/scanner-poster.webp" style="aspect-ratio: 4 / 3;">
+            <source src="projects/color-transparency/scanner.mp4" type="video/mp4" />
+          </video>
           <img class="fade-in" src="projects/color-transparency/poster-series-wall.webp" alt="Poster series pasted on a wall" loading="lazy" width="2400" height="1761" srcset="projects/color-transparency/poster-series-wall-sm.webp 1200w, projects/color-transparency/poster-series-wall.webp 2400w" sizes="(max-width: 768px) 100vw, 1120px" />
           <div class="marquee fade-in" id="poster-marquee" aria-label="Poster series">
             <div class="marquee-track" id="marquee-track">
@@ -737,9 +752,6 @@
               <img src="projects/color-transparency/poster-series-11.webp" alt="Poster series 11" loading="lazy" width="1350" height="1800" />
             </div>
           </div>
-          <video class="fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/scanner-poster.webp" style="aspect-ratio: 4 / 3;">
-            <source src="projects/color-transparency/scanner.mp4" type="video/mp4" />
-          </video>
 
           <!-- Book -->
           <div class="section-head fade-in">
@@ -758,7 +770,7 @@
           <!-- Analog Motion -->
           <div class="section-head fade-in">
             <h2>Analog Motion</h2>
-            <p>A gif sequenced from custom-made film slides and projected onto the wall using a custom-made handheld projector made from a flashlight, 3d printed parts, and a camera lens. Special thanks to @madewithade for advice on the build.</p>
+            <p>A gif sequenced from custom-made film slides and projected onto the wall using a custom-made handheld projector made from a flashlight, 3d printed parts, and a camera lens. Special thanks to <a class="handle" href="https://www.instagram.com/ade3/" target="_blank" rel="noopener">@ade3</a> for advice on the build.</p>
           </div>
           <video class="fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/eyeball-square-poster.webp" style="aspect-ratio: 1 / 1; object-fit: cover; width: 100%; max-width: 640px; margin: 0 auto;">
             <source src="projects/color-transparency/eyeball-square.mp4" type="video/mp4" />
@@ -816,13 +828,15 @@
             <h2>Postcard Series</h2>
             <p>Using the idea of image overlay, these postcards aim to create a modified scene that goes beyond what one image could express on its own. Through these collages, motion can be insinuated, or new meaning formed.</p>
           </div>
-          <div class="four-col fade-in">
-            <img src="projects/color-transparency/postcard-1.webp" alt="Postcard 1" loading="lazy" width="1350" height="1800" />
-            <img src="projects/color-transparency/postcard-2.webp" alt="Postcard 2" loading="lazy" width="1350" height="1800" />
-            <img src="projects/color-transparency/postcard-3.webp" alt="Postcard 3" loading="lazy" width="1350" height="1800" />
-            <img src="projects/color-transparency/postcard-4.webp" alt="Postcard 4" loading="lazy" width="1350" height="1800" />
+          <div class="postcard-set">
+            <div class="four-col fade-in">
+              <img src="projects/color-transparency/postcard-1.webp" alt="Postcard 1" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/postcard-2.webp" alt="Postcard 2" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/postcard-3.webp" alt="Postcard 3" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/postcard-4.webp" alt="Postcard 4" loading="lazy" width="1350" height="1800" />
+            </div>
+            <img class="fade-in" src="projects/color-transparency/postcards-spread.webp" alt="The postcard series" loading="lazy" width="2400" height="1669" srcset="projects/color-transparency/postcards-spread-sm.webp 1200w, projects/color-transparency/postcards-spread.webp 2400w" sizes="(max-width: 768px) 100vw, 1120px" />
           </div>
-          <img class="fade-in" src="projects/color-transparency/postcards-spread.webp" alt="The postcard series" loading="lazy" width="2400" height="1669" srcset="projects/color-transparency/postcards-spread-sm.webp 1200w, projects/color-transparency/postcards-spread.webp 2400w" sizes="(max-width: 768px) 100vw, 1120px" />
 
           <!-- Title card intro -->
           <div class="section-head fade-in">
