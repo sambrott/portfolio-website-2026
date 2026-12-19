@@ -96,9 +96,11 @@
     if (!limit) { reset(p); return false; }                         // hidden for now
     if (p.dataset.ragBelow && limit >= +p.dataset.ragBelow) { reset(p); return true; }
     const base = Math.min(base0, limit);
+    p.style.width = limit + 'px';          // pinned, so the one-line measuring pass can't widen the page
     p.style.whiteSpace = 'nowrap';
     const groups = measure(p);
     p.style.whiteSpace = '';
+    p.style.width = '';
     const at = [];
     groups.forEach((g) => solve(g, base, limit - 1).forEach((k) => at.push(g[k])));
     at.reverse().forEach((w) => {                                   // back to front keeps offsets valid

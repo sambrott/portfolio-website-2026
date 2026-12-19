@@ -203,7 +203,9 @@
             45%, 80% { opacity: 1; visibility: visible; }
             100% { opacity: 0; visibility: hidden; }
         }
-        .process-row > video { aspect-ratio: 3 / 4; min-height: 100%; object-fit: cover; }
+        .process-row > *, .process-side > * { min-width: 0; }
+        .process-row > video { aspect-ratio: 3 / 4; object-fit: cover; }
+        @media (min-width: 769px) { .process-row > video { min-height: 100%; } }
         .two-col { grid-template-columns: repeat(2, 1fr); }
         .four-col { grid-template-columns: repeat(4, 1fr); }
         .two-col > img, .four-col > img { height: 100%; object-fit: cover; }
@@ -327,6 +329,8 @@
             object-fit: cover;
             margin-right: 16px;
             flex-shrink: 0;
+            background: #f3f1ec;
+            will-change: transform;      /* one layer per poster: iPhone Safari leaves blanks in one very wide layer */
         }
         @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -476,12 +480,6 @@
             animation: slide-in 0.25s ease-out;
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
-        .trail-auto .trail-slide {
-            animation-duration: 0.7s;
-            animation-timing-function: ease-in-out;
-            transition-duration: 0.9s;
-            transition-timing-function: ease-in-out;
-        }
         .trail-slide.is-leaving {
             opacity: 0;
             transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.85);
@@ -586,10 +584,11 @@
             .section-head, .story { margin-top: 24px; }
             .section-head h2, .copy h2 { font-size: 28px; }
             .section-head p, .copy p { font-size: 17px; }
-            .split, .two-col { grid-template-columns: 1fr; gap: 12px; }
+            main { overflow-x: clip; }                   /* nothing may widen the page */
+            .split, .two-col { grid-template-columns: minmax(0, 1fr); gap: 12px; }
             .four-col { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .stack { contain: none; gap: 12px; }
-            .process-row { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+            .process-row { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 24px; }
             .process-side { gap: 16px; }
             .postcard-set > img { order: -1; }          /* phones: mockup first, then the cards */
             .stack > * { flex: none; }
@@ -741,17 +740,17 @@
           <img class="fade-in" src="projects/color-transparency/poster-series-wall.webp" alt="Poster series pasted on a wall" loading="lazy" width="2400" height="1761" srcset="projects/color-transparency/poster-series-wall-sm.webp 1200w, projects/color-transparency/poster-series-wall.webp 2400w" sizes="(max-width: 768px) 100vw, 1120px" />
           <div class="marquee fade-in" id="poster-marquee" aria-label="Poster series">
             <div class="marquee-track" id="marquee-track">
-              <img src="projects/color-transparency/poster-series-01.webp" alt="Poster series 1" loading="lazy" width="1350" height="1800" />
-              <img src="projects/color-transparency/poster-series-02.webp" alt="Poster series 2" loading="lazy" width="1350" height="1800" />
-              <img src="projects/color-transparency/poster-series-03.webp" alt="Poster series 3" loading="lazy" width="1350" height="1800" />
-              <img src="projects/color-transparency/poster-series-04.webp" alt="Poster series 4" loading="lazy" width="1350" height="1800" />
-              <img src="projects/color-transparency/poster-series-05.webp" alt="Poster series 5" loading="lazy" width="1350" height="1800" />
-              <img src="projects/color-transparency/poster-series-06.webp" alt="Poster series 6" loading="lazy" width="1350" height="1800" />
-              <img src="projects/color-transparency/poster-series-07.webp" alt="Poster series 7" loading="lazy" width="1350" height="1800" />
-              <img src="projects/color-transparency/poster-series-08.webp" alt="Poster series 8" loading="lazy" width="1350" height="1800" />
-              <img src="projects/color-transparency/poster-series-09.webp" alt="Poster series 9" loading="lazy" width="1350" height="1800" />
-              <img src="projects/color-transparency/poster-series-10.webp" alt="Poster series 10" loading="lazy" width="1350" height="1800" />
-              <img src="projects/color-transparency/poster-series-11.webp" alt="Poster series 11" loading="lazy" width="1350" height="1800" />
+              <img src="projects/color-transparency/poster-series-01.webp" alt="Poster series 1" loading="lazy" width="1350" height="1800" srcset="projects/color-transparency/poster-series-01-sm.webp 750w, projects/color-transparency/poster-series-01.webp 1350w" sizes="(max-width: 768px) 60vw, 456px" />
+              <img src="projects/color-transparency/poster-series-02.webp" alt="Poster series 2" loading="lazy" width="1350" height="1800" srcset="projects/color-transparency/poster-series-02-sm.webp 750w, projects/color-transparency/poster-series-02.webp 1350w" sizes="(max-width: 768px) 60vw, 456px" />
+              <img src="projects/color-transparency/poster-series-03.webp" alt="Poster series 3" loading="lazy" width="1350" height="1800" srcset="projects/color-transparency/poster-series-03-sm.webp 750w, projects/color-transparency/poster-series-03.webp 1350w" sizes="(max-width: 768px) 60vw, 456px" />
+              <img src="projects/color-transparency/poster-series-04.webp" alt="Poster series 4" loading="lazy" width="1350" height="1800" srcset="projects/color-transparency/poster-series-04-sm.webp 750w, projects/color-transparency/poster-series-04.webp 1350w" sizes="(max-width: 768px) 60vw, 456px" />
+              <img src="projects/color-transparency/poster-series-05.webp" alt="Poster series 5" loading="lazy" width="1350" height="1800" srcset="projects/color-transparency/poster-series-05-sm.webp 750w, projects/color-transparency/poster-series-05.webp 1350w" sizes="(max-width: 768px) 60vw, 456px" />
+              <img src="projects/color-transparency/poster-series-06.webp" alt="Poster series 6" loading="lazy" width="1350" height="1800" srcset="projects/color-transparency/poster-series-06-sm.webp 750w, projects/color-transparency/poster-series-06.webp 1350w" sizes="(max-width: 768px) 60vw, 456px" />
+              <img src="projects/color-transparency/poster-series-07.webp" alt="Poster series 7" loading="lazy" width="1350" height="1800" srcset="projects/color-transparency/poster-series-07-sm.webp 750w, projects/color-transparency/poster-series-07.webp 1350w" sizes="(max-width: 768px) 60vw, 456px" />
+              <img src="projects/color-transparency/poster-series-08.webp" alt="Poster series 8" loading="lazy" width="1350" height="1800" srcset="projects/color-transparency/poster-series-08-sm.webp 750w, projects/color-transparency/poster-series-08.webp 1350w" sizes="(max-width: 768px) 60vw, 456px" />
+              <img src="projects/color-transparency/poster-series-09.webp" alt="Poster series 9" loading="lazy" width="1350" height="1800" srcset="projects/color-transparency/poster-series-09-sm.webp 750w, projects/color-transparency/poster-series-09.webp 1350w" sizes="(max-width: 768px) 60vw, 456px" />
+              <img src="projects/color-transparency/poster-series-10.webp" alt="Poster series 10" loading="lazy" width="1350" height="1800" srcset="projects/color-transparency/poster-series-10-sm.webp 750w, projects/color-transparency/poster-series-10.webp 1350w" sizes="(max-width: 768px) 60vw, 456px" />
+              <img src="projects/color-transparency/poster-series-11.webp" alt="Poster series 11" loading="lazy" width="1350" height="1800" srcset="projects/color-transparency/poster-series-11-sm.webp 750w, projects/color-transparency/poster-series-11.webp 1350w" sizes="(max-width: 768px) 60vw, 456px" />
             </div>
           </div>
 
@@ -1036,7 +1035,7 @@
             .filter((el) => !el.dataset.dup && !el.hasAttribute('data-no-lightbox'));
         const projectItems = projectEls.map((el) => el.classList.contains('tilt-crop')
             ? { crop: el, alt: el.querySelector('img').alt }
-            : { src: el.currentSrc || el.src, alt: el.alt });
+            : { src: el.currentSrc || el.src, hi: el.hasAttribute('srcset') ? el.src : undefined, alt: el.alt });
         projectView.addEventListener('click', (e) => {
             let el = e.target.closest('.tilt-crop') || e.target.closest('.content img');
             if (!el || el.hasAttribute('data-no-lightbox')) return;
@@ -1154,17 +1153,20 @@
         /* Full-screen trail mode */
         const stage = document.getElementById('trail-stage');
         const trail = SlideTrail(stage, { ids: IDS, max: 14 });
-        let stopAuto = null;
-        if (isTouch) { stage.classList.add('trail-auto', 'touched'); trail.setActive(false); }
+        if (isTouch) {                                    // a finger draws the trail, as the cursor does on desktop
+            stage.querySelector('.trail-hint').textContent = 'Drag your finger';
+            stage.addEventListener('pointerdown', (e) => {    // a tap leaves a slide too
+                if (e.target.closest('.trail-bar > *')) return;
+                stage.dispatchEvent(new PointerEvent('pointermove', { clientX: e.clientX, clientY: e.clientY }));
+            });
+        }
         function setTrail(on) {
-            if (isTouch && !on && stopAuto) { stopAuto(); stopAuto = null; }
             stage.classList.toggle('active', on);
             stage.setAttribute('aria-hidden', String(!on));
             document.body.style.overflow = on ? 'hidden' : '';
             if (!on) { trail.clear(); stage.classList.remove('touched'); trailOpen.focus(); }
             else {
                 document.getElementById('trail-exit').focus();
-                if (isTouch && !stopAuto) stopAuto = trail.autoplay(550);
             }
         }
         trailOpen.onclick = () => setTrail(true);
