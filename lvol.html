@@ -8,6 +8,8 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="portfolio-scrollbar.css" />
     <link rel="stylesheet" href="portfolio-grain.css" />
+    <script src="portfolio-rag.js" defer></script>
+    <link rel="stylesheet" href="portfolio-closing.css" />
     <title>Lady Vol Hockey | sam.brott</title>
     <meta property="og:title" content="sam.brott" />
     <meta property="og:description" content="Portfolio of Sam Brott — branding, graphics, and web design." />
@@ -120,13 +122,16 @@
             font-weight: 700;
             margin-bottom: 12px;
             letter-spacing: -0.03em;
+            line-height: 1.15;
         }
 
         .hero p {
-            font-size: 16px;
+            font-size: 20px;
+            line-height: 1.5;
             color: var(--text-muted);
-            max-width: 600px;
+            max-width: 720px;
         }
+        .hero p .desktop-br { display: none; }   /* set for the old 16px intro */
 
         .content {
             max-width: 1200px;
@@ -393,7 +398,7 @@
             main { padding-top: 80px; padding-bottom: 60px; }
             .hero { margin-bottom: 24px; }
             .hero h1 { font-size: 28px; }
-            .hero p { font-size: 14px; }
+            .hero p { font-size: 17px; }
             .desktop-br { display: none; }
             .content { gap: 16px; }
             .top-image { max-width: 100%; }
@@ -473,10 +478,11 @@
       </div>
 
       <div class="project-nav fade-in">
-        <a href="bottlecap.html" class="prev-project">← Back: Coors Banquet</a>
+        <a href="color-transparency.html" class="prev-project">← Back: Color Transparency</a>
         <a href="postcards.html" class="next-project">Next: Postcards →</a>
       </div>
     </main>
+    <script src="portfolio-closing.js"></script>
 
     <div class="lightbox" id="lightbox">
         <button class="lightbox-close" onclick="closeLightbox()">×</button>

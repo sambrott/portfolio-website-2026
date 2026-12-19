@@ -8,6 +8,8 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="portfolio-scrollbar.css" />
     <link rel="stylesheet" href="portfolio-grain.css" />
+    <script src="portfolio-rag.js" defer></script>
+    <link rel="stylesheet" href="portfolio-closing.css" />
     <title>Postcards | sam.brott</title>
     <meta property="og:title" content="sam.brott" />
     <meta property="og:description" content="Portfolio of Sam Brott — branding, graphics, and web design." />
@@ -120,12 +122,14 @@
             font-weight: 700;
             margin-bottom: 12px;
             letter-spacing: -0.03em;
+            line-height: 1.15;
         }
 
         .hero p {
-            font-size: 16px;
+            font-size: 20px;
+            line-height: 1.5;
             color: var(--text-muted);
-            max-width: 600px;
+            max-width: 720px;
         }
 
         .content {
@@ -457,7 +461,7 @@
             main { padding-top: 80px; padding-bottom: 60px; }
             .hero { margin-bottom: 24px; }
             .hero h1 { font-size: 28px; }
-            .hero p { font-size: 14px; }
+            .hero p { font-size: 17px; }
             .content { gap: 16px; }
             .two-col { grid-template-columns: 1fr; gap: 12px; }
             .three-col { grid-template-columns: 1fr; gap: 12px; }
@@ -556,6 +560,7 @@
         <a href="pamphlets.html" class="next-project">Next: Museum Pamphlets →</a>
       </div>
     </main>
+    <script src="portfolio-closing.js"></script>
 
     <div class="lightbox lightbox-zoom-host" id="lightbox">
         <button class="lightbox-close" onclick="closeLightbox()">×</button>

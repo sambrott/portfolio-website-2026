@@ -8,6 +8,8 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="portfolio-scrollbar.css" />
     <link rel="stylesheet" href="portfolio-grain.css" />
+    <script src="portfolio-rag.js" defer></script>
+    <link rel="stylesheet" href="portfolio-closing.css" />
     <title>Color Transparency | sam.brott</title>
     <meta property="og:title" content="sam.brott" />
     <meta property="og:description" content="Portfolio of Sam Brott — branding, graphics, and web design." />
@@ -17,6 +19,7 @@
     <meta name="twitter:title" content="sam.brott" />
     <meta name="twitter:image" content="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772868648/portfolio_thumbnail_enxqyt.jpg" />
     <style>
+        /* Tokens and shared chrome: BRAND_SYSTEM.md §1–§6 */
         :root {
             --bg: #000;
             --text: #fff;
@@ -24,7 +27,6 @@
             --border: #222;
             --card-bg: #111;
         }
-
         [data-theme="light"] {
             --bg: #fff;
             --text: #21211F;
@@ -32,13 +34,7 @@
             --border: #e0e0e0;
             --card-bg: #fff;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
             background: var(--bg);
@@ -46,19 +42,15 @@
             line-height: 1.5;
             transition: background 0.3s ease, color 0.3s ease;
         }
-
         header {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             z-index: 1000;
             background: var(--bg);
             padding: 24px 0;
             border-bottom: 1px solid var(--border);
             transition: background 0.3s ease, border-color 0.3s ease;
         }
-
         .header-content {
             max-width: 1200px;
             margin: 0 auto;
@@ -67,7 +59,6 @@
             justify-content: space-between;
             align-items: center;
         }
-
         .logo {
             font-size: 18px;
             font-weight: 700;
@@ -75,12 +66,7 @@
             text-decoration: none;
             letter-spacing: -0.02em;
         }
-
-        nav {
-            display: flex;
-            gap: 32px;
-        }
-
+        nav { display: flex; gap: 32px; }
         nav a {
             color: var(--text);
             text-decoration: none;
@@ -88,48 +74,43 @@
             font-weight: 400;
             transition: opacity 0.3s;
         }
+        nav a:hover { opacity: 0.6; }
+        header.hidden { transform: translateY(-100%); transition: transform 0.3s ease-in-out; }
 
-        nav a:hover {
-            opacity: 0.6;
+        main { padding-top: 100px; padding-bottom: 80px; }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
         }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
 
-
-        main {
-            padding-top: 100px;
-            padding-bottom: 80px;
-        }
-
-        .archive-hero {
+        /* Hero with the archive toggle on the right */
+        .hero {
             max-width: 1200px;
-            margin: 0 auto 32px;
+            margin: 0 auto 40px;
             padding: 0 40px;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
             gap: 24px;
         }
-
-        .archive-hero h1 {
+        .hero h1 {
             font-size: 42px;
             font-weight: 700;
+            margin-bottom: 12px;
             letter-spacing: -0.03em;
-            line-height: 1.1;
+            line-height: 1.15;
         }
-
-        .archive-hero p {
-            max-width: 600px;
-            font-size: 14px;
+        .hero p {
+            font-size: 20px;
+            line-height: 1.5;
             color: var(--text-muted);
-            margin-top: 8px;
+            max-width: 720px;
         }
-
-        .archive-controls {
-            display: flex;
-            gap: 4px;
-            flex-shrink: 0;
-        }
-
-        .trail-btn {
+        .view-controls { display: flex; gap: 8px; flex-shrink: 0; }
+        .icon-btn {
             width: 40px;
             height: 40px;
             border-radius: 50%;
@@ -140,42 +121,216 @@
             align-items: center;
             justify-content: center;
             padding: 0;
-            transition: transform 0.3s ease, border-color 0.2s;
+            transition: transform 0.3s ease, border-color 0.2s, background 0.2s;
         }
+        .icon-btn:hover { transform: scale(1.1); border-color: var(--text); }
+        .icon-btn svg { width: 18px; height: 18px; fill: var(--text); }
+        .icon-btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); }
+        .icon-btn[aria-pressed="true"] svg { fill: var(--bg); }
+        .icon-btn[hidden] { display: none; }
 
-        .trail-btn:hover { transform: scale(1.1); border-color: var(--text); }
-
-        .trail-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: var(--text);
-            stroke: var(--text);
-            stroke-width: 1.5;
-            stroke-linejoin: round;
+        /* Project content (BRAND_SYSTEM.md §3) */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
+        .content img, .content video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .content img { cursor: pointer; transition: transform 0.2s ease; }
+        .content img:hover { transform: scale(1.01); }
+        .content video { background: #000; }
 
-        .mode-btn {
-            font: inherit;
-            font-size: 14px;
-            color: var(--text);
-            background: none;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 6px 16px;
+        /* Section heading: 24px row gap + 36px = 60px section spacing */
+        .section-head { margin-top: 36px; }
+        /* Figma: section titles match the page title (64 → 42px); body 24/36 → 20/30 */
+        .section-head h2, .copy h2 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+        .section-head p, .copy p {
+            font-size: 20px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            max-width: 570px;          /* 55–65 characters per line */
+            text-wrap: pretty;
+        }
+        .copy p + p { margin-top: 20px; }
+
+        /* Rows: split = big item + stacked column, ratios from the Figma widths */
+        .split {
+            display: grid;
+            grid-template-columns: var(--cols, 1fr 1fr);
+            gap: 16px;
+            align-items: stretch;
+        }
+        .split > img, .split > video, .split > .media-missing {
+            height: 100%;
+            object-fit: cover;
+        }
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 0;
+            contain: size;            /* the big item sets the row height */
+        }
+        .stack > * { flex: var(--f, 1) 1 0; min-height: 0; }
+        .stack > img, .stack > video { height: 100%; object-fit: cover; }
+        .two-col, .four-col { display: grid; gap: 16px; }
+        .two-col { grid-template-columns: repeat(2, 1fr); }
+        .four-col { grid-template-columns: repeat(4, 1fr); }
+        .two-col > img, .four-col > img { height: 100%; object-fit: cover; }
+        .story { align-items: start; column-gap: 48px; margin-top: 36px; }   /* text sits further from the slide (Figma ≈ 49px) */
+
+        /* Detail crop: the full artwork turned inside a clipped frame, as set in Figma */
+        .tilt-crop {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
             cursor: pointer;
-            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .tilt-crop img {
+            position: absolute;
+            max-width: none;
+            height: auto;
+            border-radius: 0;
+            transform-origin: 0 0;
+            transition: none;
+        }
+        .tilt-crop img:hover { transform: var(--tilt); }
+        .tilt-crop--poster img {
+            left: 0; top: 0;
+            width: 219.347%;
+            --tilt: rotate(-30deg) translate(-16.427%, -0.085%);
+            transform: var(--tilt);
+        }
+        .tilt-crop--collage { background: #fff; }
+        .tilt-crop--collage img {
+            left: -150.778%;
+            top: -278.528%;
+            width: 262.704%;
+            --tilt: rotate(-30deg);
+            transform: var(--tilt);
         }
 
-        .mode-btn:hover { border-color: var(--text); }
+        /* Placeholder frame for media still to come (BRAND_SYSTEM.md §10) */
+        .media-missing {
+            border: 1px dashed var(--text-muted);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+            color: var(--text-muted);
+            font-size: 13px;
+            background: var(--card-bg);
+        }
+        .media-missing span { display: block; }
+        .media-missing span + span { opacity: 0.7; margin-top: 4px; }
 
-        .mode-btn[aria-pressed="true"] {
-            background: var(--text);
-            color: var(--bg);
-            border-color: var(--text);
+        /* YouTube placeholder: clicking the thumbnail frosts it and says the video is coming */
+        .video-soon {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            font: inherit;
+        }
+        .video-soon img { cursor: pointer; }
+        .video-soon:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+        .soon-glass {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.25);
+            -webkit-backdrop-filter: blur(18px) saturate(1.2);
+            backdrop-filter: blur(18px) saturate(1.2);
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .video-soon.is-open .soon-glass { opacity: 1; }
+        .video-soon.is-open img:hover { transform: none; }
+
+        /* Shake-to-reveal: shaking the cursor anywhere on the page drops slides under it */
+        .shake-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 900;              /* over the content, under the header and overlays */
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .shake-layer .trail-slide {
+            position: absolute;
+            width: clamp(90px, 12vmin, 180px);
+            aspect-ratio: 1;
+            object-fit: contain;
+            transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+            pointer-events: none;
+            user-select: none;
+            animation: slide-in 0.25s ease-out;
+            transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
-        /* Grid: 6 columns, no gutter, items centered (after the reference archive). */
-        /* Grid: same margins as the rest of the site, 6 columns (after the reference archive). */
+        /* Poster series: endless scroll, 50s per loop (Figma motion), pauses on hover */
+        .marquee { overflow: hidden; border-radius: 4px; }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 50s linear infinite;
+        }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track img {
+            width: 456px;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
+        /* Project nav */
+        .project-nav {
+            max-width: 1200px;
+            margin: 60px auto 0;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .project-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 15px;
+            transition: opacity 0.3s;
+        }
+        .project-nav a:hover { opacity: 0.6; }
+
+        /* Slide archive (toggle) */
+        .archive-view[hidden], .project-view[hidden] { display: none; }
         .archive-grid {
             max-width: 1200px;
             margin: 0 auto;
@@ -184,18 +339,14 @@
             grid-template-columns: repeat(6, 1fr);
             gap: 0;
         }
-
-
         .archive-grid button {
             display: block;
             border: 0;
-            padding: 0;
             background: none;
             cursor: zoom-in;
             aspect-ratio: 1;
             padding: 3%;
         }
-
         .archive-grid img {
             display: block;
             width: 100%;
@@ -204,12 +355,11 @@
             opacity: 0;
             transition: opacity 0.4s ease, transform 0.25s ease;
         }
-
         .archive-grid img.loaded { opacity: 1; }
         .archive-grid button:hover img { transform: scale(1.04); }
         .archive-grid button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
 
-        /* Lightbox */
+        /* Lightbox (shared by the archive and the project images) */
         .lightbox {
             display: none;
             position: fixed;
@@ -220,25 +370,26 @@
             justify-content: center;
             cursor: zoom-out;
         }
-
         .lightbox.active { display: flex; }
-
         .lightbox img {
-            width: min(90vw, 90vh);
-            height: min(90vw, 90vh);
+            max-width: 90vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
             object-fit: contain;
+            border-radius: 4px;
             user-select: none;
         }
-
-        .lb-btn {
+        .lightbox.square img { width: min(90vw, 90vh); height: min(90vw, 90vh); }
+        .lb-btn, .trail-close {
             position: absolute;
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
             background: rgba(0, 0, 0, 0.6);
             border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 50%;
             color: #fff;
-            font-size: 22px;
+            font-size: 24px;
             line-height: 1;
             cursor: pointer;
             display: flex;
@@ -246,12 +397,11 @@
             justify-content: center;
             transition: background 0.3s;
         }
-
-        .lb-btn:hover { background: rgba(255, 255, 255, 0.15); }
+        .lb-btn:hover, .trail-close:hover { background: rgba(255, 255, 255, 0.15); }
+        .trail-close { position: static; }
         .lb-close { top: 20px; right: 20px; }
         .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
         .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
-
         .lb-counter {
             position: absolute;
             bottom: 20px;
@@ -262,7 +412,7 @@
             opacity: 0.7;
         }
 
-        /* Trail mode: a blank screen that slides appear on as the cursor moves. */
+        /* Full-screen trail mode (from the archive view) */
         .trail-stage {
             display: none;
             position: fixed;
@@ -273,14 +423,10 @@
             touch-action: none;
             cursor: crosshair;
         }
-
         .trail-stage.active { display: block; }
-
         .trail-bar {
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             padding: 24px 40px;
             display: flex;
             justify-content: space-between;
@@ -288,23 +434,18 @@
             z-index: 100000;
             pointer-events: none;
         }
-
         .trail-bar > * { pointer-events: auto; }
-
         .trail-hint {
             position: absolute;
-            top: 50%;
-            left: 50%;
+            top: 50%; left: 50%;
             transform: translate(-50%, -50%);
             font-size: 14px;
             color: var(--text-muted);
             transition: opacity 0.4s;
             pointer-events: none;
         }
-
         .trail-stage.touched .trail-hint { opacity: 0; }
-
-        .trail-slide {
+        .trail-stage .trail-slide {
             position: absolute;
             width: clamp(140px, 22vmin, 300px);
             aspect-ratio: 1;
@@ -315,48 +456,38 @@
             animation: slide-in 0.25s ease-out;
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
-
-        /* Autoplay (touch screens): slower, softer cross-fade. */
         .trail-auto .trail-slide {
             animation-duration: 0.7s;
             animation-timing-function: ease-in-out;
             transition-duration: 0.9s;
             transition-timing-function: ease-in-out;
         }
-
         .trail-slide.is-leaving {
             opacity: 0;
             transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.85);
         }
-
         @keyframes slide-in {
             from { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.85); }
             to   { opacity: 1; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1); }
         }
+        /* Exit mirrors the entrance: same 0.25s, same fade and 85% scale, played in reverse */
+        @keyframes slide-out {
+            from { opacity: 1; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1); }
+            to   { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.85); }
+        }
+        .shake-layer .trail-slide.is-leaving { animation: slide-out 0.25s ease-in forwards; transition: none; }
 
         @media (prefers-reduced-motion: reduce) {
             .trail-slide { animation: none; transition: none; }
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        header.hidden {
-            transform: translateY(-100%);
-            transition: transform 0.3s ease-in-out;
+            .marquee { overflow-x: auto; }
+            .marquee-track { animation: none; }
         }
 
         .theme-toggle {
             position: fixed;
-            bottom: 24px;
-            right: 24px;
+            bottom: 24px; right: 24px;
             z-index: 1001;
-            width: 40px;
-            height: 40px;
+            width: 40px; height: 40px;
             background: var(--card-bg);
             border-radius: 50%;
             cursor: pointer;
@@ -367,25 +498,13 @@
             align-items: center;
             justify-content: center;
         }
-
-        .theme-toggle:hover {
-            transform: scale(1.1);
-        }
-
-        .theme-toggle svg {
-            width: 20px;
-            height: 20px;
-            fill: var(--text);
-            transition: opacity 0.3s ease;
-        }
-
+        .theme-toggle:hover { transform: scale(1.1); }
+        .theme-toggle svg { width: 20px; height: 20px; fill: var(--text); transition: opacity 0.3s ease; }
         .moon-icon { display: block; }
         .sun-icon { display: none; }
-
         [data-theme="light"] .moon-icon { display: none; }
         [data-theme="light"] .sun-icon { display: block; }
 
-        /* Mobile menu button */
         .menu-btn {
             display: none;
             background: none;
@@ -405,10 +524,7 @@
         .mobile-nav {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             background: var(--bg);
             z-index: 1001;
             flex-direction: column;
@@ -433,23 +549,45 @@
             font-size: 32px;
             cursor: pointer;
         }
+
         @media (max-width: 1024px) {
             .archive-grid { grid-template-columns: repeat(4, 1fr); }
         }
         @media (max-width: 768px) {
-            .header-content, .archive-hero { padding: 0 16px; }
+            .header-content, .hero, .content, .project-nav, .archive-grid { padding: 0 16px; }
             header { padding: 16px 0; }
             nav { display: none; }
             .menu-btn { display: block; }
             main { padding-top: 80px; padding-bottom: 60px; }
-            .archive-hero { flex-direction: column; align-items: flex-start; margin-bottom: 24px; }
-            .archive-hero h1 { font-size: 28px; }
-            .archive-grid { grid-template-columns: repeat(2, 1fr); padding: 0 16px; }
+            .hero { margin-bottom: 24px; align-items: flex-start; }
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 17px; }
+            .content { gap: 16px; }
+            .section-head, .story { margin-top: 24px; }
+            .section-head h2, .copy h2 { font-size: 28px; }
+            .section-head p, .copy p { font-size: 17px; }
+            .split, .two-col { grid-template-columns: 1fr; gap: 12px; }
+            .four-col { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .stack { contain: none; gap: 12px; }
+            .stack > * { flex: none; }
+            .stack > .tilt-crop, .split > .tilt-crop { aspect-ratio: var(--ar); }
+            .stack > .media-missing { aspect-ratio: var(--ar, 1); }
+            .marquee-track img { width: 60vw; margin-right: 12px; }
+            .soon-glass { font-size: 20px; }
+            .project-nav { margin-top: 40px; gap: 16px; }
+            .project-nav a { font-size: 14px; }
+            .archive-grid { grid-template-columns: repeat(2, 1fr); }
             .trail-bar { padding: 16px; }
             .lb-prev { left: 8px; }
             .lb-next { right: 8px; }
             .lb-close { top: 12px; right: 12px; }
+            .lb-btn, .trail-close { width: 44px; height: 44px; }
+            .lb-counter { bottom: 12px; font-size: 12px; }
             .theme-toggle { bottom: 16px; right: 16px; width: 44px; height: 44px; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 24px; }
+            .section-head h2, .copy h2 { font-size: 24px; }
         }
     </style>
   </head>
@@ -477,33 +615,225 @@
     </div>
 
     <main>
-      <section class="archive-hero">
+      <section class="hero fade-in">
         <div>
           <h1>Color Transparency</h1>
-          <p>An archive of digitized 35 mm slides collected from my grandfather's studio. Each image is a part of my family's story, and I've used the slides to make my own pieces of artwork.</p>
+          <p>My research on the interaction between light and color, through the use of transparent film. I took family film slides from the 1960–90’s and adapted them into mediums like posters, books, motion and furniture, helping me learn more about where I come from and how I can tell that story.</p>
         </div>
-        <div class="archive-controls">
-          <button class="trail-btn" id="mode-trail" aria-label="Trail mode" title="Trail mode">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 3v15.5l4.2-4 2.8 6.3 2.4-1.1-2.8-6.2H18.5z" />
-            </svg>
+        <div class="view-controls">
+          <button class="icon-btn" id="trail-open" aria-label="Full-screen slide trail" title="Full-screen slide trail" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v15.5l4.2-4 2.8 6.3 2.4-1.1-2.8-6.2H18.5z" /></svg>
+          </button>
+          <button class="icon-btn" id="view-toggle" aria-pressed="false" aria-label="Show the slide archive" title="Slide archive">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5v5H3zM9.5 3h5v5h-5zM16 3h5v5h-5zM3 9.5h5v5H3zM9.5 9.5h5v5h-5zM16 9.5h5v5h-5zM3 16h5v5H3zM9.5 16h5v5h-5zM16 16h5v5h-5z" /></svg>
           </button>
         </div>
       </section>
 
-      <div class="archive-grid" id="archive-grid"></div>
+      <!-- Project view: the Figma layout ("Screens - Desktop" → Color Transparency) -->
+      <div class="project-view" id="project-view">
+        <div class="content">
+
+          <!-- Intro video (Figma: full-width frame under the title) -->
+          <video class="fade-in" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/title-card-poster.webp" style="aspect-ratio: 970 / 600;">
+            <source src="projects/color-transparency/title-card.mp4" type="video/mp4" />
+          </video>
+
+          <!-- The Story -->
+          <div class="split story fade-in" style="--cols: 841fr 455fr;">
+            <div class="copy">
+              <h2>The Story</h2>
+              <p>Through film photography, my grandfather documented the lives of his family, his career as a cardiothoracic surgeon and as an artist, preserving hundreds of memories as film slides.</p>
+              <p>I digitized these slides and adapted them into various mediums including posters, books, and animations. These works retell old stories that otherwise would have been lost to time.</p>
+            </div>
+            <img src="projects/color-transparency/story-slide.webp" alt="A family photo mounted in a 35 mm film slide" loading="lazy" />
+          </div>
+
+          <!-- Figma "for color transparency": scanning setup beside the slide sequence (animated WebP, transparent) -->
+          <div class="split fade-in" style="--cols: 1.3333fr 1.0077fr;">
+            <img src="projects/color-transparency/slide-scanning-setup.webp" alt="Camera on a light box, photographing film slides" width="1800" height="1350" loading="lazy" />
+            <img src="projects/color-transparency/slides-sequence.webp?v=2" alt="Sequence of digitized family film slides" width="782" height="776" loading="lazy" style="object-fit: contain; object-position: right center; border-radius: 0;" />
+          </div>
+
+          <!-- YouTube video (thumbnail until the video is published) -->
+          <div class="section-head fade-in">
+            <h2>YouTube Video</h2>
+            <p>A presentation of my research on film transparency and the story of how all of its content was collected and adapted into its final forms.</p>
+          </div>
+          <button type="button" class="video-soon fade-in" id="video-soon" aria-label="Color Transparency video, coming soon">
+            <img src="projects/color-transparency/video-thumbnail.webp" alt="" loading="lazy" data-no-lightbox />
+            <span class="soon-glass" aria-live="polite">Video coming soon</span>
+          </button>
+
+          <!-- Collage Poster -->
+          <div class="section-head fade-in">
+            <h2>Collage Poster</h2>
+            <p>This large-scale poster uses a portrait of my grandfather overlayed in a blur over a grid of the many images that he captured and stored. By taking a close look you can get lost in the stories it contains.</p>
+          </div>
+          <div class="split fade-in" style="--cols: 664fr 715fr;">
+            <img src="projects/color-transparency/collage-poster.webp" alt="Collage poster" loading="lazy" />
+            <div class="stack">
+              <div class="tilt-crop tilt-crop--collage" style="--f: 378.7; --ar: 707 / 378.7;" data-full="projects/color-transparency/collage-poster-full.webp">
+                <img src="projects/color-transparency/collage-poster-full.webp" alt="Collage poster detail" loading="lazy" />
+              </div>
+              <img src="projects/color-transparency/collage-mockup.webp" alt="Collage poster mockups" loading="lazy" style="--f: 476.7;" />
+            </div>
+          </div>
+
+          <!-- Posters -->
+          <div class="section-head fade-in">
+            <h2>Posters</h2>
+            <p>These are the product of printing images out on transparent film and scanning them stacked on top of one another inside of a photo scanner. The color blending happens naturally through the overlap.</p>
+          </div>
+          <div class="split fade-in" style="--cols: 669fr 730fr;">
+            <img src="projects/color-transparency/poster-final.webp" alt="Color Transparency poster" loading="lazy" />
+            <div class="stack">
+              <div class="tilt-crop tilt-crop--poster" style="--f: 390.6; --ar: 730 / 390.6;" data-full="projects/color-transparency/poster-detail.webp">
+                <img src="projects/color-transparency/poster-detail.webp" alt="Poster detail" loading="lazy" />
+              </div>
+              <img src="projects/color-transparency/poster-mockup.webp" alt="Poster on a concrete wall" loading="lazy" style="--f: 487;" />
+            </div>
+          </div>
+          <img class="fade-in" src="projects/color-transparency/poster-series-wall.webp" alt="Poster series pasted on a wall" loading="lazy" />
+          <div class="marquee fade-in" id="poster-marquee" aria-label="Poster series">
+            <div class="marquee-track" id="marquee-track">
+              <img src="projects/color-transparency/poster-series-01.webp" alt="Poster series 1" loading="lazy" />
+              <img src="projects/color-transparency/poster-series-02.webp" alt="Poster series 2" loading="lazy" />
+              <img src="projects/color-transparency/poster-series-03.webp" alt="Poster series 3" loading="lazy" />
+              <img src="projects/color-transparency/poster-series-04.webp" alt="Poster series 4" loading="lazy" />
+              <img src="projects/color-transparency/poster-series-05.webp" alt="Poster series 5" loading="lazy" />
+              <img src="projects/color-transparency/poster-series-06.webp" alt="Poster series 6" loading="lazy" />
+              <img src="projects/color-transparency/poster-series-07.webp" alt="Poster series 7" loading="lazy" />
+              <img src="projects/color-transparency/poster-series-08.webp" alt="Poster series 8" loading="lazy" />
+              <img src="projects/color-transparency/poster-series-09.webp" alt="Poster series 9" loading="lazy" />
+              <img src="projects/color-transparency/poster-series-10.webp" alt="Poster series 10" loading="lazy" />
+              <img src="projects/color-transparency/poster-series-11.webp" alt="Poster series 11" loading="lazy" />
+            </div>
+          </div>
+          <video class="fade-in" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/scanner-poster.webp" style="aspect-ratio: 4 / 3;">
+            <source src="projects/color-transparency/scanner.mp4" type="video/mp4" />
+          </video>
+
+          <!-- Book -->
+          <div class="section-head fade-in">
+            <h2>Book</h2>
+            <p>A saddle-stitched 8.5 x 6.5” zine made fully with transparent film. Images overlap and create a new composition at the flip of each page. Notice the shadows created from the transparency of the pages.</p>
+          </div>
+          <div class="split fade-in" style="--cols: 883fr 500fr;">
+            <img src="projects/color-transparency/book-cover.webp" alt="The Color Transparency zine held up in sunlight" loading="lazy" />
+            <div class="stack">
+              <img src="projects/color-transparency/book-1.webp" alt="Book spread" loading="lazy" />
+              <img src="projects/color-transparency/book-2.webp" alt="Book spread" loading="lazy" />
+              <img src="projects/color-transparency/book-3.webp" alt="Book spread" loading="lazy" />
+            </div>
+          </div>
+
+          <!-- Analog Motion -->
+          <div class="section-head fade-in">
+            <h2>Analog Motion</h2>
+            <p>A gif sequenced from custom-made film slides and projected onto the wall using a custom-made handheld projector made from a flashlight, 3d printed parts, and a camera lens. Special thanks to @madewithade for advice on the build.</p>
+          </div>
+          <video class="fade-in" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/eyeball-square-poster.webp" style="aspect-ratio: 1 / 1; object-fit: cover; width: 100%; max-width: 640px; margin: 0 auto;">
+            <source src="projects/color-transparency/eyeball-square.mp4" type="video/mp4" />
+          </video>
+          <div class="split fade-in" style="--cols: 827fr 543fr;">
+            <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/slides-window-poster.webp" style="aspect-ratio: 3 / 4;">
+              <source src="projects/color-transparency/slides-window.mp4" type="video/mp4" />
+            </video>
+            <div class="stack">
+              <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/laser-cutter-1-poster.webp" style="aspect-ratio: 1 / 1;">
+              <source src="projects/color-transparency/laser-cutter-1.mp4" type="video/mp4" />
+            </video>
+              <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/laser-cutter-2-poster.webp" style="aspect-ratio: 1 / 1;">
+              <source src="projects/color-transparency/laser-cutter-2.mp4" type="video/mp4" />
+            </video>
+            </div>
+          </div>
+          <!-- Handheld projector: copy only, no heading -->
+          <div class="section-head fade-in">
+            <p style="max-width: 630px;" data-rag-below="630">This is a handheld projector made from 3D-printed parts, a flashlight, and multiple adapters that connect it all to a camera lens. I can put any film slide into it, and it projects onto any surface. I use my phone’s camera to capture all of the slides frame by frame.</p>
+          </div>
+          <video class="fade-in" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/projector-assembly-poster.webp" style="aspect-ratio: 4 / 3;">
+            <source src="projects/color-transparency/projector-assembly.mp4" type="video/mp4" />
+          </video>
+          <div class="split fade-in" style="--cols: 779fr 598fr;">
+            <img src="projects/color-transparency/motion-slides.webp" alt="Custom film slides for the animation" loading="lazy" />
+            <img src="projects/color-transparency/motion-projector-hand.webp" alt="The handheld projector" loading="lazy" />
+          </div>
+
+          <!-- Lamp -->
+          <div class="section-head fade-in">
+            <h2>“Open Heart Surgery” Lamp</h2>
+            <p>With an aim to make with the physical material of film slides, I took the images that were most abundant, photos taken mid-operation, and used them to cover a lampshade. The lampshade illuminates all images at once, allowing the viewer to simultaneously see dozens of moments of life being saved.</p>
+          </div>
+          <div class="split fade-in" style="--cols: 697fr 681fr;">
+            <img src="projects/color-transparency/lamp-1.webp" alt="Open Heart Surgery lamp" loading="lazy" />
+            <div class="stack">
+              <img src="projects/color-transparency/lamp-2.webp" alt="Lampshade detail" loading="lazy" />
+              <img src="projects/color-transparency/lamp-3.webp" alt="Lampshade lit red" loading="lazy" />
+            </div>
+          </div>
+          <div class="two-col fade-in">
+            <img src="projects/color-transparency/lamp-4.webp" alt="Lamp lit red" loading="lazy" />
+            <img src="projects/color-transparency/lamp-5.webp" alt="Lamp outdoors" loading="lazy" />
+          </div>
+          <div class="split fade-in" style="--cols: 923fr 424fr;">
+            <img src="projects/color-transparency/lamp-6.webp" alt="Slides laid out for the lampshade" loading="lazy" />
+            <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/lamp-timelapse-poster.webp" style="aspect-ratio: 423.9 / 614.9;">
+              <source src="projects/color-transparency/lamp-timelapse.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <!-- Postcard Series -->
+          <div class="section-head fade-in">
+            <h2>Postcard Series</h2>
+            <p>Using the idea of image overlay, these postcards aim to create a modified scene that goes beyond what one image could express on its own. Through these collages, motion can be insinuated, or new meaning formed.</p>
+          </div>
+          <div class="four-col fade-in">
+            <img src="projects/color-transparency/postcard-1.webp" alt="Postcard 1" loading="lazy" />
+            <img src="projects/color-transparency/postcard-2.webp" alt="Postcard 2" loading="lazy" />
+            <img src="projects/color-transparency/postcard-3.webp" alt="Postcard 3" loading="lazy" />
+            <img src="projects/color-transparency/postcard-4.webp" alt="Postcard 4" loading="lazy" />
+          </div>
+          <img class="fade-in" src="projects/color-transparency/postcards-spread.webp" alt="The postcard series" loading="lazy" />
+
+          <!-- Title card intro -->
+          <div class="section-head fade-in">
+            <h2>Title Card Intro</h2>
+            <p>This motion was captured by filming inside the eyehole of a ViewMaster 3D. The film reel are images from Thomas Jefferson’s Estate in Virginia, the Monticello, which was a common stop my dad’s family made while on their trips to and from Maryland.</p>
+          </div>
+          <video class="fade-in" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/title-card-poster.webp" style="aspect-ratio: 970 / 600;">
+              <source src="projects/color-transparency/title-card.mp4" type="video/mp4" />
+            </video>
+          <video class="fade-in" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="projects/color-transparency/lightbox-scanning-poster.webp" style="aspect-ratio: 4 / 3;">
+            <source src="projects/color-transparency/lightbox-scanning.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <!-- Archive view: every digitized slide -->
+      <div class="archive-view" id="archive-view" hidden>
+        <div class="archive-grid" id="archive-grid"></div>
+      </div>
+
+      <div class="project-nav fade-in">
+        <a href="bottlecap.html" class="prev-project">← Back: Coors Banquet</a>
+        <a href="lvol.html" class="next-project">Next: Lady Vol Hockey →</a>
+      </div>
     </main>
-    <footer>sam.brott © All Rights Reserved.</footer>
+    <script src="portfolio-closing.js"></script>
 
     <div class="trail-stage" id="trail-stage" aria-hidden="true">
       <div class="trail-bar">
         <a href="index.html" class="logo">sam.brott</a>
-        <button class="mode-btn" id="trail-exit">Grid</button>
+        <button class="trail-close" id="trail-exit" aria-label="Close">&times;</button>
       </div>
       <div class="trail-hint">Move your cursor</div>
     </div>
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Slide viewer">
+    <div class="shake-layer" id="shake-layer" aria-hidden="true"></div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
       <img id="lb-img" alt="" />
       <button class="lb-btn lb-close" id="lb-close" aria-label="Close">&times;</button>
       <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">&lsaquo;</button>
@@ -535,10 +865,10 @@
         const HIDDEN = new Set([46, 47, 48, 50, 51, 52, 54, 55, 56, 57, 58, 59,
                                 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 112]);
         const IDS = Array.from({ length: 205 }, (_, i) => i + 1).filter((n) => !HIDDEN.has(n));
-        const COUNT = IDS.length;
         const pad = (n) => String(n).padStart(3, '0');
         const sm = (n) => 'archive/sm/' + pad(n) + '.webp';
         const lg = (n) => 'archive/lg/' + pad(n) + '.webp';
+        const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
         /* Theme (shared with the rest of the portfolio) */
         function toggleTheme() {
@@ -568,61 +898,54 @@
             document.body.style.overflow = '';
         }
 
-        /* Grid */
-        const grid = document.getElementById('archive-grid');
-        const frag = document.createDocumentFragment();
-        IDS.forEach((n, i) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.setAttribute('aria-label', 'Open slide ' + n);
-            b.dataset.i = i;
-            const img = document.createElement('img');
-            img.src = sm(n);
-            img.alt = 'Film slide ' + n;
-            img.width = 640;
-            img.height = 640;
-            img.loading = i < 24 ? 'eager' : 'lazy';
-            img.decoding = 'async';
-            img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
-            b.appendChild(img);
-            frag.appendChild(b);
-        });
-        grid.appendChild(frag);
-        grid.querySelectorAll('img').forEach((img) => { if (img.complete) img.classList.add('loaded'); });
-        grid.addEventListener('click', (e) => {
-            const b = e.target.closest('button[data-i]');
-            if (b) openLightbox(+b.dataset.i);
+        /* Scroll reveal */
+        const revealer = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) { e.target.classList.add('visible'); revealer.unobserve(e.target); }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach((el) => revealer.observe(el));
+
+        /* Poster marquee: a second copy of the set makes the loop seamless */
+        const track = document.getElementById('marquee-track');
+        Array.from(track.children).forEach((img) => {
+            const copy = img.cloneNode(true);
+            copy.alt = '';
+            copy.setAttribute('aria-hidden', 'true');
+            copy.dataset.dup = '1';
+            track.appendChild(copy);
         });
 
-        /* Lightbox: show the small image at once, swap in the large one when it arrives */
+        /* Lightbox: one viewer for project images and archive slides */
         const lb = document.getElementById('lightbox');
         const lbImg = document.getElementById('lb-img');
         const lbCounter = document.getElementById('lb-counter');
-        let current = 0; // index into IDS
+        let items = [];     // [{ src, hi, alt }]
+        let current = 0;
         let opener = null;
 
-        const wrap = (i) => ((i % COUNT) + COUNT) % COUNT;
+        const wrap = (i) => ((i % items.length) + items.length) % items.length;
         function show(i) {
             current = wrap(i);
-            const n = IDS[current];
-            lbImg.alt = 'Film slide ' + n;
-            lbCounter.textContent = (current + 1) + ' / ' + COUNT;
+            const it = items[current];
+            lbImg.alt = it.alt;
+            lbCounter.textContent = (current + 1) + ' / ' + items.length;
+            if (!it.hi) { lbImg.src = it.src; return; }
             const hi = new Image();
-            hi.src = lg(n);
-            if (hi.complete) {
-                lbImg.src = hi.src;
-            } else {
-                // Not cached yet: show the small version in the same frame, then sharpen.
-                lbImg.src = sm(n);
+            hi.src = it.hi;
+            if (hi.complete) { lbImg.src = hi.src; }
+            else {
+                lbImg.src = it.src;                         // small one at once, sharpen when ready
                 const want = current;
                 hi.onload = () => { if (want === current) lbImg.src = hi.src; };
             }
-            // Warm the neighbours so arrowing through feels instant.
-            [current + 1, current - 1].forEach((k) => { new Image().src = lg(IDS[wrap(k)]); });
+            [current + 1, current - 1].forEach((k) => { const n = items[wrap(k)]; if (n.hi) new Image().src = n.hi; });
         }
-        function openLightbox(n) {
+        function openLightbox(list, i, square) {
+            items = list;
             opener = document.activeElement;
-            show(n);
+            lb.classList.toggle('square', !!square);
+            show(i);
             lb.classList.add('active');
             document.body.style.overflow = 'hidden';
             document.getElementById('lb-close').focus();
@@ -630,39 +953,153 @@
         function closeLightbox() {
             lb.classList.remove('active');
             document.body.style.overflow = '';
-            if (opener) opener.focus();
+            if (opener && opener.focus) opener.focus();
         }
         document.getElementById('lb-close').onclick = closeLightbox;
         document.getElementById('lb-prev').onclick = (e) => { e.stopPropagation(); show(current - 1); };
         document.getElementById('lb-next').onclick = (e) => { e.stopPropagation(); show(current + 1); };
         lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbImg) closeLightbox(); });
 
-        /* Trail mode */
-        const stage = document.getElementById('trail-stage');
-        const trail = SlideTrail(stage, { ids: IDS, max: 14 });
-        const btnTrail = document.getElementById('mode-trail');
+        // Project images in page order; tilt crops open the whole artwork; marquee copies skipped.
+        const projectView = document.getElementById('project-view');
+        const projectEls = Array.from(projectView.querySelectorAll('.content img, .tilt-crop'))
+            .filter((el) => !el.closest('.tilt-crop') || el.classList.contains('tilt-crop'))
+            .filter((el) => !el.dataset.dup && !el.hasAttribute('data-no-lightbox'));
+        const projectItems = projectEls.map((el) => el.classList.contains('tilt-crop')
+            ? { src: el.dataset.full, alt: el.querySelector('img').alt }
+            : { src: el.currentSrc || el.src, alt: el.alt });
+        projectView.addEventListener('click', (e) => {
+            let el = e.target.closest('.tilt-crop') || e.target.closest('.content img');
+            if (!el || el.hasAttribute('data-no-lightbox')) return;
+            if (el.dataset.dup) {                            // a marquee copy: open its original
+                const k = Array.from(track.children).indexOf(el) % (track.children.length / 2);
+                el = track.children[k];
+            }
+            const i = projectEls.indexOf(el);
+            if (i >= 0) openLightbox(projectItems, i, false);
+        });
 
-        const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-        let stopAuto = null;
-        if (isTouch) {
-            stage.classList.add('trail-auto', 'touched');
-            trail.setActive(false);
+        /* YouTube placeholder: click to frost the thumbnail, click again to clear it */
+        document.getElementById('video-soon').addEventListener('click', (e) => {
+            e.stopPropagation();
+            e.currentTarget.classList.toggle('is-open');
+        });
+
+        /* Shake-to-reveal (Figma note: like the macOS shake-to-find cursor). Shaking the
+           cursor anywhere on the page starts the slide trail; it vanishes the moment the cursor stops.
+           The trail script listens on its own element, so moves are passed on to the layer. */
+        const shakeLayer = document.getElementById('shake-layer');
+        if (!isTouch) {
+            const shakeTrail = SlideTrail(shakeLayer, { ids: IDS, max: 14, spacing: 70 });
+            shakeTrail.setActive(false);
+            let lastX = null, lastDir = 0, turns = [], shaking = false, idle = null;
+            const blocked = () => lb.classList.contains('active') || stage.classList.contains('active');
+            const stopShake = () => {
+                shaking = false;
+                clearTimeout(idle);
+                shakeTrail.setActive(false);
+                // Every slide plays the reverse of its entrance, starting now, then is removed.
+                // (clear() takes them out of the trail; putting them back lets the exit play.)
+                const kids = Array.from(shakeLayer.children);
+                const going = kids.filter((n) => !n.classList.contains('is-leaving'));
+                kids.forEach((n) => { if (n.classList.contains('is-leaving')) n.remove(); });   // already faded
+                shakeTrail.clear();
+                going.forEach((n) => { n.classList.add('is-leaving'); shakeLayer.appendChild(n); });
+                setTimeout(() => going.forEach((n) => n.remove()), 250);
+            };
+            document.addEventListener('pointermove', (e) => {
+                if (e.pointerType !== 'mouse' || blocked()) { if (shaking) stopShake(); return; }
+                const now = performance.now();
+                if (lastX !== null) {
+                    const dx = e.clientX - lastX;
+                    if (Math.abs(dx) > 3) {
+                        const dir = Math.sign(dx);
+                        if (lastDir && dir !== lastDir) turns.push(now);
+                        lastDir = dir;
+                    }
+                }
+                lastX = e.clientX;
+                turns = turns.filter((t) => now - t < 700);
+                if (!shaking && turns.length >= 3) { shaking = true; shakeTrail.setActive(true); }
+                if (!shaking) return;
+                if (turns.length === 0) { stopShake(); return; }      // moving smoothly again
+                clearTimeout(idle);
+                idle = setTimeout(stopShake, 100);                    // cursor at rest = stop
+                shakeLayer.dispatchEvent(new PointerEvent('pointermove', { clientX: e.clientX, clientY: e.clientY }));
+            }, { passive: true });
+            document.documentElement.addEventListener('mouseleave', () => {
+                lastX = null; lastDir = 0; turns = [];
+                if (shaking) stopShake();
+            });
         }
 
-        function setMode(mode) {
-            const on = mode === 'trail';
+        /* Archive toggle: the slide grid swaps in for the project content */
+        const archiveView = document.getElementById('archive-view');
+        const grid = document.getElementById('archive-grid');
+        const toggle = document.getElementById('view-toggle');
+        const trailOpen = document.getElementById('trail-open');
+        const slideItems = IDS.map((n) => ({ src: sm(n), hi: lg(n), alt: 'Film slide ' + n }));
+        let gridBuilt = false;
+
+        function buildGrid() {
+            const frag = document.createDocumentFragment();
+            IDS.forEach((n, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', 'Open slide ' + n);
+                b.dataset.i = i;
+                const img = document.createElement('img');
+                img.src = sm(n);
+                img.alt = 'Film slide ' + n;
+                img.width = 640;
+                img.height = 640;
+                img.loading = i < 24 ? 'eager' : 'lazy';
+                img.decoding = 'async';
+                img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+                b.appendChild(img);
+                frag.appendChild(b);
+            });
+            grid.appendChild(frag);
+            grid.querySelectorAll('img').forEach((img) => { if (img.complete) img.classList.add('loaded'); });
+            gridBuilt = true;
+        }
+        grid.addEventListener('click', (e) => {
+            const b = e.target.closest('button[data-i]');
+            if (b) openLightbox(slideItems, +b.dataset.i, true);
+        });
+
+        function setArchive(on) {
+            if (on && !gridBuilt) buildGrid();
+            archiveView.hidden = !on;
+            projectView.hidden = on;
+            trailOpen.hidden = !on;
+            toggle.setAttribute('aria-pressed', String(on));
+            toggle.setAttribute('aria-label', on ? 'Back to the project' : 'Show the slide archive');
+            toggle.title = on ? 'Back to the project' : 'Slide archive';
+            projectView.querySelectorAll('video').forEach((v) => { if (on) v.pause(); else v.play().catch(() => {}); });
+            history.replaceState(null, '', on ? '#archive' : location.pathname);
+        }
+        toggle.onclick = () => setArchive(toggle.getAttribute('aria-pressed') !== 'true');
+        if (location.hash === '#archive') setArchive(true);
+
+        /* Full-screen trail mode */
+        const stage = document.getElementById('trail-stage');
+        const trail = SlideTrail(stage, { ids: IDS, max: 14 });
+        let stopAuto = null;
+        if (isTouch) { stage.classList.add('trail-auto', 'touched'); trail.setActive(false); }
+        function setTrail(on) {
             if (isTouch && !on && stopAuto) { stopAuto(); stopAuto = null; }
             stage.classList.toggle('active', on);
             stage.setAttribute('aria-hidden', String(!on));
             document.body.style.overflow = on ? 'hidden' : '';
-            if (!on) { trail.clear(); stage.classList.remove('touched'); btnTrail.focus(); }
+            if (!on) { trail.clear(); stage.classList.remove('touched'); trailOpen.focus(); }
             else {
                 document.getElementById('trail-exit').focus();
-                if (isTouch && !stopAuto) stopAuto = trail.autoplay(550); // start once the stage is visible
+                if (isTouch && !stopAuto) stopAuto = trail.autoplay(550);
             }
         }
-        btnTrail.onclick = () => setMode('trail');
-        document.getElementById('trail-exit').onclick = () => setMode('grid');
+        trailOpen.onclick = () => setTrail(true);
+        document.getElementById('trail-exit').onclick = () => setTrail(false);
         stage.addEventListener('pointermove', () => stage.classList.add('touched'));
 
         document.addEventListener('keydown', (e) => {
@@ -671,7 +1108,7 @@
                 if (e.key === 'ArrowLeft') show(current - 1);
                 if (e.key === 'ArrowRight') show(current + 1);
             } else if (stage.classList.contains('active') && e.key === 'Escape') {
-                setMode('grid');
+                setTrail(false);
             }
         });
     </script>

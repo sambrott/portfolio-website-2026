@@ -1,0 +1,88 @@
+/* About + Contact block at the end of every project page (BRAND_SYSTEM.md §6, §9).
+   Injected by portfolio-closing.js; uses the page's theme tokens. */
+.closing {
+  max-width: 1200px;
+  margin: 80px auto 0;
+  padding: 60px 40px 0;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 60px;
+}
+
+.closing h2 {               /* same as page titles and section titles */
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.closing p {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 720px;
+}
+
+.closing p + p { margin-top: 20px; }
+
+.closing-about {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.closing-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 40% top;
+  border-radius: 4px;
+  display: block;
+}
+
+.closing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.closing-links a {
+  display: inline-block;
+  padding: 12px 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.closing-links a:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.closing-footer {
+  padding: 60px 40px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .closing { margin-top: 60px; padding: 40px 16px 0; gap: 40px; }
+  .closing h2 { font-size: 28px; }
+  .closing p { font-size: 17px; }
+  .closing-about { grid-template-columns: 1fr; gap: 24px; }
+  .closing-photo { max-width: 240px; }
+  .closing-footer { padding: 40px 16px; }
+}
+
+@media (max-width: 480px) {
+  .closing h2 { font-size: 24px; }
+}
