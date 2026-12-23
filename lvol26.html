@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="favicon.ico" sizes="120x120" />
+    <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="portfolio-scrollbar.css" />
+    <link rel="stylesheet" href="portfolio-header.css?v=20261222c" />
+    <link rel="stylesheet" href="portfolio-grain.css" />
+    <script src="portfolio-rag.js" defer></script>
+    <link rel="stylesheet" href="portfolio-closing.css?v=20261222c" />
+    <link rel="stylesheet" href="portfolio-viewer.css?v=20261222c" />
+    <title>Lady Vol Hockey ’26-27 | sam.brott</title>
+    <meta property="og:title" content="sam.brott" />
+    <meta property="og:description" content="Portfolio of Sam Brott — branding, graphics, and web design." />
+    <meta property="og:image" content="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772868648/portfolio_thumbnail_enxqyt.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="sam.brott" />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772868648/portfolio_thumbnail_enxqyt.jpg" />
+    <style>
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --text-muted: #888;
+            --border: #222;
+            --card-bg: #111;
+        }
+
+        [data-theme="light"] {
+            --bg: #fff;
+            --text: #21211F;
+            --text-muted: #666;
+            --border: #e0e0e0;
+            --card-bg: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--bg);
+            padding: 30px 0;
+            border-bottom: none;
+            transition: background 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: normal;
+            line-height: normal;
+            font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: normal;
+            line-height: normal;
+            font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.6;
+        }
+
+        main {
+            padding-top: 100px;
+            padding-bottom: 80px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 40px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            max-width: 720px;
+        }
+
+        .hero p + p { margin-top: 20px; }
+        .hero p.hand-set { max-width: 830px; }                          /* lines set by hand when there is room */
+        @media (max-width: 900px) { .hand-br { display: none; } }
+
+        /* Section heading (BRAND_SYSTEM §1): 16px row gap + 44px = 60px before each section */
+        .section-head { margin-top: 44px; scroll-margin-top: 100px; }
+        .section-head h2 { font-size: 42px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 12px; }
+        .section-head h2 a { color: inherit; text-decoration: none; }
+        .section-head h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+        .section-head h2 .ext { width: 0.5em; height: 0.5em; margin-left: 0.15em; vertical-align: 0.5em; }
+        .section-head p { font-size: 20px; line-height: 1.5; color: var(--text-muted); max-width: 570px; text-wrap: pretty; }
+
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;                  /* same as the gap inside the grids: every row evenly spaced */
+        }
+
+        .content img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .content img:hover {
+            transform: scale(1.01);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .two-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Schedule: centred at its Figma width (896 of 1400) */
+        .content .solo { width: 64%; margin: 0 auto; }
+
+        .content video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            cursor: pointer;
+            background: var(--card-bg);
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .three-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-nav {
+            max-width: 1200px;
+            margin: 60px auto 0;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 15px;
+            transition: opacity 0.3s;
+        }
+
+        .project-nav a:hover {
+            opacity: 0.6;
+        }
+
+        .prev-project {
+            text-align: left;
+        }
+
+        .next-project {
+            text-align: right;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            width: 90vw;
+            height: 90vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Viewer: Game Day animations get 4:5 / 9:16 buttons (same switch as Make Me Modern) */
+        .lightbox-content { flex-direction: column; box-sizing: border-box; }
+        .lb-stage { position: relative; max-width: 100%; max-height: 100%; }
+        .lb-stage > * {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .lb-stage > .on { opacity: 1; }
+        .lb-controls { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; }
+        .lb-formats { display: flex; gap: 8px; }
+        .lb-formats[hidden] { display: none; }
+        .lb-formats button {
+            min-width: 64px;
+            height: 40px;
+            padding: 0 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font: 500 14px "Helvetica Neue", Helvetica, Arial, sans-serif;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+        .lb-formats button:hover { background: rgba(255, 255, 255, 0.15); }
+        .lb-formats button[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            z-index: 2001;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            z-index: 2001;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1001;
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text);
+            transition: opacity 0.3s ease;
+        }
+
+        .moon-icon { display: block; }
+        .sun-icon { display: none; }
+
+        [data-theme="light"] .moon-icon { display: none; }
+        [data-theme="light"] .sun-icon { display: block; }
+
+        /* Mobile menu button */
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1002;
+        }
+        .menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg);
+            z-index: 1001;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+        .mobile-nav.active { display: flex; }
+        .mobile-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 500;
+        }
+        .close-menu {
+            position: absolute;
+            top: 24px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 32px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .header-content, .hero, .content, .project-nav {
+                padding: 0 16px;
+            }
+            header { padding: 20px 0; }
+            nav { display: none; }
+            .menu-btn { display: block; }
+            main { padding-top: 80px; padding-bottom: 60px; }
+            .hero { margin-bottom: 24px; }
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 17px; }
+            .content { gap: 12px; }
+            .two-col { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            .content .solo { width: 100%; }
+            .section-head { margin-top: 28px; }   /* 12 + 28 = 40px on phones */
+            .section-head h2 { font-size: 28px; }
+            .section-head p { font-size: 17px; }
+            .three-col { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            .project-nav { margin-top: 40px; gap: 16px; }
+            .project-nav a { font-size: 14px; }
+            .lightbox-nav { width: 44px; height: 44px; font-size: 20px; }
+            .lightbox-prev { left: 8px; }
+            .lightbox-next { right: 8px; }
+            .lightbox-close { top: 12px; right: 12px; width: 44px; height: 44px; }
+            .lightbox-counter { bottom: 12px; font-size: 12px; }
+            .theme-toggle { bottom: 16px; right: 16px; width: 44px; height: 44px; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 24px; }
+            .section-head h2 { font-size: 24px; }
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+  </head>
+  <body>
+    <header id="main-header">
+        <div class="header-content">
+            <a href="index.html" class="logo">sam.brott</a>
+            <nav>
+                <a href="index.html">Work</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button class="menu-btn" onclick="openMobileNav()" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-nav" id="mobile-nav">
+        <button class="close-menu" onclick="closeMobileNav()" aria-label="Close menu">&times;</button>
+        <a href="index.html" onclick="closeMobileNav()">Work</a>
+        <a href="about.html" onclick="closeMobileNav()">About</a>
+        <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+    </div>
+
+    <main>
+      <section class="hero fade-in">
+        <h1>Lady Vol Hockey ’26-27</h1>
+        <p>This is an active role with the University of Tennessee. The work follows a curated team branding that aligns with both the University's brand guidelines and the wishes of the team. The work shows the full vibrancy of the signature orange, white and blue of the Lady Vols.</p>
+      </section>
+
+      <div class="content">
+        <img class="solo fade-in" src="projects/lvol26/schedule.webp" alt="Tennessee Women’s Hockey fall 2026 schedule" width="1080" height="1350" srcset="projects/lvol26/schedule-700.webp 700w, projects/lvol26/schedule-760.webp 760w, projects/lvol26/schedule.webp 1080w" sizes="(max-width: 768px) 62vw, 717px" fetchpriority="high" />
+        <div class="two-col fade-in">
+          <img src="projects/lvol26/senior-game.webp" alt="Senior Game graphic for October 25 against Georgia, number 14 Abigail Stem: a blue hockey helmet over the words Senior Game repeated" width="1200" height="1500" srcset="projects/lvol26/senior-game-700.webp 700w, projects/lvol26/senior-game-760.webp 760w, projects/lvol26/senior-game.webp 1200w" sizes="(max-width: 768px) 62vw, 552px" loading="lazy" />
+          <img src="projects/lvol26/home-opener.webp" alt="Home Opener graphic for October 2 against Auburn, number 14 Stem in front of the Smoky Mountains" width="1200" height="1500" srcset="projects/lvol26/home-opener-700.webp 700w, projects/lvol26/home-opener-760.webp 760w, projects/lvol26/home-opener.webp 1200w" sizes="(max-width: 768px) 62vw, 552px" loading="lazy" />
+        </div>
+        <div class="two-col fade-in">
+          <video data-src="projects/lvol26/gameday-oct24-45.mp4" data-src-sm="projects/lvol26/gameday-oct24-45-720.mp4" data-poster="projects/lvol26/gameday-oct24-45-poster.webp" data-formats="projects/lvol26/gameday-oct24-45.mp4|projects/lvol26/gameday-oct24-916.mp4" data-formats-sm="projects/lvol26/gameday-oct24-45-720.mp4|projects/lvol26/gameday-oct24-916-720.mp4" data-start="0" width="1080" height="1350" muted loop playsinline preload="none" aria-label="Animated game day graphic for October 24 against Georgia, number 33 Zoe Wyatt"></video>
+          <video data-src="projects/lvol26/gameday-nov7-45.mp4" data-src-sm="projects/lvol26/gameday-nov7-45-720.mp4" data-poster="projects/lvol26/gameday-nov7-45-poster.webp" data-formats="projects/lvol26/gameday-nov7-45.mp4|projects/lvol26/gameday-nov7-916.mp4" data-formats-sm="projects/lvol26/gameday-nov7-45-720.mp4|projects/lvol26/gameday-nov7-916-720.mp4" data-start="0" width="1080" height="1350" muted loop playsinline preload="none" aria-label="Animated game day graphic for November 7 against UNC, number 2 Emily Yu"></video>
+        </div>
+        <div class="two-col fade-in">
+          <video data-src="projects/lvol26/gameday-sept5-916.mp4" data-src-sm="projects/lvol26/gameday-sept5-916-720.mp4" data-poster="projects/lvol26/gameday-sept5-916-poster.webp" data-formats="projects/lvol26/gameday-sept5-45.mp4|projects/lvol26/gameday-sept5-916.mp4" data-formats-sm="projects/lvol26/gameday-sept5-45-720.mp4|projects/lvol26/gameday-sept5-916-720.mp4" data-start="1" width="1080" height="1920" muted loop playsinline preload="none" aria-label="Animated season opener graphic for September 5 against Clemson, number 1 Kat Garabedian"></video>
+          <video data-src="projects/lvol26/gameday-sept6-916.mp4" data-src-sm="projects/lvol26/gameday-sept6-916-720.mp4" data-poster="projects/lvol26/gameday-sept6-916-poster.webp" data-formats="projects/lvol26/gameday-sept6-45.mp4|projects/lvol26/gameday-sept6-916.mp4" data-formats-sm="projects/lvol26/gameday-sept6-45-720.mp4|projects/lvol26/gameday-sept6-916-720.mp4" data-start="1" width="1080" height="1920" muted loop playsinline preload="none" aria-label="Animated game day graphic for September 6 against Clemson, number 20 Luna Casella"></video>
+        </div>
+        <div class="three-col fade-in">
+          <img src="projects/lvol26/win-1.webp" alt="Win graphic: Tennessee beats Clemson 5 to 4" width="1200" height="1500" srcset="projects/lvol26/win-1-760.webp 760w, projects/lvol26/win-1.webp 1200w" sizes="(max-width: 768px) 62vw, 363px" loading="lazy" />
+          <img src="projects/lvol26/win-2.webp" alt="Win graphic: Tennessee beats Carolina 7 to 2" width="1200" height="1500" srcset="projects/lvol26/win-2-760.webp 760w, projects/lvol26/win-2.webp 1200w" sizes="(max-width: 768px) 62vw, 363px" loading="lazy" />
+          <img src="projects/lvol26/win-3.webp" alt="Win graphic: Tennessee beats Auburn 4 to 3" width="1200" height="1500" srcset="projects/lvol26/win-3-760.webp 760w, projects/lvol26/win-3.webp 1200w" sizes="(max-width: 768px) 62vw, 363px" loading="lazy" />
+        </div>
+        <div class="three-col fade-in">
+          <img src="projects/lvol26/commit-elie-black.webp" alt="Commitment graphic for Elie Black, number 53, forward from Buffalo, New York" width="1080" height="1350" srcset="projects/lvol26/commit-elie-black-760.webp 760w, projects/lvol26/commit-elie-black.webp 1080w" sizes="(max-width: 768px) 62vw, 363px" loading="lazy" />
+          <img src="projects/lvol26/commit-madi-resseguie.webp" alt="Commitment graphic for Madi Resseguie, number 41" width="1080" height="1350" srcset="projects/lvol26/commit-madi-resseguie-760.webp 760w, projects/lvol26/commit-madi-resseguie.webp 1080w" sizes="(max-width: 768px) 62vw, 363px" loading="lazy" />
+          <img src="projects/lvol26/commit-gabby-hernandez.webp" alt="Commitment graphic for Gabby Hernandez, number 5" width="1080" height="1350" srcset="projects/lvol26/commit-gabby-hernandez-760.webp 760w, projects/lvol26/commit-gabby-hernandez.webp 1080w" sizes="(max-width: 768px) 62vw, 363px" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="project-nav fade-in">
+        <a href="lvol.html" class="prev-project">← Back: Lady Vol Hockey ’25-26</a>
+        <a href="postcards.html" class="next-project">Next: Postcards →</a>
+      </div>
+    </main>
+    <script src="portfolio-closing.js?v=20261222c"></script>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close"><svg class="viewer-icon viewer-icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Previous"><svg class="viewer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="lightbox-content" id="lightbox-content">
+            <div class="lb-stage" id="lb-stage"></div>
+            <div class="lb-controls">
+                <div class="lb-formats" id="lb-formats" role="group" aria-label="Format" hidden>
+                    <button type="button" data-f="0">4:5</button>
+                    <button type="button" data-f="1">9:16</button>
+                </div>
+            </div>
+        </div>
+        <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="Next"><svg class="viewer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="moon-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="5" fill="#000"/>
+            <line x1="12" y1="1" x2="12" y2="3" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="21" x2="12" y2="23" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="1" y1="12" x2="3" y2="12" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="21" y1="12" x2="23" y2="12" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        let lastScrollTop = 0;
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            const st = window.pageYOffset;
+            if (st > 100) {
+                header.classList.toggle('hidden', st > lastScrollTop);
+            } else {
+                header.classList.remove('hidden');
+            }
+            lastScrollTop = st <= 0 ? 0 : st;
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        const phone = matchMedia('(max-width: 768px)').matches;
+
+        // Phones: rows that stack to one column fade in item by item, not as a pair
+        if (phone) {
+            document.querySelectorAll('.content > .two-col.fade-in, .content > .three-col.fade-in').forEach((row) => {
+                row.classList.remove('fade-in');
+                row.querySelectorAll(':scope > img, :scope > video').forEach((el) => { el.classList.add('fade-in'); observer.observe(el); });
+            });
+        }
+
+        // Animations: load when near the screen (smaller files on phones), play only while visible
+        const videos = Array.from(document.querySelectorAll('.content video'));
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(({ target: v, isIntersecting }) => {
+                if (isIntersecting) {
+                    if (!v.src) v.src = phone || v.clientWidth * devicePixelRatio <= 760 ? v.dataset.srcSm : v.dataset.src;   // standard screens: the 720 copy is sharp enough
+                    v.play().catch(() => {});
+                } else if (v.src) {
+                    v.pause();
+                }
+            });
+        }, { rootMargin: '300px 0px' });
+        videos.forEach((v) => videoObserver.observe(v));
+
+        // stills for the animations load a little ahead of the scroll, not with the page
+        const posterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(({ target: v, isIntersecting }) => {
+                if (isIntersecting) { v.poster = v.dataset.poster; posterObserver.unobserve(v); }
+            });
+        }, { rootMargin: '900px 0px' });
+        videos.forEach((v) => posterObserver.observe(v));
+
+        /* Viewer. Both versions of an animation play at once on one clock, so switching format is instant. */
+        const FORMAT_AR = [4 / 5, 9 / 16];
+        const items = Array.from(document.querySelectorAll('.content img, .content video')).map((el) => {
+            const video = el.tagName === 'VIDEO';
+            const list = video ? (phone ? el.dataset.formatsSm : el.dataset.formats) : null;
+            return { el, video, sets: list ? list.split('|') : null, start: video ? +el.dataset.start : 0,
+                     src: video ? null : el.src,                     // the full-size file, not the phone copy
+                     alt: el.getAttribute('alt') || el.getAttribute('aria-label') || '',
+                     ar: el.width / el.height };
+        });
+        items.forEach((it, i) => it.el.addEventListener('click', () => openLightbox(i)));
+
+        const lb = document.getElementById('lightbox');
+        const stage = document.getElementById('lb-stage');
+        const formatBar = document.getElementById('lb-formats');
+        const formatButtons = Array.from(formatBar.querySelectorAll('button'));
+        let currentIndex = 0, format = 0, layers = [], syncTimer = 0;
+        const active = () => (items[currentIndex].sets ? format : 0);
+
+        function fit(ar) {
+            const box = document.getElementById('lightbox-content');
+            const reserve = formatBar.hidden ? 0 : 56;
+            box.style.paddingBottom = reserve + 'px';     // media centres in the space above the buttons
+            const W = box.clientWidth, H = box.clientHeight - reserve;
+            let w = W, h = W / ar;
+            if (h > H) { h = H; w = H * ar; }
+            stage.style.width = Math.round(w) + 'px';
+            stage.style.height = Math.round(h) + 'px';
+        }
+
+        function show() {
+            const it = items[currentIndex];
+            layers.forEach((l, i) => l.classList.toggle('on', i === active()));
+            formatButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === format)));
+            fit(it.sets ? FORMAT_AR[format] : it.ar);
+        }
+
+        // keep the hidden version on the visible one's clock
+        function keepInSync() {
+            const lead = layers[active()];
+            if (!lead || lead.tagName !== 'VIDEO' || lead.paused) return;
+            const d = lead.duration;
+            layers.forEach((v) => {
+                if (v === lead || !v.duration) return;
+                let off = v.currentTime - lead.currentTime;
+                if (off > d / 2) off -= d; else if (off < -d / 2) off += d;
+                if (Math.abs(off) > 0.25) { v.currentTime = lead.currentTime; v.playbackRate = 1; }
+                else if (Math.abs(off) > 0.012) v.playbackRate = off > 0 ? 0.92 : 1.08;
+                else v.playbackRate = 1;
+                if (v.paused) v.play().catch(() => {});
+            });
+        }
+
+        function build() {
+            clearInterval(syncTimer);
+            layers.forEach((l) => { if (l.tagName === 'VIDEO') { l.pause(); l.removeAttribute('src'); l.load(); } });
+            stage.innerHTML = '';
+            const it = items[currentIndex];
+            formatBar.hidden = !it.sets;
+            layers = (it.sets || [it.src]).map((src) => {
+                let m;
+                if (it.video) {
+                    m = document.createElement('video');
+                    m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'auto';
+                    m.setAttribute('playsinline', ''); m.setAttribute('aria-label', it.alt);
+                } else {
+                    m = document.createElement('img');
+                    m.alt = it.alt;
+                }
+                m.src = src;
+                stage.appendChild(m);
+                return m;
+            });
+            if (it.video) {
+                // start both versions together once both can play, then hold them together
+                let ready = 0;
+                layers.forEach((v) => v.addEventListener('canplay', function go() {
+                    v.removeEventListener('canplay', go);
+                    if (++ready === layers.length) layers.forEach((x) => { x.currentTime = 0; x.play().catch(() => {}); });
+                }));
+                syncTimer = setInterval(keepInSync, 250);
+            }
+            show();
+            document.getElementById('lightbox-counter').textContent = `${currentIndex + 1} / ${items.length}`;
+        }
+
+        formatButtons.forEach((b, i) => b.addEventListener('click', (e) => { e.stopPropagation(); format = i; show(); }));
+
+        function openLightbox(index) {
+            currentIndex = index;
+            format = items[index].start;     // open on the format shown on the page
+            lb.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            build();
+        }
+        function closeLightbox() {
+            lb.classList.remove('active');
+            document.body.style.overflow = '';
+            clearInterval(syncTimer);
+            layers.forEach((l) => { if (l.tagName === 'VIDEO') l.pause(); });
+        }
+        function navigateLightbox(direction) {
+            currentIndex = (currentIndex + direction + items.length) % items.length;
+            if (items[currentIndex].sets) format = items[currentIndex].start;
+            build();
+        }
+        addEventListener('resize', () => { if (lb.classList.contains('active')) show(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('lightbox').classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigateLightbox(-1);
+            if (e.key === 'ArrowRight') navigateLightbox(1);
+        });
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+
+        // Mobile nav
+        function openMobileNav() {
+            document.getElementById('mobile-nav').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileNav() {
+            document.getElementById('mobile-nav').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+    <script src="portfolio-grain.js"></script>
+    <script src="portfolio-viewer.js?v=20261222c"></script>
+  </body>
+</html>

@@ -3,6 +3,8 @@
 .lightbox .lightbox-close,
 .lightbox .lightbox-nav,
 .lightbox .lb-btn,
+button.award-lightbox__close,
+button.award-lightbox__nav,
 button.trail-close {
   width: 56px;
   height: 56px;
@@ -36,4 +38,12 @@ button.trail-close:focus-visible { background: none; opacity: 1; }
   button.trail-close { width: 48px; height: 48px; }
   .viewer-icon { width: 30px; height: 30px; }
   .viewer-icon--close { width: 28px; height: 28px; }
+}
+
+/* Award viewer (Rehearsal): same bare icons; drop its old drawn-in icons and hover circle. */
+button.award-lightbox__close::after, button.award-lightbox__nav::after { content: none; }
+button.award-lightbox__close:hover, button.award-lightbox__nav:hover,
+button.award-lightbox__close:focus-visible, button.award-lightbox__nav:focus-visible { background: none; opacity: 1; }
+@media (max-width: 768px) {
+  button.award-lightbox__close, button.award-lightbox__nav { width: 48px; height: 48px; }
 }
