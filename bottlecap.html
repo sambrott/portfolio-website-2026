@@ -7,7 +7,7 @@
     <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="portfolio-scrollbar.css" />
-    <link rel="stylesheet" href="portfolio-header.css?v=20261222d" />
+    <link rel="stylesheet" href="portfolio-header.css?v=20261223a" />
     <link rel="stylesheet" href="portfolio-grain.css" />
     <script src="portfolio-rag.js" defer></script>
     <link rel="stylesheet" href="portfolio-closing.css?v=20261223a" />
@@ -578,6 +578,12 @@
                 <a href="about.html">About</a>
                 <a href="contact.html">Contact</a>
             </nav>
+            <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode" onclick="toggleTheme(); this.setAttribute('aria-checked', document.documentElement.getAttribute('data-theme') === 'light')">
+                <span class="theme-switch__knob">
+                    <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+                </span>
+            </button>
             <button class="menu-btn" onclick="openMobileNav()" aria-label="Open menu">
                 <span></span>
                 <span></span>
@@ -648,22 +654,6 @@
         <div class="lightbox-counter" id="lightbox-counter"></div>
     </div>
 
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
-        <svg class="moon-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-        <svg class="sun-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="12" r="5" fill="#000"/>
-            <line x1="12" y1="1" x2="12" y2="3" stroke="#000" stroke-width="2" stroke-linecap="round"/>
-            <line x1="12" y1="21" x2="12" y2="23" stroke="#000" stroke-width="2" stroke-linecap="round"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="#000" stroke-width="2" stroke-linecap="round"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="#000" stroke-width="2" stroke-linecap="round"/>
-            <line x1="1" y1="12" x2="3" y2="12" stroke="#000" stroke-width="2" stroke-linecap="round"/>
-            <line x1="21" y1="12" x2="23" y2="12" stroke="#000" stroke-width="2" stroke-linecap="round"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="#000" stroke-width="2" stroke-linecap="round"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="#000" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-    </button>
 
     <script>
         function toggleTheme() {
@@ -676,6 +666,8 @@
 
         const savedTheme = localStorage.getItem('theme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
+        document.querySelectorAll('.theme-switch').forEach(function (b) { b.setAttribute('aria-checked', savedTheme === 'light'); });
+        setTimeout(function () { document.documentElement.classList.add('theme-ready'); }, 50);   /* the switch slides only on clicks, not on load */
 
         let lastScrollTop = 0;
         const header = document.getElementById('main-header');
