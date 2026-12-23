@@ -8,7 +8,7 @@
     <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="portfolio-scrollbar.css" />
-    <link rel="stylesheet" href="booch-banner.css?v=20261223c" />
+    <link rel="stylesheet" href="booch-banner.css?v=20261223d" />
     <link rel="stylesheet" href="portfolio-header.css?v=20261223a" />
     <link rel="stylesheet" href="portfolio-closing.css?v=20261223a" />
     <link rel="stylesheet" href="portfolio-grain.css" />
@@ -161,10 +161,9 @@
         #exile-card .project-image { object-position: 50% 46%; }
         #lakeshore-card .project-image { object-position: 50% 58%; }   /* keeps the entrance sign in the crop */   /* keeps space above the book on short screens */
         /* Couscous: the green wordmark is its own layer over the looping footage, 88% of the card's width so it shows whole at every size.
-           It appears on hover (always shown on touch screens, like the titles) */
-        #couscous-card .cous-word { position: absolute; left: 50%; top: 50%; width: 88%; height: auto; translate: -50% -50%; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
-        #couscous-card:hover .cous-word, #couscous-card:focus-visible .cous-word { opacity: 1; }
-        @media (hover: none) { #couscous-card .cous-word { opacity: 1; } }
+           It shows while the footage is out of focus and hides when it is sharp (timings in the script at the end) */
+        #couscous-card .cous-word { position: absolute; left: 50%; top: 50%; width: 88%; height: auto; translate: -50% -50%; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
+        #couscous-card.is-soft .cous-word { opacity: 1; }
         #nets-card .nets-crt { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; pointer-events: none; }   /* CRT shader drawn over the banner video (nets-crt.js) */
         .banquet-hero {
             background-color: #AE122A;
@@ -801,7 +800,7 @@
                     <source media="(max-width: 768px)" src="projects/nets/banner-900.mp4" type="video/mp4" />
                     <source src="projects/nets/banner.mp4" type="video/mp4" />
                 </video>
-                <span class="project-title">NBA Theme Night: Brooklyn “Bred”</span>
+                <span class="project-title">NBA Theme Night: <span style="white-space: nowrap">Brooklyn “Bred”</span></span>
             </a>
             <a href="couscous.html" class="project-card" id="couscous-card" aria-label="Couscous, a custom typeface">   <!-- temporary banner until the final one is decided -->
                 <video class="project-image" muted loop playsinline autoplay preload="metadata" poster="projects/couscous/banner-poster.webp" aria-label="COUSCOUS in green couscous lettering over footage of the MADE YOU LOOK banner in the Art + Architecture building">
@@ -1162,6 +1161,20 @@
             var b = document.getElementById('booch-banner');
             if (!b || !('IntersectionObserver' in window)) return;
             new IntersectionObserver(function (e) { b.classList.toggle('is-paused', !e[0].isIntersecting); }).observe(b);
+        })();
+    </script>
+    <script>
+        /* Couscous banner: show the wordmark while the footage is out of focus (seconds into banner.mp4, measured frame by frame) */
+        (function () {
+            var card = document.getElementById('couscous-card'), v = card && card.querySelector('video');
+            if (!v) return;
+            var soft = [[4.55, 7.15], [9.85, 11.2], [15.05, 15.45]];
+            function tick() {
+                var t = v.currentTime, on = soft.some(function (w) { return t >= w[0] && t < w[1]; });
+                card.classList.toggle('is-soft', on);
+                requestAnimationFrame(tick);
+            }
+            tick();
         })();
     </script>
 </body>

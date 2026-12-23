@@ -37,9 +37,6 @@
 .bb-c5 { background: rgba(0, 0, 0, 0.1); }
 .bb-bg, .bb-stage i { animation-duration: 14.850089s; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: both; }
 .bb.is-paused .bb-bg, .bb.is-paused .bb-stage i { animation-play-state: paused; }   /* off screen (index.html) */
-@media (prefers-reduced-motion: reduce) {   /* a still of the full orange logo */
-  .bb .bb-bg, .bb .bb-stage i { animation-play-state: paused !important; animation-delay: -1.6s; }
-}
 
 .bb-b .bb-bg { animation-name: bb-b-bg-op; }
 .bb-b .bb-n1 { animation-name: bb-b-n1-op; }

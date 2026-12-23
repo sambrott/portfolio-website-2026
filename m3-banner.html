@@ -342,6 +342,7 @@ function animate() {
   group.rotation.z = swayZ;
   group.scale.setScalar(breathe);
   group.position.y = Math.sin(lifeT * 1.4) * 0.028;
+  group.position.x = innerWidth <= 768 ? Math.sin(lifeT * 0.5) * 0.03 : 0;   /* phones: a slow, subtle left-right drift (about 12.5s a swing), like the up-down bob */
   stepThemeFade(now);
   renderer.render(scene, camera);
 }
