@@ -2,11 +2,24 @@
    leaves shader effects out), ported from its WGSL to WebGL and drawn over the clean banner video.
    Settings are the ones on the banner's Title Slide layer; the effect works in that layer's space
    (2080 x 1169, sitting 176 / 134 px up and left of the 1728 x 900 banner), so the curve, mask and
-   vignette land where they do in Figma at any card size. Without WebGL the plain video shows. */
+   vignette land where they do in Figma at any card size. Without WebGL the plain video shows.
+   SHIFT moves the banner down a touch on wide cards (MacBook Pro 16") to even out the logo; it is
+   capped at what the crop leaves spare, so it never opens a gap, and the shader follows it. */
 (function () {
   const card = document.getElementById('nets-card');
   if (!card) return;
   const video = card.querySelector('video');
+  const SHIFT = 8;   // CSS px
+  const BAN_ASPECT = 1728 / 900;
+  let shiftCss = 0;
+  function place() {
+    const r = video.getBoundingClientRect();
+    const spare = r.width / BAN_ASPECT - r.height;          // banner height cropped away by object-fit: cover
+    shiftCss = spare > 0 ? Math.min(SHIFT, spare / 2) : 0;
+    video.style.objectPosition = shiftCss ? `50% calc(50% + ${shiftCss.toFixed(2)}px)` : '';
+  }
+  place();
+  addEventListener('resize', place);
   const canvas = document.createElement('canvas');
   canvas.className = 'nets-crt';
   canvas.setAttribute('aria-hidden', 'true');
@@ -19,6 +32,7 @@ precision highp float;
 uniform sampler2D tex;
 uniform vec2 res;
 uniform float t;
+uniform float shift;   // canvas px
 const vec2 V = vec2(2080.0, 1169.0);      // Title Slide (the layer carrying the effect)
 const vec2 OFF = vec2(176.0, 134.0);      // banner's position inside it
 const vec2 BAN = vec2(1728.0, 900.0);     // banner frame
@@ -78,7 +92,7 @@ void main() {
   vec2 c = vec2(gl_FragCoord.x / res.x, 1.0 - gl_FragCoord.y / res.y);
   float cardAspect = res.x / res.y, banAspect = BAN.x / BAN.y;
   vec2 b = c;
-  if (cardAspect > banAspect) b.y = 0.5 + (c.y - 0.5) * (banAspect / cardAspect);
+  if (cardAspect > banAspect) { float hi = res.x / banAspect; b.y = (c.y * res.y - ((res.y - hi) * 0.5 + shift)) / hi; }
   else b.x = 0.5 + (c.x - 0.5) * (cardAspect / banAspect);
   vec2 uv = (b * BAN + OFF) / V;
 
@@ -179,7 +193,7 @@ void main() {
   const loc = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const uRes = gl.getUniformLocation(prog, 'res'), uT = gl.getUniformLocation(prog, 't');
+  const uRes = gl.getUniformLocation(prog, 'res'), uT = gl.getUniformLocation(prog, 't'), uShift = gl.getUniformLocation(prog, 'shift');
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -203,6 +217,7 @@ void main() {
     if (hasFrame) {
       size();
       gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uShift, shiftCss * canvas.height / Math.max(1, video.getBoundingClientRect().height));
       gl.uniform1f(uT, (now * 0.001 * 0.78) % 1024);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       if (!canvas.isConnected) video.insertAdjacentElement('afterend', canvas);

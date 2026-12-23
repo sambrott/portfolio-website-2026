@@ -190,21 +190,6 @@
         /* Pairs keep both pieces whole at the same height: columns follow each piece's shape (Figma widths) */
         .photo-pair { display: grid; grid-template-columns: var(--cols); gap: 16px; }
         .photo-pair > * { height: 100%; object-fit: cover; }
-
-        /* Arena videos have sound: a bare speaker icon (like the viewer buttons) turns it on and off */
-        .sound-wrap { position: relative; }
-        .sound-btn {
-            position: absolute; right: 6px; bottom: 6px;
-            width: 52px; height: 52px; padding: 0;
-            display: flex; align-items: center; justify-content: center;
-            background: none; border: 0; color: #fff; cursor: pointer;
-            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
-            transition: opacity 0.3s;
-        }
-        .sound-btn:hover { opacity: 0.7; }
-        .sound-btn svg { width: 30px; height: 30px; }
-        .sound-btn[data-state="on"] .snd-x, .sound-btn[data-state="off"] .snd-waves { display: none; }
-
         .content video {
             width: 100%;
             height: auto;
@@ -525,14 +510,8 @@
       </section>
 
       <div class="content">
-        <div class="sound-wrap fade-in">
-          <video data-audio data-src="projects/nets/jumbotron.mp4" data-src-sm="projects/nets/jumbotron-720.mp4" data-sm-w="1280" data-poster="projects/nets/jumbotron-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Arena jumbotron animation: Slam Dunk graffiti, a loading screen and dunk replays in red and black"></video>
-          <button class="sound-btn" type="button" data-state="off" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5h3.5L11 5.5v13l-4.5-4H3z" fill="currentColor"/><path class="snd-waves" d="M14.5 9a4 4 0 0 1 0 6M17 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-x" d="M15 9.5l5 5M20 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-        </div>
-        <div class="sound-wrap fade-in">
-          <video data-audio data-src="projects/nets/ribbon.mp4" data-src-sm="projects/nets/ribbon-720.mp4" data-sm-w="1280" data-poster="projects/nets/ribbon-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Arena ribbon board animation: Dunk graffiti and a Dunk Cam banner running along the upper deck"></video>
-          <button class="sound-btn" type="button" data-state="off" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5h3.5L11 5.5v13l-4.5-4H3z" fill="currentColor"/><path class="snd-waves" d="M14.5 9a4 4 0 0 1 0 6M17 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-x" d="M15 9.5l5 5M20 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-        </div>
+        <video class="fade-in" data-audio data-src="projects/nets/jumbotron.mp4" data-src-sm="projects/nets/jumbotron-720.mp4" data-sm-w="1280" data-poster="projects/nets/jumbotron-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Arena jumbotron animation: Slam Dunk graffiti, a loading screen and dunk replays in red and black"></video>
+        <video class="fade-in" data-audio data-src="projects/nets/ribbon.mp4" data-src-sm="projects/nets/ribbon-720.mp4" data-sm-w="1280" data-poster="projects/nets/ribbon-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Arena ribbon board animation: Dunk graffiti and a Dunk Cam banner running along the upper deck"></video>
         <div class="photo-pair fade-in" style="--cols: minmax(0, 787fr) minmax(0, 578fr);">
           <img src="projects/nets/logo-tile.webp" alt="BRK LYN NETS graffiti logomark in red and black" width="1600" height="1465" srcset="projects/nets/logo-tile-800.webp 800w, projects/nets/logo-tile.webp 1600w" sizes="(max-width: 768px) 62vw, 640px" loading="lazy" />
           <video data-src="projects/nets/bred.mp4" data-src-sm="projects/nets/bred-720.mp4" data-sm-w="720" data-poster="projects/nets/bred-poster.webp" width="1200" height="1500" muted loop playsinline preload="none" aria-label="Brooklyn Bred poster animation: stacked red type, then photo collages of Brooklyn players and the Brooklyn Nets roundel"></video>
@@ -648,51 +627,6 @@
         }, { rootMargin: '300px 0px' });
         videos.forEach((v) => videoObserver.observe(v));
 
-        /* Sound: browsers only allow it after the visitor clicks, taps or presses a key on the page.
-           From then on the arena video most in view plays with sound (one at a time, never both);
-           the speaker icon turns it off and on. The viewer plays with sound too. */
-        const audioVids = Array.from(document.querySelectorAll('.content video[data-audio]'));
-        let soundOn = true, preferred = null;
-        let activated = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
-        const seen = new Map();
-        function updateSound() {
-            const viewerOpen = document.getElementById('lightbox').classList.contains('active');
-            let best = preferred && (seen.get(preferred) || 0) > 0.2 ? preferred : null, top = 0.5;
-            if (!best) audioVids.forEach((v) => { const r = seen.get(v) || 0; if (r >= top) { best = v; top = r; } });
-            audioVids.forEach((v) => {
-                const audible = soundOn && activated && !viewerOpen && v === best;
-                if (audible && v.muted) {
-                    v.muted = false;
-                    if (v.src) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
-                } else if (!audible) v.muted = true;
-                const b = v.parentElement.querySelector('.sound-btn');
-                const on = !v.muted;
-                b.dataset.state = on ? 'on' : 'off';
-                b.setAttribute('aria-pressed', String(on));
-                b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
-            });
-        }
-        const soundObserver = new IntersectionObserver((entries) => {
-            entries.forEach((e) => seen.set(e.target, e.intersectionRatio));
-            updateSound();
-        }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
-        audioVids.forEach((v) => {
-            soundObserver.observe(v);
-            v.addEventListener('playing', updateSound);
-            v.parentElement.querySelector('.sound-btn').addEventListener('click', (e) => {
-                e.stopPropagation();
-                activated = true;
-                if (!v.muted) { soundOn = false; preferred = null; }
-                else { soundOn = true; preferred = v; if (!v.src) v.src = phone ? v.dataset.srcSm : v.dataset.src; }
-                updateSound();
-            });
-        });
-        ['pointerdown', 'keydown'].forEach((type) => addEventListener(type, (e) => {
-            if (activated || (e.target.closest && e.target.closest('.sound-btn'))) return;
-            activated = true;
-            setTimeout(updateSound, 0);
-        }, true));
-
         // stills for the animations load a little ahead of the scroll, not with the page
         const posterObserver = new IntersectionObserver((entries) => {
             entries.forEach(({ target: v, isIntersecting }) => {
@@ -764,7 +698,7 @@
                 let m;
                 if (it.video) {
                     m = document.createElement('video');
-                    m.muted = !(soundOn && it.el.hasAttribute('data-audio')); m.loop = true; m.playsInline = true; m.preload = 'auto';
+                    m.muted = !it.el.hasAttribute('data-audio'); m.volume = 0.5; m.loop = true; m.playsInline = true; m.preload = 'auto';
                     m.setAttribute('playsinline', ''); m.setAttribute('aria-label', it.alt);
                 } else {
                     m = document.createElement('img');
@@ -799,14 +733,12 @@
             lb.classList.add('active');
             document.body.style.overflow = 'hidden';
             build();
-            updateSound();
         }
         function closeLightbox() {
             lb.classList.remove('active');
             document.body.style.overflow = '';
             clearInterval(syncTimer);
             layers.forEach((l) => { if (l.tagName === 'VIDEO') l.pause(); });
-            updateSound();
         }
         function navigateLightbox(direction) {
             currentIndex = (currentIndex + direction + items.length) % items.length;
