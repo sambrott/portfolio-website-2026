@@ -134,6 +134,25 @@
 
         .hero p + p { margin-top: 20px; }
 
+        /* Section heading (BRAND_SYSTEM §1): 24px row gap + 36px = 60px section spacing */
+        .section-head { margin-top: 36px; }
+        .section-head h2 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+        .section-head h2 a { color: inherit; text-decoration: none; }
+        .section-head h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+        .section-head h2 a span { font-weight: 400; font-size: 0.6em; vertical-align: 0.35em; margin-left: 6px; }
+        .section-head p {
+            font-size: 20px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            max-width: 570px;
+            text-wrap: pretty;
+        }
         .content video {
             width: 100%;
             height: auto;
@@ -475,6 +494,9 @@
             cursor: pointer;
         }
         @media (max-width: 768px) {
+            .section-head { margin-top: 24px; }
+            .section-head h2 { font-size: 28px; }
+            .section-head p { font-size: 17px; }
             .header-content, .hero, .content, .project-nav {
                 padding: 0 16px;
             }
@@ -501,6 +523,7 @@
             .theme-toggle { bottom: 16px; right: 16px; width: 44px; height: 44px; }
         }
         @media (max-width: 480px) {
+            .section-head h2 { font-size: 24px; }
             .hero h1 { font-size: 24px; }
         }
 
@@ -575,6 +598,10 @@
               <source src="projects/m3/repeating-text-45.mp4" type="video/mp4" />
             </video>
           </div>
+          <div class="section-head fade-in">
+            <h2><a href="https://cruzzinnashville.com/" target="_blank" rel="noopener">Cruzzin’ Nashville<span aria-hidden="true">↗</span></a></h2>
+            <p>Open-air sightseeing tours with live, narrated guides: an easygoing ride past Broadway, Music Row and Nashville’s historic neighborhoods, made for families and first-time visitors.</p>
+          </div>
           <div class="four-col fade-in" id="food">
             <img src="projects/m3/food-relax.webp" alt="Relax: Cruzzin’ ad" width="1400" height="1400" srcset="projects/m3/food-relax-700.webp 700w, projects/m3/food-relax.webp 1400w" sizes="(max-width: 768px) 50vw, 268px" loading="lazy" />
             <img src="projects/m3/food-eat.webp" alt="Eat: Cruzzin’ ad" width="1400" height="1400" srcset="projects/m3/food-eat-700.webp 700w, projects/m3/food-eat.webp 1400w" sizes="(max-width: 768px) 50vw, 268px" loading="lazy" />
@@ -589,6 +616,10 @@
               <img src="projects/m3/cruzzin-sip-45.webp" alt="Cruzzin’ ad: Sip the south" width="1200" height="1504" srcset="projects/m3/cruzzin-sip-45-700.webp 700w, projects/m3/cruzzin-sip-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" data-formats="projects/m3/cruzzin-sip-11.webp|projects/m3/cruzzin-sip-45.webp|projects/m3/cruzzin-sip-916.webp" />
               <img src="projects/m3/cruzzin-hills-45.webp" alt="Cruzzin’ ad: Roll into the hills" width="1200" height="1500" srcset="projects/m3/cruzzin-hills-45-700.webp 700w, projects/m3/cruzzin-hills-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" data-formats="projects/m3/cruzzin-hills-11.webp|projects/m3/cruzzin-hills-45.webp|projects/m3/cruzzin-hills-916.webp" />
             </div>
+          </div>
+          <div class="section-head fade-in">
+            <h2><a href="https://migonline.com/" target="_blank" rel="noopener">Mortgage Investors Group<span aria-hidden="true">↗</span></a></h2>
+            <p>A Knoxville mortgage lender that has helped families across the Southeast buy and refinance homes since 1989, with local underwriters and Miggie the koala as its friendly face.</p>
           </div>
           <div class="marquee fade-in" data-dir="right" aria-label="Mortgage Investors Group ad series">
             <div class="marquee-track">
