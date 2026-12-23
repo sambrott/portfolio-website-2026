@@ -29,6 +29,10 @@
     </div>`;
   main.appendChild(section);
 
+  const labels = document.createElement('script');   // hover names under the contact icons
+  labels.src = 'portfolio-contact-labels.js';
+  document.body.appendChild(labels);
+
   if (!document.querySelector('footer')) {
     const footer = document.createElement('footer');
     footer.className = 'closing-footer';

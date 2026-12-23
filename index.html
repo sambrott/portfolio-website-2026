@@ -8,6 +8,8 @@
     <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="portfolio-scrollbar.css" />
+    <link rel="stylesheet" href="portfolio-header.css" />
+    <link rel="stylesheet" href="portfolio-closing.css" />
     <link rel="stylesheet" href="portfolio-grain.css" />
     <title>sam.brott</title>
     <meta property="og:title" content="sam.brott" />
@@ -86,7 +88,8 @@
             transition: opacity 0.3s;
         }
         nav a:hover { opacity: 0.5; }
-        main { padding-top: 80px; }
+        main { padding-top: 91px; }   /* = the top bar's height (portfolio-header.css) */
+        html body header .header-content { height: 91px; }   /* no border line here, so 1px taller to match the other pages */
         .projects-grid { display: flex; flex-direction: column; }
         .project-card {
             text-decoration: none;
@@ -316,7 +319,8 @@
             header { padding: 20px 0; }
             nav { display: none; }
             .menu-btn { display: block; }
-            main { padding-top: 70px; }
+            main { padding-top: 82px; }
+            html body header .header-content { height: 82px; }
             .project-image { height: 40vh; min-height: 250px; }
             .project-title {
                 opacity: 1;
@@ -785,6 +789,7 @@
         </div>
     </main>
     <footer>sam.brott © All Rights Reserved.</footer>
+    <script src="portfolio-closing.js"></script>   <!-- after the footer, so it does not add a second one -->
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
         <svg class="moon-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>

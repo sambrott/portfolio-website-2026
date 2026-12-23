@@ -1,0 +1,11 @@
+/* Top bar on every page: one size for the sam.brott logo and the Work / About / Contact links,
+   and one height for the bar (the largest one: 91px on laptops, 82px on phones, border included). */
+header .logo { font-size: 26px; }
+header nav a { font-size: 18px; }
+html body header { padding: 0; }
+html body header .header-content { height: 90px; }
+@media (max-width: 768px) {
+  header .logo { font-size: 22px; }
+  html body header .header-content { height: 81px; }
+  html body main { padding-top: 82px; }        /* content starts right below the bar */
+}
