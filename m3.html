@@ -102,8 +102,8 @@
 
         .fade-in {
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+            transform: translateY(24px);
+            transition: opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
         }
 
         .fade-in.visible {
@@ -135,7 +135,7 @@
         .hero p + p { margin-top: 20px; }
 
         /* Section heading (BRAND_SYSTEM §1): 24px row gap + 36px = 60px section spacing */
-        .section-head { margin-top: 36px; }
+        .section-head { margin-top: 44px; }   /* 16 + 44 = 60px before each section */
         .section-head h2 {
             font-size: 42px;
             font-weight: 700;
@@ -145,7 +145,7 @@
         }
         .section-head h2 a { color: inherit; text-decoration: none; }
         .section-head h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-        .section-head h2 a span { font-weight: 400; font-size: 0.6em; vertical-align: 0.35em; margin-left: 6px; }
+        .section-head h2 a .ext { width: 0.5em; height: 0.5em; margin-left: 0.15em; vertical-align: 0.5em; }   /* drawn arrow: the ↗ character turns into an emoji on iPhones */
         .section-head p {
             font-size: 20px;
             line-height: 1.5;
@@ -202,9 +202,18 @@
             will-change: transform;      /* one layer per ad: iPhone Safari leaves blanks in one very wide layer */
         }
         @keyframes marquee { to { transform: translateX(-50%); } }
+        @media (max-width: 768px) {
+            /* phones: no moving strips, one ad per row */
+            .marquee { overflow: visible; }
+            .marquee-track { flex-direction: column; width: auto; gap: 12px; animation: none; }
+            .content .marquee-track img { width: 100%; margin-right: 0; will-change: auto; }
+            .content .marquee-track img[data-dup] { display: none; }
+        }
 
         /* Viewer format switch */
-        .lightbox-content { flex-direction: column; gap: 16px; }
+        .lightbox-content { flex-direction: column; gap: 16px; box-sizing: border-box; }
+        /* buttons stay in one place at the bottom, whatever the media's size */
+        .lb-controls { position: absolute; left: 0; right: 0; bottom: 0; }
         .lb-stage { position: relative; max-width: 100%; max-height: calc(100% - 60px); }
         .lb-stage > * {
             position: absolute;
@@ -223,7 +232,9 @@
         .lb-controls > .lb-colors { grid-column: 3; justify-self: start; }
         @media (max-width: 600px) {
             /* not enough room beside them on phones: colours go centred underneath */
-            .lb-controls > .lb-colors { grid-column: 2; justify-self: center; margin-top: 10px; }
+            /* colours on their own row above, so the format buttons are always on the bottom line */
+            .lb-controls > .lb-colors { grid-column: 2; grid-row: 1; justify-self: center; margin-bottom: 10px; }
+            .lb-controls > .lb-formats:not(.lb-colors) { grid-row: 2; }
         }
         .lb-formats { display: flex; gap: 8px; }
         .lb-formats[hidden] { display: none; }
@@ -248,7 +259,7 @@
             padding: 0 40px;
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 16px;                  /* same as the gap inside the grids, so every row is evenly spaced */
         }
 
         .content img {
@@ -494,7 +505,7 @@
             cursor: pointer;
         }
         @media (max-width: 768px) {
-            .section-head { margin-top: 24px; }
+            .section-head { margin-top: 28px; }   /* 12 + 28 = 40px on phones */
             .section-head h2 { font-size: 28px; }
             .section-head p { font-size: 17px; }
             .header-content, .hero, .content, .project-nav {
@@ -507,11 +518,10 @@
             .hero { margin-bottom: 24px; }
             .hero h1 { font-size: 28px; }
             .hero p { font-size: 17px; }
-            .content { gap: 16px; }
+            .content { gap: 12px; }
             .two-col { grid-template-columns: minmax(0, 1fr); gap: 12px; }
             .three-col { grid-template-columns: minmax(0, 1fr); gap: 12px; }
             .four-col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-            .content .marquee-track img { width: 60vw; margin-right: 12px; }
             .content video:hover { transform: none; }
             .project-nav { margin-top: 40px; gap: 16px; }
             .project-nav a { font-size: 14px; }
@@ -599,7 +609,7 @@
             </video>
           </div>
           <div class="section-head fade-in">
-            <h2><a href="https://cruzzinnashville.com/" target="_blank" rel="noopener">Cruzzin’ Nashville<span aria-hidden="true">↗</span></a></h2>
+            <h2><a href="https://cruzzinnashville.com/" target="_blank" rel="noopener">Cruzzin’ Nashville<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></h2>
             <p>Open-air sightseeing tours with live, narrated guides: an easygoing ride past Broadway, Music Row and Nashville’s historic neighborhoods, made for families and first-time visitors.</p>
           </div>
           <div class="four-col fade-in" id="food">
@@ -618,7 +628,7 @@
             </div>
           </div>
           <div class="section-head fade-in">
-            <h2><a href="https://migonline.com/" target="_blank" rel="noopener">Mortgage Investors Group<span aria-hidden="true">↗</span></a></h2>
+            <h2><a href="https://migonline.com/" target="_blank" rel="noopener">Mortgage Investors Group<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></h2>
             <p>A Knoxville mortgage lender that has helped families across the Southeast buy and refinance homes since 1989, with local underwriters and Miggie the koala as its friendly face.</p>
           </div>
           <div class="marquee fade-in" data-dir="right" aria-label="Mortgage Investors Group ad series">
@@ -797,6 +807,7 @@
             const early = new IntersectionObserver((en) => {
                 if (!en.some((e) => e.isIntersecting)) return;
                 early.disconnect();
+                if (matchMedia('(max-width: 768px)').matches) return;   // phones: one ad per row, normal lazy loading
                 Array.from(track.children).forEach((img) => { img.loading = 'eager'; });
             }, { rootMargin: '1500px 0px' });
             early.observe(track.parentElement);
@@ -830,7 +841,9 @@
 
         function fit(ar) {
             const box = document.getElementById('lightbox-content');
-            const W = box.clientWidth, H = box.clientHeight - (formatBar.hidden ? 0 : (W < 420 && !colorBar.hidden ? 104 : 56));
+            const reserve = formatBar.hidden ? 0 : (box.clientWidth < 420 && !colorBar.hidden ? 104 : 56);
+            box.style.paddingBottom = reserve + 'px';     // media centres in the space above the buttons
+            const W = box.clientWidth, H = box.clientHeight - reserve;
             let w = W, h = W / ar;
             if (h > H) { h = H; w = H * ar; }
             stage.style.width = Math.round(w) + 'px';

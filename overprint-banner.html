@@ -75,10 +75,12 @@ window.addEventListener('message', (ev) => {
   } catch (e) {}
 });
 
-const useGyroTilt =
+// Phones and tablets keep their framing but do not tilt (user request 2026-12-22)
+const touchDevice =
   typeof navigator !== 'undefined' &&
   (navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches);
-const mobileLogoBoost = useGyroTilt ? 1.08 : 1;
+const useGyroTilt = false;
+const mobileLogoBoost = touchDevice ? 1.08 : 1;
 let inIframe = false;
 try {
   inIframe = window.self !== window.top;
@@ -88,7 +90,7 @@ try {
 const iframeEmbedBoost = inIframe ? 1.2 : 1;
 
 const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
-const baseCamZ = useGyroTilt ? 9.35 : 8.1;
+const baseCamZ = touchDevice ? 9.35 : 8.1;
 camera.position.set(0, 0, inIframe ? baseCamZ * 0.82 : baseCamZ);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -347,7 +349,7 @@ canvas.addEventListener('pointermove', (e) => {
   if (bgTap && (Math.abs(e.clientX - bgTap.x) > 10 || Math.abs(e.clientY - bgTap.y) > 10)) {
     bgTap = null;
   }
-  if (!useGyroTilt) {
+  if (!touchDevice) {
     updateMouseTilt(e.clientX, e.clientY);
   }
   if (!draggedMesh) {
@@ -417,7 +419,7 @@ function resetTiltToDefault() {
 canvas.addEventListener('pointerleave', () => {
   bgTap = null;
   canvas.style.cursor = 'default';
-  if (useGyroTilt) return;
+  if (touchDevice) return;
   resetTiltToDefault();
 });
 

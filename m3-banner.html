@@ -93,7 +93,9 @@ addEventListener('message', (ev) => {
   try { if (ev.data && ev.data.type === 'overprint-theme') applyTheme(ev.data.theme === 'light'); } catch (e) {}
 });
 
-const useGyroTilt = typeof navigator !== 'undefined' && (navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches);
+// Phones and tablets: no tilt at all, the logo rests in its default pose (user request 2026-12-22)
+const touchDevice = typeof navigator !== 'undefined' && (navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches);
+const useGyroTilt = false;
 let inIframe = false;
 try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
 
@@ -186,11 +188,11 @@ function updateMouseTilt(clientX, clientY) {
 }
 canvas.addEventListener('pointermove', (e) => {
   if (tap && (Math.abs(e.clientX - tap.x) > 10 || Math.abs(e.clientY - tap.y) > 10)) tap = null;
-  if (!useGyroTilt) updateMouseTilt(e.clientX, e.clientY);
+  if (!touchDevice) updateMouseTilt(e.clientX, e.clientY);
 });
 canvas.addEventListener('pointerleave', () => {
   tap = null;
-  if (useGyroTilt) return;
+  if (touchDevice) return;
   targetRot.x = 0.12; targetRot.y = 0.15;
 });
 
