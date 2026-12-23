@@ -154,6 +154,9 @@
         /* Section heading (BRAND_SYSTEM §1): 16px row gap + 44px = 60px before each section */
         .section-head { margin-top: 44px; scroll-margin-top: 100px; }
         .section-head h2 { font-size: 42px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 12px; }
+        .section-head h2 a { color: inherit; text-decoration: none; }
+        .section-head h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+        .section-head h2 .ext { width: 0.5em; height: 0.5em; margin-left: 0.15em; vertical-align: 0.5em; }
         .section-head p { font-size: 20px; line-height: 1.5; color: var(--text-muted); max-width: 570px; text-wrap: pretty; }
 
         .content {
@@ -497,8 +500,8 @@
     <main>
       <section class="hero fade-in">
         <h1>Lakeshore Park Rebrand</h1>
-        <p><!-- DRAFT COPY: replace with the final description -->A new identity for Lakeshore Park in Knoxville, Tennessee. Five park animals, a bird, a dog, a fish, a fox and a raccoon, are drawn as bold, blocky marks that carry the brand from the entrance sign and wayfinding to murals, stickers, shirts and badges.</p>
-        <a class="tender-link" href="#design-tender">Full Design Tender<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+        <p>A new identity for Lakeshore Park in Knoxville, Tennessee. Five park animals, a bird, a dog, a fish, a fox and a raccoon, are drawn as bold, blocky marks that carry the brand from the entrance sign and wayfinding to murals, stickers, shirts and badges.</p>
+        <a class="tender-link" href="projects/lakeshore/lakeshore-design-tender.pdf" target="_blank" rel="noopener">Full Design Tender<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
       </section>
 
       <div class="content">
@@ -536,7 +539,7 @@
           <img src="projects/lakeshore/pack-raccoon.webp" alt="Raccoon sticker pack in a clear hanging bag" width="1400" height="1400" srcset="projects/lakeshore/pack-raccoon-700.webp 700w, projects/lakeshore/pack-raccoon.webp 1400w" sizes="(max-width: 768px) 50vw, 365px" loading="lazy" />
         </div>
         <div class="section-head fade-in" id="design-tender">
-          <h2>Design Tender</h2>
+          <h2><a href="projects/lakeshore/lakeshore-design-tender.pdf" target="_blank" rel="noopener">Design Tender<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></h2>
           <p>Spec sheets for the size, material and color of every sign in the rebrand.</p>
         </div>
         <img class="fade-in" src="projects/lakeshore/tender-1.webp" alt="Design tender spec sheet: the entrance sign" width="3200" height="2264" srcset="projects/lakeshore/tender-1-1200.webp 1200w, projects/lakeshore/tender-1-800.webp 800w, projects/lakeshore/tender-1.webp 3200w" sizes="(max-width: 768px) 100vw, 1120px" loading="lazy" />
@@ -549,8 +552,8 @@
       </div>
 
       <div class="project-nav fade-in">
-        <a href="pamphlets.html" class="prev-project">← Back: Museum Pamphlets</a>
-        <a href="hotsauce.html" class="next-project">Next: Hot Sauce →</a>
+        <a href="m3.html" class="prev-project">← Back: Make Me Modern</a>
+        <a href="lvol.html" class="next-project">Next: Lady Vol Hockey →</a>
       </div>
     </main>
     <script src="portfolio-closing.js"></script>
