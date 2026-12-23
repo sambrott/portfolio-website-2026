@@ -9,7 +9,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 body{background:#ffffff;overflow:hidden;cursor:pointer}
-canvas{display:block;touch-action:none}
+canvas{display:block;touch-action:pan-x pan-y}   /* swipes scroll the homepage: iPhone Safari honours a framed canvas's touch-action even when the frame ignores touches */
 .tilt-enable-btn{
   display:none;
   position:fixed;

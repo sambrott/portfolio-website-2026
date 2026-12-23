@@ -126,6 +126,7 @@
             color: #fff;
             font-size: 45px;   /* 36px at 125% */
             font-weight: 600;
+            line-height: 0.95;   /* tight leading: half the usual gap between lines when a title wraps */
             letter-spacing: -0.02em;
             opacity: 0;
             transform: translateY(10px);
@@ -800,7 +801,7 @@
                     <source media="(max-width: 768px)" src="projects/nets/banner-900.mp4" type="video/mp4" />
                     <source src="projects/nets/banner.mp4" type="video/mp4" />
                 </video>
-                <span class="project-title">NBA Theme Night: <span style="white-space: nowrap">Brooklyn “Bred”</span></span>
+                <span class="project-title"><span>NBA Theme Night: <span style="white-space: nowrap">Brooklyn “Bred”</span></span></span>
             </a>
             <a href="couscous.html" class="project-card" id="couscous-card" aria-label="Couscous, a custom typeface">   <!-- temporary banner until the final one is decided -->
                 <video class="project-image" muted loop playsinline autoplay preload="metadata" poster="projects/couscous/banner-poster.webp" aria-label="COUSCOUS in green couscous lettering over footage of the MADE YOU LOOK banner in the Art + Architecture building">
@@ -1164,13 +1165,15 @@
         })();
     </script>
     <script>
-        /* Couscous banner: show the wordmark while the footage is out of focus (seconds into banner.mp4, measured frame by frame) */
+        /* Couscous banner: show the wordmark while the footage is out of focus (seconds into each video, measured frame by frame) */
         (function () {
             var card = document.getElementById('couscous-card'), v = card && card.querySelector('video');
             if (!v) return;
-            var soft = [[4.55, 7.15], [9.85, 11.2], [15.05, 15.45]];
+            var soft = [[4.55, 7.15], [9.85, 11.2], [15.05, 15.45]];          /* banner.mp4 (laptops) */
+            var softPhone = [[4.6, 8.2], [10.85, 12.2], [16.0, 16.45]];      /* banner-960.mp4 (phones): blurs from when the walker has left, a second earlier and longer */
             function tick() {
-                var t = v.currentTime, on = soft.some(function (w) { return t >= w[0] && t < w[1]; });
+                var w = /banner-960/.test(v.currentSrc) ? softPhone : soft;
+                var t = v.currentTime, on = w.some(function (w) { return t >= w[0] && t < w[1]; });
                 card.classList.toggle('is-soft', on);
                 requestAnimationFrame(tick);
             }
