@@ -106,6 +106,10 @@
             transition: opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
         }
 
+        .content .fade-in {          /* media fading on their own keep the slow reveal (beats the hover transition) */
+            transition: opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .content .fade-in.visible { opacity: 1; transform: translateY(0); }
         .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
@@ -721,6 +725,14 @@
             lastScrollTop = st <= 0 ? 0 : st;
         });
 
+        /* Phones: rows that stack into one column (and the strips, one ad per row) fade in
+           ad by ad as each reaches the screen, not as a whole row */
+        if (matchMedia('(max-width: 768px)').matches) {
+            document.querySelectorAll('.content > .two-col.fade-in, .content > .marquee.fade-in').forEach((row) => {
+                row.classList.remove('fade-in');
+                row.querySelectorAll(':scope > img, :scope > video, .marquee-track > img').forEach((el) => el.classList.add('fade-in'));
+            });
+        }
         const fadeElements = document.querySelectorAll('.fade-in');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
