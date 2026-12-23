@@ -6,9 +6,9 @@
     st.id = 'icon-label-style';
     st.textContent =
       '.icon-label{margin:10px 0 0;min-height:1.4em;font-size:30px;font-weight:700;line-height:1.4;' +
-      'text-align:left;color:var(--text);opacity:0;transform:translateY(4px);' +
-      'transition:opacity .35s cubic-bezier(0.22,0.61,0.36,1),transform .35s cubic-bezier(0.22,0.61,0.36,1);pointer-events:none}' +
-      '.icon-label.show{opacity:1;transform:translateY(0)}';
+      'text-align:left;color:var(--text);clip-path:inset(0 100% 0 0);' +
+      'transition:clip-path .4s cubic-bezier(0.22,0.61,0.36,1);pointer-events:none}' +
+      '.icon-label.show{clip-path:inset(0 0 0 0)}';   /* revealed left to right */
     document.head.appendChild(st);
   }
   document.querySelectorAll('.closing-links, .contact-links').forEach((row) => {
@@ -17,8 +17,16 @@
     label.className = 'icon-label';
     label.setAttribute('aria-hidden', 'true');   // the links already carry aria-labels
     row.insertAdjacentElement('afterend', label);
-    let hideTimer;
-    const show = (a) => { clearTimeout(hideTimer); label.textContent = a.getAttribute('aria-label'); label.classList.add('show'); };
+    let hideTimer;   // kept for clearTimeout safety
+    const show = (a) => {
+      clearTimeout(hideTimer);
+      label.style.transition = 'none';          // start each name's reveal from the left edge
+      label.classList.remove('show');
+      label.textContent = a.getAttribute('aria-label');
+      void label.offsetWidth;
+      label.style.transition = '';
+      label.classList.add('show');
+    };
     const hide = () => { label.classList.remove('show'); };
     row.querySelectorAll('a').forEach((a) => {
       a.removeAttribute('title');                // no browser tooltip on top of the label

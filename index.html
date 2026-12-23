@@ -577,6 +577,8 @@
 
         /* M³ banner: orange in dark mode (white logo), white in light mode (orange logo) */
         .overprint-banner.m3-banner { background: #e45323; transition: background 0.35s ease; }   /* same fade as Forma */
+        /* Touch screens: the M³ banner lets every touch through to the page (scrolls freely; a tap opens the project via the link underneath), like the Lady Vols banner. */
+        @media (hover: none), (pointer: coarse) { #m3-banner-frame { pointer-events: none; } }
         .overprint-banner.m3-banner .project-title { color: #fff; transition: color 0.35s ease, text-shadow 0.35s ease; }
         [data-theme="light"] .overprint-banner.m3-banner { background: #fff; }
         [data-theme="light"] .overprint-banner.m3-banner .project-title { color: #111; text-shadow: none; }
