@@ -92,7 +92,7 @@
   .closing h2 { font-size: 28px; }
   .closing p { font-size: 17px; }
   .closing-about { grid-template-columns: 1fr; gap: 24px; }
-  .closing-photo { max-width: 240px; }
+  .closing-photo { width: 320px; max-width: 100%; justify-self: center; object-position: center top; }   /* as on the About page */
   .closing-footer { padding: 40px 16px; }
 }
 
@@ -100,6 +100,7 @@
   main .project-nav { gap: 8px; }
   main .project-nav a { font-size: 13px; letter-spacing: -0.01em; white-space: nowrap; }   /* Back/Next stay on one line */
   .closing h2 { font-size: 24px; }
+  .closing-photo { width: 256px; }
 }
 
 @media (max-width: 350px) {

@@ -5,7 +5,7 @@
     const st = document.createElement('style');
     st.id = 'icon-label-style';
     st.textContent =
-      '.icon-label{margin:10px 0 0;min-height:1.4em;font-size:15px;font-weight:700;line-height:1.4;' +
+      '.icon-label{margin:10px 0 0;min-height:1.4em;font-size:30px;font-weight:700;line-height:1.4;' +
       'text-align:left;color:var(--text);opacity:0;transform:translateY(4px);' +
       'transition:opacity .35s cubic-bezier(0.22,0.61,0.36,1),transform .35s cubic-bezier(0.22,0.61,0.36,1);pointer-events:none}' +
       '.icon-label.show{opacity:1;transform:translateY(0)}';

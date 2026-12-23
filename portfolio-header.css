@@ -1,11 +1,38 @@
-/* Top bar on every page: one size for the sam.brott logo and the Work / About / Contact links,
-   and one height for the bar (the largest one: 91px on laptops, 82px on phones, border included). */
-header .logo { font-size: 26px; }
-header nav a { font-size: 18px; }
-html body header { padding: 0; }
-html body header .header-content { height: 90px; }
-@media (max-width: 768px) {
-  header .logo { font-size: 22px; }
-  html body header .header-content { height: 81px; }
-  html body main { padding-top: 82px; }        /* content starts right below the bar */
+/* The top bar, identical on every page: the homepage's bar (BRAND_SYSTEM.md).
+   Written as html body header … so it wins over each page's own older header rules. */
+html body header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--bg);
+  padding: 0;
+  border-bottom: none;
+  line-height: normal;
+  font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+  transition: background 0.3s ease;
 }
+html body header .header-content {
+  max-width: 1200px; margin: 0 auto; padding: 0 40px;
+  height: 91px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+html body header .logo {
+  font-size: 26px; font-weight: 700; letter-spacing: normal; line-height: normal;
+  color: var(--text); text-decoration: none;
+  font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+}
+html body header nav { display: flex; gap: 30px; align-items: center; }
+html body header nav a {
+  font-size: 18px; font-weight: 400; letter-spacing: normal; line-height: normal;
+  color: var(--text); text-decoration: none; transition: opacity 0.3s;
+}
+html body header nav a:hover { opacity: 0.5; }
+@media (max-width: 768px) {
+  html body header .header-content { padding: 0 20px; height: 82px; }
+  html body header .logo { font-size: 22px; }
+  html body header nav { display: none; }
+  html body main { padding-top: 82px; }
+}
+
+/* The phone menu that opens from the bar: also the homepage's. */
+html body .mobile-nav { line-height: normal; font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif; gap: 32px; }
+html body .mobile-nav a { font-size: 24px; font-weight: 500; letter-spacing: normal; line-height: normal; color: var(--text); text-decoration: none; }
+html body .close-menu { top: 30px; right: 20px; font-size: 32px; line-height: normal; }

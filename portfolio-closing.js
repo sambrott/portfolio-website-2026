@@ -10,7 +10,7 @@
   section.setAttribute('aria-label', 'About and contact');
   section.innerHTML = `
     <div class="closing-about">
-      <img class="closing-photo" src="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772918552/green_glasses_tt8fwv.jpg" alt="Sam Brott" loading="lazy" width="662" height="662" srcset="https://res.cloudinary.com/dz9d0grpe/image/upload/f_auto,q_auto:good,c_limit,w_662/v1772918552/green_glasses_tt8fwv.jpg 662w" sizes="(max-width: 768px) 240px, 480px" />
+      <img class="closing-photo" src="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772918552/green_glasses_tt8fwv.jpg" alt="Sam Brott" loading="lazy" width="662" height="662" srcset="https://res.cloudinary.com/dz9d0grpe/image/upload/f_auto,q_auto:good,c_limit,w_662/v1772918552/green_glasses_tt8fwv.jpg 662w" sizes="(max-width: 768px) 320px, 480px" />
       <div>
         <h2>About</h2>
         <p>Hey, I’m Sam, a designer based in Knoxville, Tennessee. I specialize in branding, vibrant graphics, and learning any new skill I need to get the job done.</p>
