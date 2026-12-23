@@ -158,7 +158,8 @@
             transition: opacity 0.3s;
         }
         #exile-card .project-image { object-position: 50% 46%; }
-        #lakeshore-card .project-image { object-position: 50% 58%; }   /* keeps the entrance sign in the crop */   /* keeps space above the book on short screens */
+        #lakeshore-card .project-image { object-position: 50% 58%; }
+        #nets-card .nets-crt { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; pointer-events: none; }   /* CRT shader drawn over the banner video (nets-crt.js) */   /* keeps the entrance sign in the crop */   /* keeps space above the book on short screens */
         .banquet-hero {
             background-color: #AE122A;
             display: flex;
@@ -811,6 +812,7 @@
         </div>
     </main>
     <footer>sam.brott © All Rights Reserved.</footer>
+    <script src="nets-crt.js?v=20261222a" defer></script>
     <script src="portfolio-closing.js?v=20261222d"></script>   <!-- after the footer, so it does not add a second one -->
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
         <svg class="moon-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
