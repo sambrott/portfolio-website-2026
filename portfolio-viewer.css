@@ -1,0 +1,39 @@
+/* Viewer buttons (close, previous, next) on every page: bare icons, no circle.
+   The icons are drawn SVGs, white with a soft shadow so they read over light and dark images. */
+.lightbox .lightbox-close,
+.lightbox .lightbox-nav,
+.lightbox .lb-btn,
+button.trail-close {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
+  transition: opacity 0.2s ease;
+}
+.lightbox .lightbox-close:hover,
+.lightbox .lightbox-nav:hover,
+.lightbox .lb-btn:hover,
+button.trail-close:hover,
+.lightbox .lightbox-close:focus-visible,
+.lightbox .lightbox-nav:focus-visible,
+.lightbox .lb-btn:focus-visible,
+button.trail-close:focus-visible { background: none; opacity: 1; }
+.viewer-icon { width: 36px; height: 36px; display: block; }
+.viewer-icon--close { width: 32px; height: 32px; }
+
+@media (max-width: 768px) {
+  .lightbox .lightbox-close,
+  .lightbox .lightbox-nav,
+  .lightbox .lb-btn,
+  button.trail-close { width: 48px; height: 48px; }
+  .viewer-icon { width: 30px; height: 30px; }
+  .viewer-icon--close { width: 28px; height: 28px; }
+}

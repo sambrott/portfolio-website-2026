@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="portfolio-grain.css" />
     <script src="portfolio-rag.js" defer></script>
     <link rel="stylesheet" href="portfolio-closing.css" />
+    <link rel="stylesheet" href="portfolio-viewer.css" />
     <title>Lakeshore Park Rebrand | sam.brott</title>
     <meta property="og:title" content="sam.brott" />
     <meta property="og:description" content="Portfolio of Sam Brott — branding, graphics, and web design." />
@@ -559,12 +560,12 @@
     <script src="portfolio-closing.js"></script>
 
     <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" onclick="closeLightbox()">×</button>
-        <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</button>
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close"><svg class="viewer-icon viewer-icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Previous"><svg class="viewer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="lightbox-content" id="lightbox-content">
             <img id="lightbox-img" src="" alt="" />
         </div>
-        <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</button>
+        <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="Next"><svg class="viewer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="lightbox-counter" id="lightbox-counter"></div>
     </div>
 

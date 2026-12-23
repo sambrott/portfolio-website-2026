@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="portfolio-grain.css" />
     <script src="portfolio-rag.js" defer></script>
     <link rel="stylesheet" href="portfolio-closing.css" />
+    <link rel="stylesheet" href="portfolio-viewer.css" />
     <title>Color Transparency | sam.brott</title>
     <meta property="og:title" content="sam.brott" />
     <meta property="og:description" content="Portfolio of Sam Brott — branding, graphics, and web design." />
@@ -868,7 +869,7 @@
     <div class="trail-stage" id="trail-stage" aria-hidden="true">
       <div class="trail-bar">
         <a href="index.html" class="logo">sam.brott</a>
-        <button class="trail-close" id="trail-exit" aria-label="Close">&times;</button>
+        <button class="trail-close" id="trail-exit" aria-label="Close"><svg class="viewer-icon viewer-icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
       <div class="trail-hint">Move your cursor</div>
     </div>
@@ -877,9 +878,9 @@
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
       <img id="lb-img" alt="" />
-      <button class="lb-btn lb-close" id="lb-close" aria-label="Close">&times;</button>
-      <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">&lsaquo;</button>
-      <button class="lb-btn lb-next" id="lb-next" aria-label="Next">&rsaquo;</button>
+      <button class="lb-btn lb-close" id="lb-close" aria-label="Close"><svg class="viewer-icon viewer-icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous"><svg class="viewer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="lb-btn lb-next" id="lb-next" aria-label="Next"><svg class="viewer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="lb-counter" id="lb-counter"></div>
     </div>
 
