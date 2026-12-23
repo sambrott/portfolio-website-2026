@@ -572,6 +572,12 @@
             }
         }
 
+        /* M³ banner: orange in dark mode (white logo), white in light mode (orange logo) */
+        .overprint-banner.m3-banner { background: #e45323; transition: background 0.35s ease; }   /* same fade as Forma */
+        .overprint-banner.m3-banner .project-title { color: #fff; transition: color 0.35s ease, text-shadow 0.35s ease; }
+        [data-theme="light"] .overprint-banner.m3-banner { background: #fff; }
+        [data-theme="light"] .overprint-banner.m3-banner .project-title { color: #111; text-shadow: none; }
+
         /* ── LADY VOL HOCKEY BANNER (WebGL — iframe, same layout as Overprint) ── */
         .lvol-banner {
             --lvol-inset: 0px;
@@ -730,6 +736,11 @@
                 <img class="project-image" src="projects/allusion-exile/banner.webp" alt="Allusion &amp; Exile book cover" width="2400" height="1600" srcset="projects/allusion-exile/banner-1000.webp 1000w, projects/allusion-exile/banner-1600.webp 1600w, projects/allusion-exile/banner.webp 2400w" sizes="(max-width: 768px) max(100vw, 60vh), max(100vw, 105vh)" loading="lazy" />
                 <span class="project-title">Allusion &amp; Exile</span>
             </a>
+            <div class="project-card overprint-banner m3-banner" id="m3-card">
+                <a href="m3.html" class="overprint-banner__site-link" aria-label="Make Me Modern — project page"></a>
+                <iframe id="m3-banner-frame" class="overprint-banner__frame" src="m3-banner.html" title="M³ — interactive 3D logo" loading="lazy" allow="accelerometer; gyroscope; magnetometer"></iframe>
+                <a href="m3.html" class="project-title overprint-banner__title-link">Make Me Modern</a>
+            </div>
             <div class="project-card lvol-banner" id="lvol-card">
                 <a href="lvol.html" class="lvol-banner__site-link" aria-label="Lady Vol Hockey — project page"></a>
                 <iframe id="lvol-banner-frame" class="lvol-banner__frame" src="lvol-banner.html?v=fill" title="Lady Vol Hockey — animated banner" loading="lazy"></iframe>
@@ -787,12 +798,14 @@
     </button>
     <script>
         function syncOverprintIframeTheme() {
-            const frame = document.getElementById('overprint-banner-frame');
-            if (!frame || !frame.contentWindow) return;
             const light = document.documentElement.getAttribute('data-theme') === 'light';
-            try {
-                frame.contentWindow.postMessage({ type: 'overprint-theme', theme: light ? 'light' : 'dark' }, '*');
-            } catch (e) {}
+            ['overprint-banner-frame', 'm3-banner-frame'].forEach((id) => {
+                const frame = document.getElementById(id);
+                if (!frame || !frame.contentWindow) return;
+                try {
+                    frame.contentWindow.postMessage({ type: 'overprint-theme', theme: light ? 'light' : 'dark' }, '*');
+                } catch (e) {}
+            });
         }
         function toggleTheme() {
             const html = document.documentElement;
@@ -805,6 +818,8 @@
         const savedTheme = localStorage.getItem('theme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
         const overprintFrame = document.getElementById('overprint-banner-frame');
+        const m3Frame = document.getElementById('m3-banner-frame');
+        if (m3Frame) m3Frame.addEventListener('load', syncOverprintIframeTheme);
         if (overprintFrame) {
             overprintFrame.addEventListener('load', syncOverprintIframeTheme);
             try {

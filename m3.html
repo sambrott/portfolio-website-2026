@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="favicon.ico" sizes="120x120" />
+    <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="portfolio-scrollbar.css" />
+    <link rel="stylesheet" href="portfolio-grain.css" />
+    <script src="portfolio-rag.js" defer></script>
+    <link rel="stylesheet" href="portfolio-closing.css" />
+    <title>Make Me Modern | sam.brott</title>
+    <meta property="og:title" content="sam.brott" />
+    <meta property="og:description" content="Portfolio of Sam Brott — branding, graphics, and web design." />
+    <meta property="og:image" content="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772868648/portfolio_thumbnail_enxqyt.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="sam.brott" />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772868648/portfolio_thumbnail_enxqyt.jpg" />
+    <style>
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --text-muted: #888;
+            --border: #222;
+            --card-bg: #111;
+        }
+
+        [data-theme="light"] {
+            --bg: #fff;
+            --text: #21211F;
+            --text-muted: #666;
+            --border: #e0e0e0;
+            --card-bg: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--bg);
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.6;
+        }
+
+        main {
+            padding-top: 100px;
+            padding-bottom: 80px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 40px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            max-width: 720px;
+        }
+
+        .hero p + p { margin-top: 20px; }
+
+        .content video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            cursor: pointer;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            background: #e45323;
+            transition: transform 0.2s ease;
+        }
+        .ad-swap { position: relative; }
+        .content .ad-swap-top {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.2s ease;
+        }
+        .content .ad-swap:hover .ad-swap-top { transform: scale(1.01); }
+        .content video:hover { transform: scale(1.01); }
+
+        .four-col {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        /* Ad strips: one set plus a copy, endless, never resetting, kept inside the margins */
+        .marquee {
+            overflow: hidden;                /* ads appear and disappear at the page margins */
+            border-radius: 4px;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee var(--dur, 40s) linear infinite;
+        }
+        .marquee[data-dir="right"] .marquee-track { animation-direction: reverse; }
+        @media (hover: hover) { .marquee:hover .marquee-track { animation-play-state: paused; } }
+        .content .marquee-track img:hover { transform: none; }
+        .content .marquee-track img {
+            width: 521px;
+            height: auto;
+            margin-right: 16px;
+            flex-shrink: 0;
+            will-change: transform;      /* one layer per ad: iPhone Safari leaves blanks in one very wide layer */
+        }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
+        /* Viewer format switch */
+        .lightbox-content { flex-direction: column; gap: 16px; }
+        .lb-stage { position: relative; max-width: 100%; max-height: calc(100% - 60px); }
+        .lb-stage > * {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .lb-stage > .on { opacity: 1; }
+        /* Format buttons sit dead centre under the media; colour buttons, when there are any, to their right */
+        .lb-controls { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 24px; align-items: center; width: 100%; }
+        .lb-controls > .lb-formats:not(.lb-colors) { grid-column: 2; }
+        .lb-controls > .lb-colors { grid-column: 3; justify-self: start; }
+        @media (max-width: 600px) {
+            /* not enough room beside them on phones: colours go centred underneath */
+            .lb-controls > .lb-colors { grid-column: 2; justify-self: center; margin-top: 10px; }
+        }
+        .lb-formats { display: flex; gap: 8px; }
+        .lb-formats[hidden] { display: none; }
+        .lb-formats button {
+            min-width: 64px;
+            height: 40px;
+            padding: 0 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font: 500 14px "Helvetica Neue", Helvetica, Arial, sans-serif;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+        .lb-formats button:hover { background: rgba(255, 255, 255, 0.15); }
+        .lb-formats button[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .content img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .content img:hover {
+            transform: scale(1.01);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .two-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .three-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-nav {
+            max-width: 1200px;
+            margin: 60px auto 0;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 15px;
+            transition: opacity 0.3s;
+        }
+
+        .project-nav a:hover {
+            opacity: 0.6;
+        }
+
+        .prev-project {
+            text-align: left;
+        }
+
+        .next-project {
+            text-align: right;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            width: 90vw;
+            height: 90vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            z-index: 2001;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            z-index: 2001;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1001;
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text);
+            transition: opacity 0.3s ease;
+        }
+
+        .moon-icon { display: block; }
+        .sun-icon { display: none; }
+
+        [data-theme="light"] .moon-icon { display: none; }
+        [data-theme="light"] .sun-icon { display: block; }
+
+        /* Mobile menu button */
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1002;
+        }
+        .menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg);
+            z-index: 1001;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+        .mobile-nav.active { display: flex; }
+        .mobile-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 500;
+        }
+        .close-menu {
+            position: absolute;
+            top: 24px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 32px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .header-content, .hero, .content, .project-nav {
+                padding: 0 16px;
+            }
+            header { padding: 16px 0; }
+            nav { display: none; }
+            .menu-btn { display: block; }
+            main { padding-top: 80px; padding-bottom: 60px; }
+            .hero { margin-bottom: 24px; }
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 17px; }
+            .content { gap: 16px; }
+            .two-col { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            .three-col { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            .four-col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            .content .marquee-track img { width: 60vw; margin-right: 12px; }
+            .content video:hover { transform: none; }
+            .project-nav { margin-top: 40px; gap: 16px; }
+            .project-nav a { font-size: 14px; }
+            .lightbox-nav { width: 44px; height: 44px; font-size: 20px; }
+            .lightbox-prev { left: 8px; }
+            .lightbox-next { right: 8px; }
+            .lightbox-close { top: 12px; right: 12px; width: 44px; height: 44px; }
+            .lightbox-counter { bottom: 12px; font-size: 12px; }
+            .theme-toggle { bottom: 16px; right: 16px; width: 44px; height: 44px; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 24px; }
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+  </head>
+  <body>
+    <header id="main-header">
+        <div class="header-content">
+            <a href="index.html" class="logo">sam.brott</a>
+            <nav>
+                <a href="index.html">Work</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button class="menu-btn" onclick="openMobileNav()" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-nav" id="mobile-nav">
+        <button class="close-menu" onclick="closeMobileNav()" aria-label="Close menu">&times;</button>
+        <a href="index.html" onclick="closeMobileNav()">Work</a>
+        <a href="about.html" onclick="closeMobileNav()">About</a>
+        <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+    </div>
+
+    <main>
+      <section class="hero fade-in">
+        <h1>Make Me Modern (M³)</h1>
+        <p>As part of the M³ team, I designed high-fidelity prototypes for business and e-commerce websites for clients in Knoxville and beyond. My work covered the full design process, from client discovery calls and user research to wireframing, prototyping, and iterative revisions in Figma, so designs could be presented to clients and handed off for development.</p>
+        <p>Beyond web design, I produced Google and Meta ads for clients. I created ads to market M³’s web design, ads, SEO, and e-commerce services, and I made ads for clients who paid the firm to run ad campaigns.</p>
+      </section>
+
+      <div class="content">
+          <div class="two-col fade-in">
+            <img src="projects/m3/office-front.webp" alt="The M³ office storefront in downtown Knoxville" width="2400" height="1600" srcset="projects/m3/office-front-1200.webp 1200w, projects/m3/office-front.webp 2400w" sizes="(max-width: 768px) 100vw, 552px" />
+            <img src="projects/m3/office-inside.webp" alt="Inside the M³ coworking office" width="1600" height="1068" srcset="projects/m3/office-inside-800.webp 800w, projects/m3/office-inside.webp 1600w" sizes="(max-width: 768px) 100vw, 552px" />
+          </div>
+          <div class="two-col ads-grid fade-in" id="motion">
+            <video muted loop playsinline webkit-playsinline preload="none" poster="projects/m3/ads-done-right-poster.webp" data-orange="ads-done-right" data-white="ads-done-right-white" aria-label="Ads done right. Get conversions. Not clicks." data-formats="projects/m3/ads-done-right-11.mp4|projects/m3/ads-done-right-45.mp4|projects/m3/ads-done-right-916.mp4" data-colors="Orange|White" data-formats-alt="projects/m3/ads-done-right-white-11.mp4|projects/m3/ads-done-right-white-45.mp4|projects/m3/ads-done-right-white-916.mp4">
+              <source media="(max-width: 768px)" src="projects/m3/ads-done-right-45-sm.mp4" type="video/mp4" />
+              <source src="projects/m3/ads-done-right-45.mp4" type="video/mp4" />
+            </video>
+            <video muted loop playsinline webkit-playsinline preload="none" poster="projects/m3/we-build-websites-poster.webp" aria-label="They’re really good: we build websites" data-formats="projects/m3/we-build-websites-11.mp4|projects/m3/we-build-websites-45.mp4|projects/m3/we-build-websites-916.mp4">
+              <source media="(max-width: 768px)" src="projects/m3/we-build-websites-45-sm.mp4" type="video/mp4" />
+              <source src="projects/m3/we-build-websites-45.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="two-col ads-grid fade-in">
+            <video muted loop playsinline webkit-playsinline preload="none" poster="projects/m3/drive-results-poster.webp" data-orange="drive-results" data-white="drive-results-white" aria-label="We drive results. Get conversions. Not clicks." data-formats="projects/m3/drive-results-11.mp4|projects/m3/drive-results-45.mp4|projects/m3/drive-results-916.mp4" data-colors="Orange|White" data-formats-alt="projects/m3/drive-results-white-11.mp4|projects/m3/drive-results-white-45.mp4|projects/m3/drive-results-white-916.mp4">
+              <source media="(max-width: 768px)" src="projects/m3/drive-results-45-sm.mp4" type="video/mp4" />
+              <source src="projects/m3/drive-results-45.mp4" type="video/mp4" />
+            </video>
+            <video muted loop playsinline webkit-playsinline preload="none" poster="projects/m3/good-lookin-poster.webp" aria-label="That’s a good lookin’ site. We built that." data-formats="projects/m3/good-lookin-11.mp4|projects/m3/good-lookin-45.mp4|projects/m3/good-lookin-916.mp4">
+              <source media="(max-width: 768px)" src="projects/m3/good-lookin-45-sm.mp4" type="video/mp4" />
+              <source src="projects/m3/good-lookin-45.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="two-col ads-grid fade-in">
+            <video muted loop playsinline webkit-playsinline preload="none" poster="projects/m3/ads-that-sell-poster.webp" data-orange="ads-that-sell-orange" data-white="ads-that-sell" aria-label="Ads that sell. Pay for results. Not impressions." data-formats="projects/m3/ads-that-sell-11.mp4|projects/m3/ads-that-sell-45.mp4|projects/m3/ads-that-sell-916.mp4" data-colors="White|Orange" data-formats-alt="projects/m3/ads-that-sell-orange-11.mp4|projects/m3/ads-that-sell-orange-45.mp4|projects/m3/ads-that-sell-orange-916.mp4">
+              <source media="(max-width: 768px)" src="projects/m3/ads-that-sell-45-sm.mp4" type="video/mp4" />
+              <source src="projects/m3/ads-that-sell-45.mp4" type="video/mp4" />
+            </video>
+            <video muted loop playsinline webkit-playsinline preload="none" poster="projects/m3/repeating-text-poster.webp" aria-label="We build websites, repeated" data-formats="projects/m3/repeating-text-11.mp4|projects/m3/repeating-text-45.mp4|projects/m3/repeating-text-916.mp4">
+              <source media="(max-width: 768px)" src="projects/m3/repeating-text-45-sm.mp4" type="video/mp4" />
+              <source src="projects/m3/repeating-text-45.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="four-col fade-in" id="food">
+            <img src="projects/m3/food-relax.webp" alt="Relax: Cruzzin’ ad" width="1400" height="1400" srcset="projects/m3/food-relax-700.webp 700w, projects/m3/food-relax.webp 1400w" sizes="(max-width: 768px) 50vw, 268px" loading="lazy" />
+            <img src="projects/m3/food-eat.webp" alt="Eat: Cruzzin’ ad" width="1400" height="1400" srcset="projects/m3/food-eat-700.webp 700w, projects/m3/food-eat.webp 1400w" sizes="(max-width: 768px) 50vw, 268px" loading="lazy" />
+            <img src="projects/m3/food-drink.webp" alt="Drink: Cruzzin’ ad" width="1400" height="1400" srcset="projects/m3/food-drink-700.webp 700w, projects/m3/food-drink.webp 1400w" sizes="(max-width: 768px) 50vw, 268px" loading="lazy" />
+            <img src="projects/m3/food-yum.webp" alt="Yum: Cruzzin’ ad" width="1400" height="1400" srcset="projects/m3/food-yum-700.webp 700w, projects/m3/food-yum.webp 1400w" sizes="(max-width: 768px) 50vw, 268px" loading="lazy" />
+          </div>
+          <div class="marquee fade-in" data-dir="left" aria-label="Cruzzin’ ad series">
+            <div class="marquee-track">
+              <img src="projects/m3/cruzzin-beers-45.webp" alt="Cruzzin’ ad: Cheers! $3 beers" width="1200" height="1500" srcset="projects/m3/cruzzin-beers-45-700.webp 700w, projects/m3/cruzzin-beers-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" data-formats="projects/m3/cruzzin-beers-11.webp|projects/m3/cruzzin-beers-45.webp|projects/m3/cruzzin-beers-916.webp" />
+              <img src="projects/m3/cruzzin-guide-45.webp" alt="Cruzzin’ ad: Ride with a guide, $10 Tuesday and Wednesday tours" width="1200" height="1500" srcset="projects/m3/cruzzin-guide-45-700.webp 700w, projects/m3/cruzzin-guide-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" data-formats="projects/m3/cruzzin-guide-11.webp|projects/m3/cruzzin-guide-45.webp|projects/m3/cruzzin-guide-916.webp" />
+              <img src="projects/m3/cruzzin-whiskey-45.webp" alt="Cruzzin’ ad: Whiskey’s a waitin’" width="1200" height="1500" srcset="projects/m3/cruzzin-whiskey-45-700.webp 700w, projects/m3/cruzzin-whiskey-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" data-formats="projects/m3/cruzzin-whiskey-11.webp|projects/m3/cruzzin-whiskey-45.webp|projects/m3/cruzzin-whiskey-916.webp" />
+              <img src="projects/m3/cruzzin-sip-45.webp" alt="Cruzzin’ ad: Sip the south" width="1200" height="1504" srcset="projects/m3/cruzzin-sip-45-700.webp 700w, projects/m3/cruzzin-sip-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" data-formats="projects/m3/cruzzin-sip-11.webp|projects/m3/cruzzin-sip-45.webp|projects/m3/cruzzin-sip-916.webp" />
+              <img src="projects/m3/cruzzin-hills-45.webp" alt="Cruzzin’ ad: Roll into the hills" width="1200" height="1500" srcset="projects/m3/cruzzin-hills-45-700.webp 700w, projects/m3/cruzzin-hills-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" data-formats="projects/m3/cruzzin-hills-11.webp|projects/m3/cruzzin-hills-45.webp|projects/m3/cruzzin-hills-916.webp" />
+            </div>
+          </div>
+          <div class="marquee fade-in" data-dir="right" aria-label="Mortgage Investors Group ad series">
+            <div class="marquee-track">
+              <img src="projects/m3/mig-breeze-45.webp" data-formats="projects/m3/mig-breeze.webp|projects/m3/mig-breeze-45.webp|projects/m3/mig-breeze-916.webp" alt="Mortgage Investors Group ad: Make homebuying a breeze" width="1200" height="1518" srcset="projects/m3/mig-breeze-45-700.webp 700w, projects/m3/mig-breeze-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+              <img src="projects/m3/mig-peace-45.webp" data-formats="projects/m3/mig-peace.webp|projects/m3/mig-peace-45.webp|projects/m3/mig-peace-916.webp" alt="Mortgage Investors Group ad: Peace of mind" width="1200" height="1518" srcset="projects/m3/mig-peace-45-700.webp 700w, projects/m3/mig-peace-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+              <img src="projects/m3/mig-journey-45.webp" data-formats="projects/m3/mig-journey.webp|projects/m3/mig-journey-45.webp|projects/m3/mig-journey-916.webp" alt="Mortgage Investors Group ad: Your home journey starts here" width="1200" height="1518" srcset="projects/m3/mig-journey-45-700.webp 700w, projects/m3/mig-journey-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+              <img src="projects/m3/mig-choices-45.webp" data-formats="projects/m3/mig-choices.webp|projects/m3/mig-choices-45.webp|projects/m3/mig-choices-916.webp" alt="Mortgage Investors Group ad: Help with choices that matter" width="1200" height="1518" srcset="projects/m3/mig-choices-45-700.webp 700w, projects/m3/mig-choices-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+            </div>
+          </div>
+          <div class="marquee fade-in" data-dir="left" aria-label="Miggie the koala ad series">
+            <div class="marquee-track">
+              <img src="projects/m3/miggie-desk-45.webp" data-formats="projects/m3/miggie-desk.webp|projects/m3/miggie-desk-45.webp|projects/m3/miggie-desk-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Your local mortgage expert is ready" width="1200" height="1518" srcset="projects/m3/miggie-desk-45-700.webp 700w, projects/m3/miggie-desk-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+              <img src="projects/m3/miggie-start-45.webp" data-formats="projects/m3/miggie-start.webp|projects/m3/miggie-start-45.webp|projects/m3/miggie-start-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Not sure where to start?" width="1200" height="1518" srcset="projects/m3/miggie-start-45-700.webp 700w, projects/m3/miggie-start-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+              <img src="projects/m3/miggie-neighbor-45.webp" data-formats="projects/m3/miggie-neighbor.webp|projects/m3/miggie-neighbor-45.webp|projects/m3/miggie-neighbor-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Hi neighbor! Let’s talk mortgages" width="1200" height="1518" srcset="projects/m3/miggie-neighbor-45-700.webp 700w, projects/m3/miggie-neighbor-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+              <img src="projects/m3/miggie-rate-45.webp" data-formats="projects/m3/miggie-rate.webp|projects/m3/miggie-rate-45.webp|projects/m3/miggie-rate-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Here’s what your rate actually means" width="1200" height="1518" srcset="projects/m3/miggie-rate-45-700.webp 700w, projects/m3/miggie-rate-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+              <img src="projects/m3/miggie-delivered-45.webp" data-formats="projects/m3/miggie-delivered.webp|projects/m3/miggie-delivered-45.webp|projects/m3/miggie-delivered-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Peace of mind, delivered" width="1200" height="1518" srcset="projects/m3/miggie-delivered-45-700.webp 700w, projects/m3/miggie-delivered-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+              <img src="projects/m3/miggie-experience-45.webp" data-formats="projects/m3/miggie-experience.webp|projects/m3/miggie-experience-45.webp|projects/m3/miggie-experience-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Local expertise. Personal service. Better mortgage experience." width="1200" height="1518" srcset="projects/m3/miggie-experience-45-700.webp 700w, projects/m3/miggie-experience-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+              <img src="projects/m3/mig-info-45.webp" data-formats="projects/m3/mig-info.webp|projects/m3/mig-info-45.webp|projects/m3/mig-info-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Fast pre-approvals, local underwriters, competitive rates" width="1200" height="1518" srcset="projects/m3/mig-info-45-700.webp 700w, projects/m3/mig-info-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+            </div>
+          </div>
+      </div>
+
+      <div class="project-nav fade-in">
+        <a href="allusion-exile.html" class="prev-project">← Back: Allusion &amp; Exile</a>
+        <a href="lvol.html" class="next-project">Next: Lady Vol Hockey →</a>
+      </div>
+    </main>
+    <script src="portfolio-closing.js"></script>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
+        <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Previous">‹</button>
+        <div class="lightbox-content" id="lightbox-content">
+            <div class="lb-stage" id="lb-stage"></div>
+            <div class="lb-controls">
+                <div class="lb-formats" id="lb-formats" role="group" aria-label="Ad format" hidden>
+                    <button type="button" data-f="0">1:1</button>
+                    <button type="button" data-f="1">4:5</button>
+                    <button type="button" data-f="2">9:16</button>
+                </div>
+                <div class="lb-formats lb-colors" id="lb-colors" role="group" aria-label="Ad colour" hidden>
+                    <button type="button" data-c="0"></button>
+                    <button type="button" data-c="1"></button>
+                </div>
+            </div>
+        </div>
+        <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="Next">›</button>
+        <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="moon-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="5" fill="#000"/>
+            <line x1="12" y1="1" x2="12" y2="3" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="21" x2="12" y2="23" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="1" y1="12" x2="3" y2="12" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="21" y1="12" x2="23" y2="12" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        let lastScrollTop = 0;
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            const st = window.pageYOffset;
+            if (st > 100) {
+                header.classList.toggle('hidden', st > lastScrollTop);
+            } else {
+                header.classList.remove('hidden');
+            }
+            lastScrollTop = st <= 0 ? 0 : st;
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        /* Videos load and play only near the screen */
+        const player = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); });
+        }, { rootMargin: '300px 0px' });
+        document.querySelectorAll('.content video').forEach((v) => player.observe(v));
+
+        /* Ads made in two colours follow the theme: orange in light mode, white in dark mode.
+           The swap keeps each video's place in its loop. */
+        const FADE_MS = 350;   // same as the site's theme fade
+        function setSources(v, base) {
+            const [small, full] = v.querySelectorAll('source');
+            small.setAttribute('src', base + '-45-sm.mp4');
+            full.setAttribute('src', base + '-45.mp4');
+            v.poster = base + '-poster.webp';
+            v.load();
+        }
+        function applyAdColours() {
+            const light = document.documentElement.getAttribute('data-theme') === 'light';
+            document.querySelectorAll('.content video[data-orange]').forEach((v) => {
+                const base = 'projects/m3/' + (light ? v.dataset.orange : v.dataset.white);
+                if (v.dataset.shown === base) return;
+                const first = !v.dataset.shown;
+                v.dataset.shown = base;
+                // not playing (page start, or off screen): swap straight away, nobody sees it
+                if (first || v.paused || v.readyState < 2) { setSources(v, base); return; }
+                // playing: fade the new colour in on top, already at the same moment of the loop
+                const wrap = v.parentElement.classList.contains('ad-swap') ? v.parentElement : (() => {
+                    const w = document.createElement('div'); w.className = 'ad-swap';
+                    v.before(w); w.appendChild(v); return w;
+                })();
+                wrap.querySelectorAll('.ad-swap-top').forEach((o) => o.remove());
+                const top = document.createElement('video');
+                top.className = 'ad-swap-top';
+                top.muted = true; top.loop = true; top.playsInline = true; top.preload = 'auto';
+                top.setAttribute('playsinline', ''); top.setAttribute('webkit-playsinline', ''); top.setAttribute('aria-hidden', 'true');
+                top.src = base + (matchMedia('(max-width: 768px)').matches ? '-45-sm.mp4' : '-45.mp4');
+                wrap.appendChild(top);
+                top.addEventListener('loadedmetadata', () => {
+                    top.currentTime = (v.currentTime + 0.05) % top.duration;
+                    top.addEventListener('seeked', () => {
+                        top.play().catch(() => {});
+                        void getComputedStyle(top).opacity;   // start the fade from 0
+                        requestAnimationFrame(() => { top.style.opacity = '1'; });
+                        setTimeout(() => {
+                            // the original takes the new colour underneath, then the overlay goes
+                            if (v.dataset.shown !== base) return;
+                            setSources(v, base);
+                            v.addEventListener('loadedmetadata', () => {
+                                v.currentTime = top.currentTime + 0.05;
+                                v.addEventListener('seeked', () => { v.play().catch(() => {}); setTimeout(() => top.remove(), 120); }, { once: true });
+                            }, { once: true });
+                        }, FADE_MS + 50);
+                    }, { once: true });
+                }, { once: true });
+            });
+        }
+        applyAdColours();
+        new MutationObserver(applyAdColours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+        /* Ad strips: a copy of each set makes the loop seamless; speed is the same on every strip */
+        const SPEED = 100;    // px per second
+        document.querySelectorAll('.marquee-track').forEach((track) => {
+            Array.from(track.children).forEach((img) => {
+                const copy = img.cloneNode(true);
+                copy.alt = '';
+                copy.setAttribute('aria-hidden', 'true');
+                copy.dataset.dup = '1';
+                track.appendChild(copy);
+            });
+            const time = () => { track.style.setProperty('--dur', (track.scrollWidth / 2 / SPEED).toFixed(2) + 's'); };
+            time();
+            new ResizeObserver(time).observe(track);
+            // load the whole strip before it is seen, so no blank ad shows where the loop joins
+            const early = new IntersectionObserver((en) => {
+                if (!en.some((e) => e.isIntersecting)) return;
+                early.disconnect();
+                Array.from(track.children).forEach((img) => { img.loading = 'eager'; });
+            }, { rootMargin: '1500px 0px' });
+            early.observe(track.parentElement);
+        });
+
+        /* Viewer. Ads made in three formats get 1:1 / 4:5 / 9:16 buttons; ads made in two colours get colour buttons.
+           Every version of a video plays at once, held on one clock, so switching is instant. */
+        const FORMAT_AR = [1, 4 / 5, 9 / 16];
+        const items = Array.from(document.querySelectorAll('.content img, .content video')).filter((el) => !el.dataset.dup).map((el) => {
+            const video = el.tagName === 'VIDEO';
+            const sets = el.dataset.formats ? [el.dataset.formats.split('|')] : null;
+            if (sets && el.dataset.formatsAlt) sets.push(el.dataset.formatsAlt.split('|'));
+            const colors = el.dataset.colors ? el.dataset.colors.split('|') : null;
+            return { video, sets, colors, start: el.dataset.start ? +el.dataset.start : 1, src: video ? null : el.src, alt: el.getAttribute('alt') || el.getAttribute('aria-label') || '', ar: video ? 4 / 5 : el.naturalWidth / el.naturalHeight || el.width / el.height, el };
+        });
+        document.querySelectorAll('.content img, .content video').forEach((el) => {
+            el.addEventListener('click', () => {
+                const at = items.findIndex((it) => it.el === el || (el.dataset.dup && it.el.src === el.src));
+                openLightbox(at < 0 ? 0 : at);
+            });
+        });
+
+        const lb = document.getElementById('lightbox');
+        const stage = document.getElementById('lb-stage');
+        const formatBar = document.getElementById('lb-formats');
+        const colorBar = document.getElementById('lb-colors');
+        const formatButtons = Array.from(formatBar.querySelectorAll('button'));
+        const colorButtons = Array.from(colorBar.querySelectorAll('button'));
+        let currentIndex = 0, format = 1, color = 0, layers = [], syncTimer = 0;
+        const active = () => (items[currentIndex].sets ? color * 3 + format : 0);
+
+        function fit(ar) {
+            const box = document.getElementById('lightbox-content');
+            const W = box.clientWidth, H = box.clientHeight - (formatBar.hidden ? 0 : (W < 420 && !colorBar.hidden ? 104 : 56));
+            let w = W, h = W / ar;
+            if (h > H) { h = H; w = H * ar; }
+            stage.style.width = Math.round(w) + 'px';
+            stage.style.height = Math.round(h) + 'px';
+        }
+
+        function show() {
+            const it = items[currentIndex], on = active();
+            layers.forEach((l, i) => l.classList.toggle('on', it.sets ? i === on : true));
+            formatButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === format)));
+            colorButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === color)));
+            // images use their own shape (the MIG 4:5 designs are 0.79, not exactly 0.8)
+            const lay = layers[on];
+            const own = lay && lay.tagName === 'IMG' && lay.naturalWidth ? lay.naturalWidth / lay.naturalHeight : null;
+            fit(own || (it.sets ? FORMAT_AR[format] : it.ar));
+            if (lay && lay.tagName === 'IMG' && !lay.naturalWidth) lay.addEventListener('load', () => { if (layers[active()] === lay) show(); }, { once: true });
+        }
+
+        // keep the hidden versions on the visible one's clock
+        function keepInSync() {
+            const lead = layers[active()];
+            if (!lead || lead.tagName !== 'VIDEO' || lead.paused) return;
+            const d = lead.duration;
+            layers.forEach((v) => {
+                if (v === lead || !v.duration) return;
+                let off = v.currentTime - lead.currentTime;
+                if (off > d / 2) off -= d; else if (off < -d / 2) off += d;
+                if (Math.abs(off) > 0.25) { v.currentTime = lead.currentTime; v.playbackRate = 1; }
+                else if (Math.abs(off) > 0.012) v.playbackRate = off > 0 ? 0.92 : 1.08;
+                else v.playbackRate = 1;
+                if (v.paused) v.play().catch(() => {});
+            });
+        }
+
+        function build() {
+            clearInterval(syncTimer);
+            layers.forEach((l) => { if (l.tagName === 'VIDEO') { l.pause(); l.removeAttribute('src'); l.load(); } });
+            stage.innerHTML = '';
+            const it = items[currentIndex];
+            formatBar.hidden = !it.sets;
+            colorBar.hidden = !(it.colors && it.sets && it.sets.length > 1);
+            if (!colorBar.hidden) it.colors.forEach((c, i) => { colorButtons[i].textContent = c; });
+            if (!it.sets || color >= it.sets.length) color = 0;
+            const srcs = it.sets ? it.sets.flat() : [it.video ? it.el.querySelector('source:last-of-type').src : it.src];
+            layers = srcs.map((s) => {
+                let m;
+                if (it.video) {
+                    m = document.createElement('video');
+                    m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'auto';
+                    m.setAttribute('playsinline', ''); m.setAttribute('webkit-playsinline', '');
+                    m.src = s;
+                } else {
+                    m = document.createElement('img');
+                    m.src = s; m.alt = it.alt;
+                }
+                stage.appendChild(m);
+                return m;
+            });
+            if (it.video) {
+                // start every version together once all can play, then hold them together
+                let ready = 0;
+                layers.forEach((v) => v.addEventListener('canplay', function go() {
+                    v.removeEventListener('canplay', go);
+                    if (++ready === layers.length) layers.forEach((x) => { x.currentTime = 0; x.play().catch(() => {}); });
+                }));
+                syncTimer = setInterval(keepInSync, 250);
+            }
+            show();
+            document.getElementById('lightbox-counter').textContent = `${currentIndex + 1} / ${items.length}`;
+        }
+
+        formatButtons.forEach((b, i) => b.addEventListener('click', (e) => { e.stopPropagation(); format = i; show(); }));
+        colorButtons.forEach((b, i) => b.addEventListener('click', (e) => { e.stopPropagation(); color = i; show(); }));
+
+        function openLightbox(index) {
+            currentIndex = index;
+            format = items[index].start;     // open on the format shown on the page
+            const it = items[index];         // and on the colour that matches the theme
+            color = it.colors ? Math.max(0, it.colors.indexOf(document.documentElement.getAttribute('data-theme') === 'light' ? 'Orange' : 'White')) : 0;
+            lb.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            build();
+        }
+        function closeLightbox() {
+            lb.classList.remove('active');
+            document.body.style.overflow = '';
+            clearInterval(syncTimer);
+            layers.forEach((l) => { if (l.tagName === 'VIDEO') l.pause(); });
+        }
+        function navigateLightbox(direction) {
+            currentIndex = (currentIndex + direction + items.length) % items.length;
+            build();
+        }
+        addEventListener('resize', () => { if (lb.classList.contains('active')) show(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lb.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigateLightbox(-1);
+            if (e.key === 'ArrowRight') navigateLightbox(1);
+        });
+        lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lightbox-content') closeLightbox(); });
+
+        // Mobile nav
+        function openMobileNav() {
+            document.getElementById('mobile-nav').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileNav() {
+            document.getElementById('mobile-nav').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+    <script src="portfolio-grain.js"></script>
+  </body>
+</html>
