@@ -224,6 +224,15 @@
             max-width: 700px;
             border-radius: 8px;
         }
+        .award-lightbox__photo--cutout {   /* the bookmark cut out on its own: whole bookmark on screen, centred */
+            display: block;
+            width: auto;
+            height: max(360px, calc(100vh - 340px));   /* the room left under the heading and description */
+            height: max(360px, calc(100dvh - 340px));
+            max-width: 100%;
+            margin: 0 auto;
+            border-radius: 0;
+        }
         .award-lightbox__close {
             position: fixed;
             top: 20px;
@@ -531,6 +540,7 @@
             .award-lightbox__inner { margin: 60px auto; padding: 24px 16px; }
             .award-lightbox__title { font-size: 24px; }
             .award-lightbox__desc { font-size: 15px; }
+            .award-lightbox__photo--cutout { height: max(260px, calc(100vh - 300px)); height: max(260px, calc(100dvh - 300px)); }
             .hero p { font-size: 17px; }
             .soft-br { display: none; }
             .amazon-logo { position: static; display: block; width: 95px; margin: 12px 0 -8px; padding: 8px 0; }   /* 45px tall tap area */
@@ -615,7 +625,7 @@
         <div class="award-lightbox__inner">
             <h2 class="award-lightbox__title">Winning Cover</h2>
             <p class="award-lightbox__desc">This book cover was the winning submission in a cover competition held by the University of Tennessee Press. The book will be published in late 2027.</p>
-            <img class="award-lightbox__photo" src="projects/allusion-exile/award-photo-2400.webp" alt="Winning Cover award bookmark, Sam Brott" width="2400" height="1600" srcset="projects/allusion-exile/award-photo-800.webp 800w, projects/allusion-exile/award-photo-1200.webp 1200w, projects/allusion-exile/award-photo-1600.webp 1600w, projects/allusion-exile/award-photo-2400.webp 2400w" sizes="(max-width: 768px) 100vw, 1120px" loading="lazy" />
+            <img class="award-lightbox__photo award-lightbox__photo--cutout" src="projects/allusion-exile/award-bookmark-900.webp" alt="Winning Cover award bookmark, Sam Brott" width="1251" height="3850" srcset="projects/allusion-exile/award-bookmark-400.webp 400w, projects/allusion-exile/award-bookmark-600.webp 600w, projects/allusion-exile/award-bookmark-900.webp 900w, projects/allusion-exile/award-bookmark-1251.webp 1251w" sizes="22vh" loading="lazy" />
         </div>
     </div>
 
