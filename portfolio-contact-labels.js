@@ -7,8 +7,8 @@
     st.textContent =
       '.icon-label{margin:10px 0 0;min-height:1.4em;font-size:30px;font-weight:700;line-height:1.4;' +
       'text-align:left;color:var(--text);clip-path:inset(0 100% 0 0);' +
-      'transition:clip-path .4s cubic-bezier(0.22,0.61,0.36,1);pointer-events:none}' +
-      '.icon-label.show{clip-path:inset(0 0 0 0)}';   /* revealed left to right */
+      'transition:clip-path .5s cubic-bezier(0.65,0,0.35,1);pointer-events:none}' +   /* symmetric ease: the entrance mirrors the exit */
+      '.icon-label.show{clip-path:inset(0 0 0 0)}';   /* wipes in left to right, wipes back out to the left */
     document.head.appendChild(st);
   }
   document.querySelectorAll('.closing-links, .contact-links').forEach((row) => {

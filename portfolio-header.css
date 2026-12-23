@@ -36,3 +36,8 @@ html body header nav a:hover { opacity: 0.5; }
 html body .mobile-nav { line-height: normal; font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif; gap: 32px; }
 html body .mobile-nav a { font-size: 24px; font-weight: 500; letter-spacing: normal; line-height: normal; color: var(--text); text-decoration: none; }
 html body .close-menu { top: 30px; right: 20px; font-size: 32px; line-height: normal; }
+
+/* Same header position on every page: always keep room for the scrollbar, so short pages
+   (About, Contact) don't sit a few pixels to the right of long ones when scrollbars are shown */
+html { overflow-y: scroll; }
+@supports (scrollbar-gutter: stable) { html { overflow-y: auto; scrollbar-gutter: stable; } }

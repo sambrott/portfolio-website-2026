@@ -30,7 +30,7 @@
   main.appendChild(section);
 
   const labels = document.createElement('script');   // hover names under the contact icons
-  labels.src = 'portfolio-contact-labels.js?v=20261222c';
+  labels.src = 'portfolio-contact-labels.js?v=20261222d';
   document.body.appendChild(labels);
 
   if (!document.querySelector('footer')) {
