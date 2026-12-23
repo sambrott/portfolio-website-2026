@@ -9,7 +9,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="portfolio-scrollbar.css" />
     <link rel="stylesheet" href="portfolio-header.css?v=20261222d" />
-    <link rel="stylesheet" href="portfolio-closing.css?v=20261222c" />
+    <link rel="stylesheet" href="portfolio-closing.css?v=20261223a" />
     <link rel="stylesheet" href="portfolio-grain.css" />
     <title>sam.brott</title>
     <meta property="og:title" content="sam.brott" />
@@ -123,7 +123,7 @@
             position: absolute;
             bottom: 32px; left: 32px;
             color: #fff;
-            font-size: 36px;
+            font-size: 45px;   /* 36px at 125% */
             font-weight: 600;
             letter-spacing: -0.02em;
             opacity: 0;
@@ -134,18 +134,18 @@
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12.5px;
         }
         .project-card:hover .project-title { opacity: 1; transform: translateY(0); }
         .award-icons {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7.5px;
             flex-shrink: 0;
         }
         .award-icon {
-            width: 70px;
-            height: 70px;
+            width: 87.5px;   /* 70px at 125% */
+            height: 87.5px;
             object-fit: contain;
             display: block;
             filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
@@ -335,14 +335,14 @@
             .project-title {
                 opacity: 1;
                 transform: translateY(0);
-                font-size: 24px;
+                font-size: 30px;
                 bottom: 20px;
                 left: 20px;
                 flex-wrap: wrap;
             }
             .award-icon {
-                width: 52px;
-                height: 52px;
+                width: 65px;
+                height: 65px;
             }
             .project-card::before { opacity: 0.3; }
             footer { padding: 40px 20px; }
@@ -369,10 +369,10 @@
         }
         @media (max-width: 480px) {
             .project-image { height: 35vh; min-height: 200px; }
-            .project-title { font-size: 20px; bottom: 16px; left: 16px; }
+            .project-title { font-size: 25px; bottom: 16px; left: 16px; }
             .award-icon {
-                width: 43px;
-                height: 43px;
+                width: 54px;
+                height: 54px;
             }
             .banquet-hero__eyebrow,
             .banquet-hero__tagline {
@@ -728,9 +728,9 @@
                 <span class="project-title">
                     The Rehearsal
                     <span class="award-icons">
-                        <img src="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772857425/Best_of_show_icon_white_re5fda.png" alt="Best of Show 2026" class="award-icon" width="3600" height="3600" srcset="https://res.cloudinary.com/dz9d0grpe/image/upload/f_auto,q_auto:good,c_limit,w_300/v1772857425/Best_of_show_icon_white_re5fda.png 300w" sizes="120px" />
-                        <img src="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772857425/Judge_s_Choice_icon_white_syywfh.png" alt="Judge's Choice 2026" class="award-icon" width="3600" height="3600" srcset="https://res.cloudinary.com/dz9d0grpe/image/upload/f_auto,q_auto:good,c_limit,w_300/v1772857425/Judge_s_Choice_icon_white_syywfh.png 300w" sizes="120px" />
-                        <img src="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772857425/Silver_ADDY_icon_white_fqwa8x.png" alt="Silver ADDY 2026" class="award-icon" width="3600" height="3600" srcset="https://res.cloudinary.com/dz9d0grpe/image/upload/f_auto,q_auto:good,c_limit,w_300/v1772857425/Silver_ADDY_icon_white_fqwa8x.png 300w" sizes="120px" />
+                        <img src="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772857425/Best_of_show_icon_white_re5fda.png" alt="Best of Show 2026" class="award-icon" width="3600" height="3600" srcset="https://res.cloudinary.com/dz9d0grpe/image/upload/f_auto,q_auto:good,c_limit,w_300/v1772857425/Best_of_show_icon_white_re5fda.png 300w" sizes="150px" />
+                        <img src="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772857425/Judge_s_Choice_icon_white_syywfh.png" alt="Judge's Choice 2026" class="award-icon" width="3600" height="3600" srcset="https://res.cloudinary.com/dz9d0grpe/image/upload/f_auto,q_auto:good,c_limit,w_300/v1772857425/Judge_s_Choice_icon_white_syywfh.png 300w" sizes="150px" />
+                        <img src="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772857425/Silver_ADDY_icon_white_fqwa8x.png" alt="Silver ADDY 2026" class="award-icon" width="3600" height="3600" srcset="https://res.cloudinary.com/dz9d0grpe/image/upload/f_auto,q_auto:good,c_limit,w_300/v1772857425/Silver_ADDY_icon_white_fqwa8x.png 300w" sizes="150px" />
                     </span>
                 </span>
             </a>
@@ -751,7 +751,12 @@
             </a>
             <a href="allusion-exile.html" class="project-card" id="exile-card">
                 <img class="project-image" src="projects/allusion-exile/banner.webp" alt="Allusion &amp; Exile book cover" width="2400" height="1600" srcset="projects/allusion-exile/banner-1000.webp 1000w, projects/allusion-exile/banner-1600.webp 1600w, projects/allusion-exile/banner.webp 2400w" sizes="(max-width: 768px) max(100vw, 60vh), max(100vw, 105vh)" loading="lazy" />
-                <span class="project-title">Allusion &amp; Exile</span>
+                <span class="project-title">
+                    Allusion &amp; Exile
+                    <span class="award-icons">
+                        <img src="projects/allusion-exile/award-winning-cover-600.webp" alt="Winning Cover 2026, UT Press" class="award-icon" width="600" height="600" srcset="projects/allusion-exile/award-winning-cover-300.webp 300w, projects/allusion-exile/award-winning-cover-600.webp 600w" sizes="150px" />
+                    </span>
+                </span>
             </a>
             <div class="project-card overprint-banner m3-banner" id="m3-card">
                 <a href="m3.html" class="overprint-banner__site-link" aria-label="Make Me Modern — project page"></a>

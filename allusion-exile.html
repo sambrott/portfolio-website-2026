@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="portfolio-header.css?v=20261222d" />
     <link rel="stylesheet" href="portfolio-grain.css" />
     <script src="portfolio-rag.js" defer></script>
-    <link rel="stylesheet" href="portfolio-closing.css?v=20261222c" />
+    <link rel="stylesheet" href="portfolio-closing.css?v=20261223a" />
     <link rel="stylesheet" href="portfolio-viewer.css?v=20261222c" />
     <title>Allusion &amp; Exile | sam.brott</title>
     <meta property="og:title" content="sam.brott" />
@@ -145,6 +145,101 @@
         @media (max-width: 900px) { .hand-br { display: none; } }
 
         .hero { position: relative; }
+
+        /* Award icon beside the title, as on The Rehearsal */
+        .hero-title-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            margin-bottom: 12px;
+        }
+        .hero-title-row h1 { margin-bottom: 0; }
+        .title-awards {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .title-awards .award-icon {
+            width: 95px;
+            height: 95px;
+            object-fit: contain;
+            display: block;
+            filter: brightness(0) invert(1);
+            transition: filter 0.3s ease, opacity 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+        }
+        .title-awards .award-icon:hover {
+            opacity: 0.7;
+            transform: scale(1.08);
+        }
+        [data-theme="light"] .title-awards .award-icon {
+            filter: brightness(0);
+        }
+
+        /* Award Lightbox (as on The Rehearsal) */
+        .award-lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 2000;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .award-lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .award-lightbox__inner {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 40px 24px;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+        }
+        .award-lightbox.active .award-lightbox__inner {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .award-lightbox__title {
+            color: #fff;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .award-lightbox__desc {
+            color: rgba(255,255,255,0.7);
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+        .award-lightbox__photo {
+            height: auto;
+            width: 100%;
+            max-width: 700px;
+            border-radius: 8px;
+        }
+        .award-lightbox__close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 2001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
         .amazon-logo {              /* right edge of the column, level with the title */
             position: absolute;
             top: 10px;
@@ -424,6 +519,18 @@
             main { padding-top: 80px; padding-bottom: 60px; }
             .hero { margin-bottom: 24px; }
             .hero h1 { font-size: 28px; }
+            .hero-title-row {
+                flex-wrap: wrap;
+                white-space: normal;
+                align-items: flex-start;
+                row-gap: 4px;
+                column-gap: 10px;
+            }
+            .title-awards .award-icon { width: 70px; height: 70px; }
+            .award-lightbox__close { top: 12px; right: 12px; width: 44px; height: 44px; }
+            .award-lightbox__inner { margin: 60px auto; padding: 24px 16px; }
+            .award-lightbox__title { font-size: 24px; }
+            .award-lightbox__desc { font-size: 15px; }
             .hero p { font-size: 17px; }
             .soft-br { display: none; }
             .amazon-logo { position: static; display: block; width: 95px; margin: 12px 0 -8px; padding: 8px 0; }   /* 45px tall tap area */
@@ -476,7 +583,12 @@
 
     <main>
       <section class="hero fade-in">
-        <h1>Book Cover: Allusion &amp; Exile</h1>
+        <div class="hero-title-row">
+          <h1>Book Cover: Allusion &amp; Exile</h1>
+          <span class="title-awards">
+            <img src="projects/allusion-exile/award-winning-cover-600.webp" alt="Winning Cover 2026, UT Press" class="award-icon" onclick="openAwardLightbox('winning-cover')" width="600" height="600" srcset="projects/allusion-exile/award-winning-cover-300.webp 300w, projects/allusion-exile/award-winning-cover-600.webp 600w" sizes="190px" />
+          </span>
+        </div>
         <p>This book cover was commissioned by the UT Press in Knoxville, Tennessee and was selected over other competing submissions. It will be available for purchase in late 2027.</p>
         <p class="hand-set" data-rag-below="820">The colors red, white, and blue, a star, and the silhouette of Tennessee <br class="hand-br">ground the cover in McCarthy’s home state while also matching the visuals of Texas. <br class="soft-br">“Exile,” the dominant word, splits the composition with letterforms that stretch in <br class="hand-br">opposite directions, like paths parting, to mirror the book’s tension between home and exile.</p>
         <a class="amazon-logo" href="https://www.amazon.com/Allusion-Tennessee-Cormac-McCarthys-Fiction/dp/B0HSHX829C" target="_blank" rel="noopener noreferrer" aria-label="Allusion &amp; Exile on Amazon"><svg viewBox="0 0 111 34" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.8468 26.392C62.4042 31.1805 53.0659 33.7353 45.0258 33.7353C33.7523 33.7353 23.6032 29.5308 15.9251 22.5379C15.3218 21.988 15.8623 21.2386 16.5862 21.6668C24.8725 26.5283 35.118 29.453 45.7014 29.453C52.8391 29.453 60.6909 27.9638 67.9106 24.8737C69.0013 24.4066 69.9134 25.5939 68.8468 26.392Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M71.5259 23.3019C70.7055 22.2411 66.0822 22.8007 64.007 23.0489C63.3748 23.1267 63.2783 22.572 63.8478 22.1729C67.53 19.5597 73.5721 20.314 74.2767 21.1899C74.9813 22.0707 74.0933 28.178 70.6331 31.0929C70.1022 31.5406 69.5955 31.3022 69.832 30.7085C70.609 28.7522 72.3512 24.3677 71.5259 23.3019Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M64.1516 3.72458V1.18435C64.1516 0.799908 64.4412 0.541992 64.7887 0.541992H76.067C76.4289 0.541992 76.7185 0.804775 76.7185 1.18435V3.3596C76.7137 3.72458 76.4096 4.20148 75.8691 4.95576L70.0248 13.3697C72.1965 13.3161 74.4889 13.6422 76.4579 14.7614C76.9019 15.0145 77.0225 15.3843 77.0563 15.7493V18.4598C77.0563 18.8297 76.6509 19.2628 76.2262 19.0389C72.7564 17.2043 68.1475 17.0048 64.3109 19.0584C63.92 19.2725 63.5098 18.8443 63.5098 18.4744V15.9002C63.5098 15.4865 63.5146 14.7809 63.9248 14.1531L70.6957 4.36207H64.8031C64.4412 4.36207 64.1516 4.10415 64.1516 3.72458Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23.01 19.5746H19.5787C19.2506 19.5503 18.99 19.3021 18.9658 18.9858V1.22851C18.9658 0.873267 19.2602 0.591017 19.627 0.591017H22.8266C23.1596 0.605607 23.425 0.863531 23.4492 1.18471V3.50595H23.5119C24.3468 1.26257 25.9152 0.216309 28.029 0.216309C30.1766 0.216309 31.5182 1.26257 32.4834 3.50595C33.3135 1.26257 35.2004 0.216309 37.2225 0.216309C38.6607 0.216309 40.2339 0.814868 41.1943 2.15798C42.2802 3.65194 42.0582 5.82233 42.0582 7.72507L42.0533 18.9322C42.0533 19.2875 41.759 19.5746 41.3922 19.5746H37.9657C37.6231 19.5503 37.348 19.2729 37.348 18.9322V9.52075C37.348 8.77133 37.4156 6.90266 37.2515 6.19217C36.9957 4.99992 36.2284 4.66414 35.2342 4.66414C34.4042 4.66414 33.5355 5.22377 33.1832 6.11918C32.8309 7.01458 32.8647 8.51341 32.8647 9.52075V18.9322C32.8647 19.2875 32.5703 19.5746 32.2035 19.5746H28.7771C28.4296 19.5503 28.1593 19.2729 28.1593 18.9322L28.1545 9.52075C28.1545 7.54015 28.4778 4.62521 26.0407 4.62521C23.5746 4.62521 23.6712 7.46715 23.6712 9.52075V18.9322C23.6712 19.2875 23.3768 19.5746 23.01 19.5746Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M86.4286 0.216309C91.52 0.216309 94.2757 4.62521 94.2757 10.2312C94.2757 15.6475 91.2305 19.9444 86.4286 19.9444C81.4289 19.9444 78.707 15.5355 78.707 10.0414C78.707 4.51328 81.4627 0.216309 86.4286 0.216309ZM86.4576 3.84173C83.9288 3.84173 83.7695 7.31629 83.7695 9.48182C83.7695 11.6522 83.7357 16.285 86.4286 16.285C89.0877 16.285 89.2132 12.5476 89.2132 10.2702C89.2132 8.77133 89.1505 6.98052 88.7017 5.55955C88.3156 4.3235 87.5482 3.84173 86.4576 3.84173Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M100.877 19.5746H97.4604C97.1178 19.5503 96.8427 19.2729 96.8427 18.9322L96.8379 1.17011C96.8668 0.844066 97.1516 0.591017 97.499 0.591017H100.679C100.979 0.605607 101.225 0.810003 101.292 1.08738V3.8028H101.355C102.315 1.3745 103.662 0.216309 106.031 0.216309C107.571 0.216309 109.072 0.775938 110.037 2.30883C110.935 3.7298 110.935 6.11918 110.935 7.83699V19.015C110.896 19.3264 110.611 19.5746 110.273 19.5746H106.833C106.519 19.5503 106.258 19.3167 106.224 19.015V9.36989C106.224 7.42822 106.446 4.58628 104.077 4.58628C103.242 4.58628 102.475 5.15078 102.093 6.00725C101.611 7.09244 101.548 8.17277 101.548 9.36989V18.9322C101.543 19.2875 101.244 19.5746 100.877 19.5746Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M55.1602 11.0925V10.3431C52.6797 10.3431 50.0592 10.8784 50.0592 13.8274C50.0592 15.3213 50.8265 16.3335 52.144 16.3335C53.1092 16.3335 53.9731 15.735 54.5184 14.7617C55.194 13.5646 55.1602 12.4405 55.1602 11.0925ZM58.6205 19.5258C58.3937 19.7302 58.0655 19.7448 57.8097 19.6086C56.6708 18.6548 56.4681 18.2119 55.8407 17.3019C53.9586 19.2387 52.6266 19.8178 50.1847 19.8178C47.2987 19.8178 45.0498 18.0222 45.0498 14.4259C45.0498 11.6181 46.5603 9.70558 48.7079 8.77124C50.5707 7.94396 53.1719 7.79798 55.1602 7.56926V7.12155C55.1602 6.29914 55.223 5.32587 54.7452 4.61539C54.3253 3.9779 53.5242 3.71512 52.8196 3.71512C51.5118 3.71512 50.3439 4.39154 50.0592 5.79304C50.0013 6.10449 49.7744 6.41107 49.4656 6.42567L46.1357 6.06556C45.8557 6.0023 45.5469 5.77358 45.6241 5.34048C46.3914 1.27222 50.035 0.0458984 53.2974 0.0458984C54.9672 0.0458984 57.1486 0.493602 58.466 1.76858C60.1358 3.34041 59.9766 5.4378 59.9766 7.72011V13.112C59.9766 14.7325 60.6426 15.443 61.2699 16.3189C61.4919 16.6304 61.5402 17.0051 61.2603 17.2387C60.5605 17.8275 59.3154 18.9224 58.6301 19.5356L58.6205 19.5258Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M10.1778 11.0925V10.3431C7.69727 10.3431 5.07676 10.8784 5.07676 13.8274C5.07676 15.3213 5.84409 16.3335 7.16158 16.3335C8.12678 16.3335 8.99063 15.735 9.53597 14.7617C10.2116 13.5646 10.1778 12.4405 10.1778 11.0925ZM13.6381 19.5258C13.4112 19.7302 13.0831 19.7448 12.8273 19.6086C11.6884 18.6548 11.4857 18.2119 10.8583 17.3019C8.97615 19.2387 7.64418 19.8178 5.20223 19.8178C2.31629 19.8178 0.0673828 18.0222 0.0673828 14.4259C0.0673828 11.6181 1.57792 9.70558 3.72548 8.77124C5.58831 7.94396 8.18952 7.79798 10.1778 7.56926V7.12155C10.1778 6.29914 10.2406 5.32587 9.76279 4.61539C9.34293 3.9779 8.54181 3.71512 7.83722 3.71512C6.52938 3.71512 5.36149 4.39154 5.07676 5.79304C5.01884 6.10449 4.79202 6.41107 4.48316 6.42567L1.15323 6.06556C0.873322 6.0023 0.564458 5.77358 0.641674 5.34048C1.40901 1.27222 5.05262 0.0458984 8.31499 0.0458984C9.98478 0.0458984 12.1661 0.493602 13.4836 1.76858C15.1534 3.34041 14.9942 5.4378 14.9942 7.72011V13.112C14.9942 14.7325 15.6601 15.443 16.2875 16.3189C16.5095 16.6304 16.5578 17.0051 16.2779 17.2387C15.5781 17.8275 14.333 18.9224 13.6477 19.5356L13.6381 19.5258Z"/></svg></a>
@@ -497,6 +609,15 @@
       </div>
     </main>
     <script src="portfolio-closing.js?v=20261222d"></script>
+
+    <div class="award-lightbox" id="award-lightbox-winning-cover">
+        <button class="award-lightbox__close" onclick="closeAwardLightbox('winning-cover')" aria-label="Close"><svg class="viewer-icon viewer-icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="award-lightbox__inner">
+            <h2 class="award-lightbox__title">Winning Cover</h2>
+            <p class="award-lightbox__desc">This book cover was the winning submission in a cover competition held by the University of Tennessee Press. The book will be published in late 2027.</p>
+            <img class="award-lightbox__photo" src="projects/allusion-exile/award-photo-2400.webp" alt="Winning Cover award bookmark, Sam Brott" width="2400" height="1600" srcset="projects/allusion-exile/award-photo-800.webp 800w, projects/allusion-exile/award-photo-1200.webp 1200w, projects/allusion-exile/award-photo-1600.webp 1600w, projects/allusion-exile/award-photo-2400.webp 2400w" sizes="(max-width: 768px) 100vw, 1120px" loading="lazy" />
+        </div>
+    </div>
 
     <div class="lightbox" id="lightbox">
         <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close"><svg class="viewer-icon viewer-icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -615,6 +736,28 @@
         }
     </script>
     <script src="portfolio-grain.js"></script>
+    <script>
+        // Award Lightbox (as on The Rehearsal)
+        function openAwardLightbox(id) {
+            const el = document.getElementById('award-lightbox-' + id);
+            if (!el) return;
+            el.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeAwardLightbox(id) {
+            const el = document.getElementById('award-lightbox-' + id);
+            if (!el) return;
+            el.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', (e) => {
+            const active = document.querySelector('.award-lightbox.active');
+            if (active && e.key === 'Escape') { e.stopImmediatePropagation(); closeAwardLightbox(active.id.replace('award-lightbox-', '')); }
+        }, true);
+        document.querySelectorAll('.award-lightbox').forEach((lb) => {
+            lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('award-lightbox__inner')) closeAwardLightbox(lb.id.replace('award-lightbox-', '')); });
+        });
+    </script>
     <script src="portfolio-viewer.js?v=20261222c"></script>
   </body>
 </html>

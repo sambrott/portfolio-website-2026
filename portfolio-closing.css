@@ -96,13 +96,15 @@
   .closing-footer { padding: 40px 16px; }
 }
 
-@media (max-width: 480px) {
-  main .project-nav { gap: 8px; }
-  main .project-nav a { font-size: 13px; letter-spacing: -0.01em; white-space: nowrap; }   /* Back/Next stay on one line */
-  .closing h2 { font-size: 24px; }
-  .closing-photo { width: 256px; }
+/* Back / Next, 30% larger than the pages' own 15px (14px under 768) */
+main .project-nav a { font-size: 19.5px; }
+@media (max-width: 768px) {
+  main .project-nav a { font-size: 18.2px; }
 }
 
-@media (max-width: 350px) {
-  main .project-nav a { white-space: normal; }   /* the narrowest phones: two long names can't share a line */
+@media (max-width: 480px) {
+  main .project-nav { gap: 16px; align-items: flex-start; }
+  main .project-nav a { font-size: 16.9px; letter-spacing: -0.01em; white-space: normal; max-width: calc(50% - 8px); text-wrap: balance; }   /* at this size two names can't share a line: each wraps in its own half */
+  .closing h2 { font-size: 24px; }
+  .closing-photo { width: 256px; }
 }
