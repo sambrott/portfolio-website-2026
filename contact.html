@@ -7,7 +7,7 @@
     <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="portfolio-scrollbar.css" />
-    <link rel="stylesheet" href="portfolio-header.css" />
+    <link rel="stylesheet" href="portfolio-header.css?v=20261222b" />
     <link rel="stylesheet" href="portfolio-grain.css" />
     <script src="portfolio-rag.js" defer></script>
     <title>Contact | sam.brott</title>
@@ -63,9 +63,9 @@
             right: 0;
             z-index: 1000;
             background: var(--bg);
-            padding: 24px 0;
-            border-bottom: 1px solid var(--border);
-            transition: background 0.3s ease, border-color 0.3s ease;
+            padding: 30px 0;
+            border-bottom: none;
+            transition: background 0.3s ease;
         }
 
         .header-content {
@@ -78,23 +78,29 @@
         }
 
         .logo {
-            font-size: 18px;
+            font-size: 26px;
             font-weight: 700;
             color: var(--text);
             text-decoration: none;
-            letter-spacing: -0.02em;
+            letter-spacing: normal;
+            line-height: normal;
+            font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
         }
 
         nav {
             display: flex;
-            gap: 32px;
+            gap: 30px;
+            align-items: center;
         }
 
         nav a {
             color: var(--text);
             text-decoration: none;
-            font-size: 14px;
+            font-size: 18px;
             font-weight: 400;
+            letter-spacing: normal;
+            line-height: normal;
+            font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
             transition: opacity 0.3s;
         }
 
@@ -128,15 +134,16 @@
         .contact-content h1 {
             font-size: 48px;
             font-weight: 700;
-            margin-bottom: 32px;
+            margin-bottom: 12px;          /* same spacing as the Contact section at the bottom of every page */
             letter-spacing: -0.03em;
+            line-height: 1.15;
         }
 
         .contact-content p {
             font-size: 18px;
             color: var(--text-muted);
-            margin-bottom: 32px;
-            line-height: 1.8;
+            margin-bottom: 24px;
+            line-height: 1.5;
         }
 
         .contact-links {
@@ -256,11 +263,11 @@
             .header-content, .contact-content {
                 padding: 0 16px;
             }
-            header { padding: 16px 0; }
+            header { padding: 20px 0; }
             nav { display: none; }
             .menu-btn { display: block; }
             main { padding-top: 80px; padding-bottom: 60px; }
-            .contact-content h1 { font-size: 32px; margin-bottom: 24px; }
+            .contact-content h1 { font-size: 32px; margin-bottom: 12px; }
             .contact-content p { font-size: 16px; margin-bottom: 24px; }
             .contact-links { flex-direction: row; flex-wrap: wrap; gap: 12px; }
             .theme-toggle { bottom: 16px; right: 16px; width: 44px; height: 44px; }
@@ -374,7 +381,7 @@
             document.body.style.overflow = '';
         }
     </script>
-    <script src="portfolio-contact-labels.js"></script>
+    <script src="portfolio-contact-labels.js?v=20261222b"></script>
     <script src="portfolio-grain.js"></script>
   </body>
 </html>

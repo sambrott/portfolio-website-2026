@@ -7,7 +7,7 @@
     <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="portfolio-scrollbar.css" />
-    <link rel="stylesheet" href="portfolio-header.css" />
+    <link rel="stylesheet" href="portfolio-header.css?v=20261222b" />
     <link rel="stylesheet" href="portfolio-grain.css" />
     <script src="portfolio-rag.js" defer></script>
     <title>About | sam.brott</title>
@@ -63,9 +63,9 @@
             right: 0;
             z-index: 1000;
             background: var(--bg);
-            padding: 24px 0;
-            border-bottom: 1px solid var(--border);
-            transition: background 0.3s ease, border-color 0.3s ease;
+            padding: 30px 0;
+            border-bottom: none;
+            transition: background 0.3s ease;
         }
 
         .header-content {
@@ -78,23 +78,29 @@
         }
 
         .logo {
-            font-size: 18px;
+            font-size: 26px;
             font-weight: 700;
             color: var(--text);
             text-decoration: none;
-            letter-spacing: -0.02em;
+            letter-spacing: normal;
+            line-height: normal;
+            font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
         }
 
         nav {
             display: flex;
-            gap: 32px;
+            gap: 30px;
+            align-items: center;
         }
 
         nav a {
             color: var(--text);
             text-decoration: none;
-            font-size: 14px;
+            font-size: 18px;
             font-weight: 400;
+            letter-spacing: normal;
+            line-height: normal;
+            font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
             transition: opacity 0.3s;
         }
 
@@ -247,7 +253,7 @@
             .header-content, .about-content {
                 padding: 0 16px;
             }
-            header { padding: 16px 0; }
+            header { padding: 20px 0; }
             nav { display: none; }
             .menu-btn { display: block; }
             main { padding-top: 80px; padding-bottom: 60px; }
