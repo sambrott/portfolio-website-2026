@@ -443,12 +443,12 @@
             .amazon-logo { position: static; display: block; width: 95px; margin: 12px 0 -8px; padding: 8px 0; }   /* 45px tall tap area */
             .content { gap: 12px; }
             .two-col { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-            .photo-pair { gap: 12px; }      /* pairs stay side by side, sized to the same height */
+            .photo-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* phones: one image per row */
+            .photo-pair img { height: auto; }
             .badge-split { grid-template-columns: minmax(0, 1fr); gap: 12px; }
             .badges { width: 100%; grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; gap: 8px; }   /* one column per animal */
-            .packs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-            .packs img:nth-child(4) { grid-column: span 2; }
-            .packs img:nth-child(5) { grid-column: 2 / span 2; }
+            .packs { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            .packs img, .packs img:nth-child(4) { grid-column: auto; }
             .section-head { margin-top: 28px; }   /* 12 + 28 = 40px on phones */
             .section-head h2 { font-size: 28px; }
             .section-head p { font-size: 17px; }
@@ -507,14 +507,14 @@
       <div class="content">
         <img class="fade-in" src="projects/lakeshore/hero.webp" alt="Lakeshore Park entrance sign at dusk, with the park’s animal marks above the name" width="1974" height="1252" srcset="projects/lakeshore/hero-1200.webp 1200w, projects/lakeshore/hero-800.webp 800w, projects/lakeshore/hero.webp 1974w" sizes="(max-width: 768px) 100vw, 1120px" />
         <div class="photo-pair fade-in" style="--cols: minmax(0, 855fr) minmax(0, 514fr);">
-          <img src="projects/lakeshore/signage-sandwich.webp" alt="Red sandwich-board sign about the park’s red fox on a path" width="1974" height="1590" srcset="projects/lakeshore/signage-sandwich-1200.webp 1200w, projects/lakeshore/signage-sandwich-800.webp 800w, projects/lakeshore/signage-sandwich.webp 1974w" sizes="(max-width: 768px) 60vw, 690px" loading="lazy" />
+          <img src="projects/lakeshore/signage-sandwich.webp" alt="Red sandwich-board sign about the park’s red fox on a path" width="1974" height="1590" srcset="projects/lakeshore/signage-sandwich-1200.webp 1200w, projects/lakeshore/signage-sandwich-800.webp 800w, projects/lakeshore/signage-sandwich.webp 1974w" sizes="(max-width: 768px) 100vw, 690px" loading="lazy" />
           <img src="projects/lakeshore/signage-wayfinding.webp" alt="Color-coded wayfinding sign listing The Meadow, The Fields, The Lawn, The Old Trees and The Marsh" width="766" height="1026" loading="lazy" />
         </div>
         <img class="fade-in" src="projects/lakeshore/mural.webp" alt="Wall mural of blue and white tiles with the park animals around the words Lake Shore Park" width="1974" height="1590" srcset="projects/lakeshore/mural-1200.webp 1200w, projects/lakeshore/mural-800.webp 800w, projects/lakeshore/mural.webp 1974w" sizes="(max-width: 768px) 100vw, 1120px" loading="lazy" />
         <img class="fade-in" src="projects/lakeshore/stickers.webp" alt="Pattern of round animal stickers on green" width="2400" height="1440" srcset="projects/lakeshore/stickers-1200.webp 1200w, projects/lakeshore/stickers-800.webp 800w, projects/lakeshore/stickers.webp 2400w" sizes="(max-width: 768px) 100vw, 1120px" loading="lazy" />
         <div class="photo-pair fade-in" style="--cols: minmax(0, 556fr) minmax(0, 834fr);">
-          <img src="projects/lakeshore/tshirt-back.webp" alt="Person crouching in a white Lakeshore Park t-shirt printed with the animal badges" width="1800" height="1800" srcset="projects/lakeshore/tshirt-back-1200.webp 1200w, projects/lakeshore/tshirt-back-800.webp 800w, projects/lakeshore/tshirt-back.webp 1800w" sizes="(max-width: 768px) 40vw, 450px" loading="lazy" />
-          <img src="projects/lakeshore/tshirt-front.webp" alt="Pink Lakeshore Park t-shirt hanging on a line against a blue sky" width="2400" height="1600" srcset="projects/lakeshore/tshirt-front-1200.webp 1200w, projects/lakeshore/tshirt-front-800.webp 800w, projects/lakeshore/tshirt-front.webp 2400w" sizes="(max-width: 768px) 60vw, 670px" loading="lazy" />
+          <img src="projects/lakeshore/tshirt-back.webp" alt="Person crouching in a white Lakeshore Park t-shirt printed with the animal badges" width="1800" height="1800" srcset="projects/lakeshore/tshirt-back-1200.webp 1200w, projects/lakeshore/tshirt-back-800.webp 800w, projects/lakeshore/tshirt-back.webp 1800w" sizes="(max-width: 768px) 100vw, 450px" loading="lazy" />
+          <img src="projects/lakeshore/tshirt-front.webp" alt="Pink Lakeshore Park t-shirt hanging on a line against a blue sky" width="2400" height="1600" srcset="projects/lakeshore/tshirt-front-1200.webp 1200w, projects/lakeshore/tshirt-front-800.webp 800w, projects/lakeshore/tshirt-front.webp 2400w" sizes="(max-width: 768px) 100vw, 670px" loading="lazy" />
         </div>
         <div class="badge-split fade-in">
           <img src="projects/lakeshore/sticker-hand.webp" alt="Round fish coaster on a wooden table beside a glass of water" width="1792" height="2390" srcset="projects/lakeshore/sticker-hand-1200.webp 1200w, projects/lakeshore/sticker-hand-800.webp 800w, projects/lakeshore/sticker-hand.webp 1792w" sizes="(max-width: 768px) 100vw, 545px" loading="lazy" />
@@ -532,11 +532,11 @@
           </div>
         </div>
         <div class="packs fade-in">
-          <img src="projects/lakeshore/pack-bird.webp" alt="Bird sticker pack in a clear hanging bag" width="1400" height="1400" srcset="projects/lakeshore/pack-bird-700.webp 700w, projects/lakeshore/pack-bird.webp 1400w" sizes="(max-width: 768px) 50vw, 365px" loading="lazy" />
-          <img src="projects/lakeshore/pack-dog.webp" alt="Dog sticker pack in a clear hanging bag" width="1400" height="1400" srcset="projects/lakeshore/pack-dog-700.webp 700w, projects/lakeshore/pack-dog.webp 1400w" sizes="(max-width: 768px) 50vw, 365px" loading="lazy" />
-          <img src="projects/lakeshore/pack-fish.webp" alt="Fish sticker pack in a clear hanging bag" width="1400" height="1400" srcset="projects/lakeshore/pack-fish-700.webp 700w, projects/lakeshore/pack-fish.webp 1400w" sizes="(max-width: 768px) 50vw, 365px" loading="lazy" />
-          <img src="projects/lakeshore/pack-fox.webp" alt="Fox sticker pack in a clear hanging bag" width="1400" height="1400" srcset="projects/lakeshore/pack-fox-700.webp 700w, projects/lakeshore/pack-fox.webp 1400w" sizes="(max-width: 768px) 50vw, 365px" loading="lazy" />
-          <img src="projects/lakeshore/pack-raccoon.webp" alt="Raccoon sticker pack in a clear hanging bag" width="1400" height="1400" srcset="projects/lakeshore/pack-raccoon-700.webp 700w, projects/lakeshore/pack-raccoon.webp 1400w" sizes="(max-width: 768px) 50vw, 365px" loading="lazy" />
+          <img src="projects/lakeshore/pack-bird.webp" alt="Bird sticker pack in a clear hanging bag" width="1400" height="1400" srcset="projects/lakeshore/pack-bird-700.webp 700w, projects/lakeshore/pack-bird.webp 1400w" sizes="(max-width: 768px) 100vw, 365px" loading="lazy" />
+          <img src="projects/lakeshore/pack-dog.webp" alt="Dog sticker pack in a clear hanging bag" width="1400" height="1400" srcset="projects/lakeshore/pack-dog-700.webp 700w, projects/lakeshore/pack-dog.webp 1400w" sizes="(max-width: 768px) 100vw, 365px" loading="lazy" />
+          <img src="projects/lakeshore/pack-fish.webp" alt="Fish sticker pack in a clear hanging bag" width="1400" height="1400" srcset="projects/lakeshore/pack-fish-700.webp 700w, projects/lakeshore/pack-fish.webp 1400w" sizes="(max-width: 768px) 100vw, 365px" loading="lazy" />
+          <img src="projects/lakeshore/pack-fox.webp" alt="Fox sticker pack in a clear hanging bag" width="1400" height="1400" srcset="projects/lakeshore/pack-fox-700.webp 700w, projects/lakeshore/pack-fox.webp 1400w" sizes="(max-width: 768px) 100vw, 365px" loading="lazy" />
+          <img src="projects/lakeshore/pack-raccoon.webp" alt="Raccoon sticker pack in a clear hanging bag" width="1400" height="1400" srcset="projects/lakeshore/pack-raccoon-700.webp 700w, projects/lakeshore/pack-raccoon.webp 1400w" sizes="(max-width: 768px) 100vw, 365px" loading="lazy" />
         </div>
         <div class="section-head fade-in" id="design-tender">
           <h2><a href="projects/lakeshore/lakeshore-design-tender.pdf" target="_blank" rel="noopener">Design Tender<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></h2>
