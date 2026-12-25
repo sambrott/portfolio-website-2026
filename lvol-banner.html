@@ -17,22 +17,29 @@ canvas{
 </style>
 </head>
 <body>
-<div class="banner-wrap" id="wrap"><canvas id="c"></canvas><img class="banner-logo" id="logo" src="projects/lvol/banner-logo.svg" alt="" width="1068" height="715" decoding="async"></div>
+<div class="banner-wrap" id="wrap"><canvas id="c"></canvas><img class="banner-logo" id="logo" src="projects/lvol/banner-logo.svg?v=gray" alt="" width="1068" height="715" decoding="async"></div>
 <script>
-/* Lady Vol Hockey logo over the swirl (Figma "Portfolio website" › Layer_1, node 871:1365, vector).
-   Placement copies the Figma banner: the mark is 81% of the banner's height (84% of
-   its width at most, for narrow phones) and is optically centred: 6.5% of its own
-   width right of centre (the stick makes it heavier on the right) and 1.7% of its
-   height above centre. */
+/* Lady Vol Hockey logo over the swirl (Figma "Portfolio website" › Layer_1, node
+   871:1365, vector, recoloured UT Smokey Gray #4B4B4B).
+   Optically aligned with the ’26-27 banner: Smokey is placed with the same layout as
+   lvol26-banner.html (artwork 81% of the banner's height, at most 84% of its width,
+   centre nudged +2.06% of its width right and +0.66% of its height down), then the
+   vector is registered onto that Smokey. The two are the same drawing: the ’26-27
+   cream shapes fill this vector's holes (82% overlap) when 1 px of banner-smokey.png
+   = 2.59 SVG units and the PNG's corner sits at SVG (-14, -70). */
 (function(){
   var wrap=document.getElementById('wrap'), logo=document.getElementById('logo');
-  var AR=1067.56/715.19, H_FRAC=0.81, W_FRAC=0.84, DX=0.065, DY=-0.017;
+  var ART={x0:5,y0:27,x1:411,y1:302,imgW:433}, ART_W=406, ART_H=275, ART_AR=ART_W/ART_H;
+  var H_FRAC=0.81, W_FRAC=0.84, OPT_DX=0.0206, OPT_DY=0.0066;
+  var SVG_W=1067.56, SVG_H=715.19, UNITS_PER_PX=2.59, PNG_X=-14, PNG_Y=-70;
   function place(){
     var W=wrap.clientWidth, H=wrap.clientHeight; if(!W||!H) return;
-    var h=Math.min(H*H_FRAC, W*W_FRAC/AR), w=h*AR;
-    logo.style.width=w+'px'; logo.style.height=h+'px';
-    logo.style.left=(W/2-w/2+DX*w)+'px';
-    logo.style.top=(H/2-h/2+DY*h)+'px';
+    var ah=Math.min(H*H_FRAC, W*W_FRAC/ART_AR), aw=ah*ART_AR, k=ah/ART_H;   // as lvol26-banner.html
+    var acx=W/2+OPT_DX*aw, acy=H/2+OPT_DY*ah;
+    var pngX=acx-(ART.x0+ART_W/2)*k, pngY=acy-(ART.y0+ART_H/2)*k;         // ’26-27 Smokey's PNG corner
+    var u=k/UNITS_PER_PX;                                                   // css px per SVG unit
+    logo.style.width=SVG_W*u+'px'; logo.style.height=SVG_H*u+'px';
+    logo.style.left=(pngX-PNG_X*u)+'px'; logo.style.top=(pngY-PNG_Y*u)+'px';
   }
   new ResizeObserver(place).observe(wrap); place();
 })();
