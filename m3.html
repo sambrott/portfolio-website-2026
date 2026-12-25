@@ -186,6 +186,8 @@
         }
         .content .ad-swap:hover .ad-swap-top { transform: scale(1.01); }
         .content video:hover { transform: scale(1.01); }
+        /* Full-width screen recording (Client Login): keep its own shape, no orange fill */
+        .content video.wide-video { aspect-ratio: 1858 / 1080; object-fit: contain; background: transparent; }
 
         .four-col {
             display: grid;
@@ -596,6 +598,18 @@
             <img src="projects/m3/office-front.webp" alt="The M³ office storefront in downtown Knoxville" width="2400" height="1600" srcset="projects/m3/office-front-1200.webp 1200w, projects/m3/office-front.webp 2400w" sizes="(max-width: 768px) 100vw, 552px" />
             <img src="projects/m3/office-inside.webp" alt="Inside the M³ coworking office" width="1600" height="1068" srcset="projects/m3/office-inside-800.webp 800w, projects/m3/office-inside.webp 1600w" sizes="(max-width: 768px) 100vw, 552px" />
           </div>
+          <div class="section-head fade-in">
+            <h2><a href="https://m3-login-explorations.vercel.app/" target="_blank" rel="noopener">Client Login<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></h2>
+            <p>An updated client-side login for M³’s customer portal. Next to sign-in, a rotating showcase markets new services to existing customers: m3Pixel analytics, m3Send file sharing, in-house Google Ads, and a personal M³ assistant.</p>
+          </div>
+          <video class="wide-video fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/m3/m3-login-demo-poster.webp" width="1858" height="1080" data-ar="1.7204" aria-label="Demo of the M³ client login: a carousel of new services beside the sign-in form">
+            <source media="(max-width: 768px)" src="projects/m3/m3-login-demo-sm.mp4" type="video/mp4" />
+            <source src="projects/m3/m3-login-demo.mp4" type="video/mp4" />
+          </video>
+          <div class="section-head fade-in">
+            <h2>M³ Ads</h2>
+            <p>Motion ads made to market Make Me Modern’s services (web design, ads and SEO) on Google and Meta platforms.</p>
+          </div>
           <div class="two-col ads-grid fade-in" id="motion">
             <video muted loop playsinline webkit-playsinline preload="none" poster="projects/m3/ads-done-right-poster.webp" data-orange="ads-done-right" data-white="ads-done-right-white" aria-label="Ads done right. Get conversions. Not clicks." data-formats="projects/m3/ads-done-right-11.mp4|projects/m3/ads-done-right-45.mp4|projects/m3/ads-done-right-916.mp4" data-colors="Orange|White" data-formats-alt="projects/m3/ads-done-right-white-11.mp4|projects/m3/ads-done-right-white-45.mp4|projects/m3/ads-done-right-white-916.mp4">
               <source media="(max-width: 768px)" src="projects/m3/ads-done-right-45-sm.mp4" type="video/mp4" />
@@ -833,7 +847,7 @@
             const sets = el.dataset.formats ? [el.dataset.formats.split('|')] : null;
             if (sets && el.dataset.formatsAlt) sets.push(el.dataset.formatsAlt.split('|'));
             const colors = el.dataset.colors ? el.dataset.colors.split('|') : null;
-            return { video, sets, colors, start: el.dataset.start ? +el.dataset.start : 1, src: video ? null : el.src, alt: el.getAttribute('alt') || el.getAttribute('aria-label') || '', ar: video ? 4 / 5 : el.naturalWidth / el.naturalHeight || el.width / el.height, el };
+            return { video, sets, colors, start: el.dataset.start ? +el.dataset.start : 1, src: video ? null : el.src, alt: el.getAttribute('alt') || el.getAttribute('aria-label') || '', ar: video ? (el.dataset.ar ? +el.dataset.ar : 4 / 5) : el.naturalWidth / el.naturalHeight || el.width / el.height, el };
         });
         document.querySelectorAll('.content img, .content video').forEach((el) => {
             el.addEventListener('click', () => {
