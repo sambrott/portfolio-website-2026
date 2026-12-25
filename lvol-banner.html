@@ -32,10 +32,15 @@ canvas{
   var ART={x0:5,y0:27,x1:411,y1:302,imgW:433}, ART_W=406, ART_H=275, ART_AR=ART_W/ART_H;
   var H_FRAC=0.81, W_FRAC=0.84, OPT_DX=0.0206, OPT_DY=0.0066;
   var SVG_W=1067.56, SVG_H=715.19, UNITS_PER_PX=2.59, PNG_X=-14, PNG_Y=-70;
+  /* Card ≤768 wide: fit above the homepage title (bottom 40px, or 49px over 480),
+     exactly as lvol26-banner.html does. */
+  function titleBand(W){ return W<=480?40:W<=768?49:0; }
+  var PHONE_H_FRAC=0.86;
   function place(){
     var W=wrap.clientWidth, H=wrap.clientHeight; if(!W||!H) return;
-    var ah=Math.min(H*H_FRAC, W*W_FRAC/ART_AR), aw=ah*ART_AR, k=ah/ART_H;   // as lvol26-banner.html
-    var acx=W/2+OPT_DX*aw, acy=H/2+OPT_DY*ah;
+    var band=titleBand(W), Hs=H-band;
+    var ah=Math.min(Hs*(band?PHONE_H_FRAC:H_FRAC), W*W_FRAC/ART_AR), aw=ah*ART_AR, k=ah/ART_H;   // as lvol26-banner.html
+    var acx=W/2+OPT_DX*aw, acy=Hs/2+OPT_DY*ah;
     var pngX=acx-(ART.x0+ART_W/2)*k, pngY=acy-(ART.y0+ART_H/2)*k;         // ’26-27 Smokey's PNG corner
     var u=k/UNITS_PER_PX;                                                   // css px per SVG unit
     logo.style.width=SVG_W*u+'px'; logo.style.height=SVG_H*u+'px';

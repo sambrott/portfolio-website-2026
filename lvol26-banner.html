@@ -50,10 +50,17 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
   var ART = { x0: 5, y0: 27, x1: 411, y1: 302, imgW: 433, imgH: 325 };
   var ART_W = ART.x1 - ART.x0, ART_H = ART.y1 - ART.y0, ART_AR = ART_W / ART_H;
   var H_FRAC = 0.81, W_FRAC = 0.84, OPT_DX = 0.0206, OPT_DY = 0.0066;
+  /* Phones/tablets (card ≤768 wide): the homepage card's title covers the bottom
+     40px (≤480) or 49px, so Smokey is fitted and centred in the space above it,
+     with even room above the logo and between it and the title. Keep in step
+     with lvol-banner.html. */
+  function titleBand(W) { return W <= 480 ? 40 : W <= 768 ? 49 : 0; }
+  var PHONE_H_FRAC = 0.86;
   function layout(W, H) {
-    var ah = Math.min(H * H_FRAC, W * W_FRAC / ART_AR), aw = ah * ART_AR;   // artwork, css px
+    var band = titleBand(W), Hs = H - band;
+    var ah = Math.min(Hs * (band ? PHONE_H_FRAC : H_FRAC), W * W_FRAC / ART_AR), aw = ah * ART_AR;   // artwork, css px
     var k = ah / ART_H;                                                     // image px → css px
-    var acx = W / 2 + OPT_DX * aw, acy = H / 2 + OPT_DY * ah;               // artwork centre
+    var acx = W / 2 + OPT_DX * aw, acy = Hs / 2 + OPT_DY * ah;              // artwork centre
     var s = ah / (ART_H / ART.imgH * LOGO_H);                               // design px → css px
     return {
       s: s,
