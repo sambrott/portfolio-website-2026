@@ -17,16 +17,16 @@ canvas{
 </style>
 </head>
 <body>
-<div class="banner-wrap" id="wrap"><canvas id="c"></canvas><img class="banner-logo" id="logo" src="projects/lvol/banner-logo.webp" alt="" width="643" height="434" decoding="async"></div>
+<div class="banner-wrap" id="wrap"><canvas id="c"></canvas><img class="banner-logo" id="logo" src="projects/lvol/banner-logo.svg" alt="" width="1068" height="715" decoding="async"></div>
 <script>
-/* Lady Vol Hockey logo over the swirl (Figma "Portfolio website" › Vol hockey, node 870:1283).
+/* Lady Vol Hockey logo over the swirl (Figma "Portfolio website" › Layer_1, node 871:1365, vector).
    Placement copies the Figma banner: the mark is 81% of the banner's height (84% of
    its width at most, for narrow phones) and is optically centred: 6.5% of its own
    width right of centre (the stick makes it heavier on the right) and 1.7% of its
    height above centre. */
 (function(){
   var wrap=document.getElementById('wrap'), logo=document.getElementById('logo');
-  var AR=643/434, H_FRAC=0.81, W_FRAC=0.84, DX=0.065, DY=-0.017;
+  var AR=1067.56/715.19, H_FRAC=0.81, W_FRAC=0.84, DX=0.065, DY=-0.017;
   function place(){
     var W=wrap.clientWidth, H=wrap.clientHeight; if(!W||!H) return;
     var h=Math.min(H*H_FRAC, W*W_FRAC/AR), w=h*AR;
