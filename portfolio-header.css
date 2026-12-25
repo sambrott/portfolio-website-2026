@@ -7,7 +7,13 @@ html body header {
   border-bottom: none;
   line-height: normal;
   font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, transform 0.3s ease-in-out;
+}
+/* Hide on scroll down, show on scroll up: the bar slides back down with the
+   same 0.3s ease-in-out it slides up with (it used to snap back in). */
+html body header.hidden,
+html body header:not(.hidden) {
+  transition: background 0.3s ease, transform 0.3s ease-in-out;
 }
 html body header .header-content {
   max-width: 1200px; margin: 0 auto; padding: 0 40px;
