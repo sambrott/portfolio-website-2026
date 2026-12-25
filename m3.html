@@ -186,6 +186,11 @@
         }
         .content .ad-swap:hover .ad-swap-top { transform: scale(1.01); }
         .content video:hover { transform: scale(1.01); }
+        /* Client Login demo is desktop-only: on phones the heading is plain text (no link, no arrow) */
+        @media (max-width: 768px) {
+            .section-head h2 a.desktop-link { pointer-events: none; text-decoration: none; }
+            .section-head h2 a.desktop-link .ext { display: none; }
+        }
         /* Full-width screen recording (Client Login): keep its own shape, no orange fill */
         .content video.wide-video { aspect-ratio: 1858 / 1080; object-fit: contain; background: transparent; }
 
@@ -599,7 +604,7 @@
             <img src="projects/m3/office-inside.webp" alt="Inside the M³ coworking office" width="1600" height="1068" srcset="projects/m3/office-inside-800.webp 800w, projects/m3/office-inside.webp 1600w" sizes="(max-width: 768px) 100vw, 552px" />
           </div>
           <div class="section-head fade-in">
-            <h2><a href="https://m3-login-explorations.vercel.app/" target="_blank" rel="noopener">Client Login<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></h2>
+            <h2><a class="desktop-link" href="https://m3-login-explorations.vercel.app/" target="_blank" rel="noopener">Client Login<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></h2>
             <p>An updated client-side login for M³’s customer portal. Next to sign-in, a rotating showcase markets new services to existing customers: m3Pixel analytics, m3Send file sharing, in-house Google Ads, and a personal M³ assistant.</p>
           </div>
           <video class="wide-video fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/m3/m3-login-demo-poster.webp" width="1858" height="1080" data-ar="1.7204" aria-label="Demo of the M³ client login: a carousel of new services beside the sign-in form">
@@ -642,7 +647,7 @@
           </div>
           <div class="section-head fade-in">
             <h2><a href="https://cruzzinnashville.com/" target="_blank" rel="noopener">Cruzzin’ Nashville<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></h2>
-            <p>Open-air sightseeing tours with live, narrated guides: an easygoing ride past Broadway, Music Row and Nashville’s historic neighborhoods, made for families and first-time visitors.</p>
+            <p>Cruzzin’ is an open-air bus ride sightseeing tour across Nashville. The narrated guides take you to Broadway, Music Row, and Nashville’s historic neighborhoods, made for families and first-time visitors.</p>
           </div>
           <div class="four-col fade-in" id="food">
             <img src="projects/m3/food-relax.webp" alt="Relax: Cruzzin’ ad" width="1400" height="1400" srcset="projects/m3/food-relax-700.webp 700w, projects/m3/food-relax.webp 1400w" sizes="(max-width: 768px) 50vw, 268px" loading="lazy" />
