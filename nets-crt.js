@@ -5,7 +5,10 @@
    vignette land where they do in Figma at any card size. Without WebGL the plain video shows.
    SHIFT moves the banner down on wide cards (desktop) so the top of the BRK LYN mark isn't cut
    off: 18px below centre (was 8px); it is capped at what the crop leaves spare, so it never opens
-   a gap, and the shader follows it. */
+   a gap. (That shift is now only for the plain video without WebGL.)
+   With WebGL, on wide cards the logos are centred on the card's height, and on unusually wide,
+   short cards (where cover would crop them) the video is drawn smaller inside the screen so the
+   logos always keep a margin; the frame's background is the same white the effect fills with. */
 (function () {
   const card = document.getElementById('nets-card');
   if (!card) return;
@@ -34,6 +37,8 @@ uniform sampler2D tex;
 uniform vec2 res;
 uniform float t;
 uniform float shift;   // canvas px
+uniform float zoom;    // ≤ 1: video drawn smaller so the logos fit on very wide cards
+uniform float dy;      // banner units: moves the logos' centre to the card's centre
 const vec2 V = vec2(2080.0, 1169.0);      // Title Slide (the layer carrying the effect)
 const vec2 OFF = vec2(176.0, 134.0);      // banner's position inside it
 const vec2 BAN = vec2(1728.0, 900.0);     // banner frame
@@ -79,6 +84,7 @@ float coverage(vec2 p, vec2 texel) {
 vec4 sampleRaw(vec2 p) {
   p = clamp(p, 0.0, 1.0);
   vec2 b = (p * V - OFF) / BAN;
+  b = vec2(0.5 + (b.x - 0.5) / zoom, 0.5 - dy + (b.y - 0.5) / zoom);
   if (b.x < 0.0 || b.y < 0.0 || b.x > 1.0 || b.y > 1.0) return vec4(1.0);
   return texture2D(tex, b);
 }
@@ -194,7 +200,7 @@ void main() {
   const loc = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const uRes = gl.getUniformLocation(prog, 'res'), uT = gl.getUniformLocation(prog, 't'), uShift = gl.getUniformLocation(prog, 'shift');
+  const uRes = gl.getUniformLocation(prog, 'res'), uT = gl.getUniformLocation(prog, 't'), uShift = gl.getUniformLocation(prog, 'shift'), uZoom = gl.getUniformLocation(prog, 'zoom'), uDy = gl.getUniformLocation(prog, 'dy');
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -218,7 +224,13 @@ void main() {
     if (hasFrame) {
       size();
       gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uShift, shiftCss * canvas.height / Math.max(1, video.getBoundingClientRect().height));
+      gl.uniform1f(uShift, 0);
+      // Logos span 14.9%–80.5% of the banner's height (measured from banner.mp4, both logos).
+      // Wide cards: centre that span on the card and keep it within 78% of the card's height.
+      const vis = (canvas.height / canvas.width) * BAN_ASPECT;   // share of banner height shown (cover)
+      const wide = vis < 1;
+      gl.uniform1f(uZoom, wide ? Math.min(1, vis * 0.78 / 0.656) : 1);
+      gl.uniform1f(uDy, wide ? 0.5 - 0.477 : 0);
       gl.uniform1f(uT, (now * 0.001 * 0.78) % 1024);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       if (!canvas.isConnected) video.insertAdjacentElement('afterend', canvas);

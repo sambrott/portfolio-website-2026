@@ -27,9 +27,9 @@
         if (node.tagName === 'BR' && getComputedStyle(node).display !== 'none') { groups.push([]); glued = false; }
         continue;
       }
-      const re = /\S+/g;
+      const re = /[^ \t\n\r\f]+/g;      // a non-breaking space joins words, so "could&nbsp;be" stays one unit
       let m;
-      if (/^\s/.test(node.data)) glued = false;
+      if (/^[ \t\n\r\f]/.test(node.data)) glued = false;
       while ((m = re.exec(node.data))) {
         range.setStart(node, m.index);
         range.setEnd(node, m.index + m[0].length);
