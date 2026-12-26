@@ -1,4 +1,4 @@
-/* Landing page only: Archives section reveal (the zoom viewer is portfolio-zoom.js), and the top bar's Work / Archives links,
+/* Landing page (and archives.html / photography.html): Archives / Photography reveal (the zoom viewer is portfolio-zoom.js), and the top bar's Work / Archives links,
    which glide the page to their section with the browser's own smooth scroll, the way the
    Banquet bottle-cap site's buttons move (scrollIntoView({ behavior: 'smooth' })). */
 (function () {

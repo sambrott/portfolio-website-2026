@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="favicon.ico" sizes="120x120" />
+    <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="portfolio-scrollbar.css" />
+    <link rel="stylesheet" href="portfolio-header.css?v=20261223a" />
+    <link rel="stylesheet" href="portfolio-grain.css" />
+    <script src="portfolio-rag.js" defer></script>
+    <title>Archives | sam.brott</title>
+    <meta property="og:title" content="sam.brott" />
+    <meta property="og:description" content="Works I love that don't always fit into their own space." />
+    <meta property="og:image" content="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772918552/green_glasses_tt8fwv.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="sam.brott" />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772868648/portfolio_thumbnail_enxqyt.jpg" />
+    <style>
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --text-muted: #888;
+            --border: #222;
+            --card-bg: #111;
+        }
+
+        [data-theme="light"] {
+            --bg: #fff;
+            --text: #21211F;
+            --text-muted: #666;
+            --border: #e0e0e0;
+            --card-bg: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background 0.3s ease, color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--bg);
+            padding: 30px 0;
+            border-bottom: none;
+            transition: background 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: normal;
+            line-height: normal;
+            font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: normal;
+            line-height: normal;
+            font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.6;
+        }
+
+        main {
+            flex: 1;
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .about-layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 48px;
+        }
+
+        .profile-photo {
+            /* flex-shrink: 0; */
+            width: 375px;
+            height: 375px;
+            border-radius: 4px;
+            object-fit: cover;
+            object-position: 40% top;
+        }
+
+        .about-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-top: -0.15em;
+            margin-bottom: 32px;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .about-text p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1001;
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text);
+            transition: opacity 0.3s ease;
+        }
+
+        .moon-icon { display: block; }
+        .sun-icon { display: none; }
+
+        [data-theme="light"] .moon-icon { display: none; }
+        [data-theme="light"] .sun-icon { display: block; }
+
+        /* Mobile menu button */
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1002;
+        }
+        .menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg);
+            z-index: 1001;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+        .mobile-nav.active { display: flex; }
+        .mobile-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 500;
+        }
+        .close-menu {
+            position: absolute;
+            top: 24px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 32px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .header-content, .about-content {
+                padding: 0 16px;
+            }
+            header { padding: 20px 0; }
+            nav { display: none; }
+            .menu-btn { display: block; }
+            main { padding-top: 80px; padding-bottom: 60px; }
+            .about-layout {
+                flex-direction: column;
+                align-items: center;
+                gap: 32px;
+            }
+            .profile-photo {
+                width: 320px;
+                height: 320px;
+                object-position: center top;
+            }
+            .about-text h1 { font-size: 32px; margin-bottom: 24px; }
+            .about-text p { font-size: 16px; margin-bottom: 20px; }
+            .theme-toggle { bottom: 16px; right: 16px; width: 44px; height: 44px; }
+        }
+        @media (max-width: 480px) {
+            .about-text h1 { font-size: 28px; }
+            .about-text p { font-size: 15px; }
+            .profile-photo {
+                width: 256px;
+                height: 256px;
+                object-position: center top;
+            }
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        main.collection-page { padding-top: 0; padding-bottom: 0; }   /* the section sets its own spacing, like a project hero */
+    </style>
+    <link rel="stylesheet" href="portfolio-closing.css?v=20261223a" />
+    <link rel="stylesheet" href="landing-archives.css?v=20261226a" />
+    <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css" />
+    <link rel="stylesheet" href="portfolio-zoom.css?v=20261225b" />
+    <script type="module" src="portfolio-zoom.js?v=20261225f"></script>
+  </head>
+  <body>
+    <header id="main-header">
+        <div class="header-content">
+            <a href="index.html" class="logo">sam.brott</a>
+            <nav>
+                <a href="index.html">Work</a>
+                <a href="archives.html">Archives</a>
+                <a href="photography.html">Photography</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode" onclick="toggleTheme(); this.setAttribute('aria-checked', document.documentElement.getAttribute('data-theme') === 'light')">
+                <span class="theme-switch__knob">
+                    <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+                </span>
+            </button>
+            <button class="menu-btn" onclick="openMobileNav()" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-nav" id="mobile-nav">
+        <button class="close-menu" onclick="closeMobileNav()" aria-label="Close menu">&times;</button>
+        <a href="index.html" onclick="closeMobileNav()">Work</a>
+        <a href="archives.html" onclick="closeMobileNav()">Archives</a>
+        <a href="photography.html" onclick="closeMobileNav()">Photography</a>
+        <a href="about.html" onclick="closeMobileNav()">About</a>
+        <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+    </div>
+
+    <main class="collection-page">
+    <section class="archives archives--page" id="archives" aria-labelledby="archives-title">
+        <div class="archives-intro fade-in">
+            <h1 id="archives-title">Archives</h1>
+            <p>Works I love that don’t always fit into their own space</p>
+        </div>
+
+        <article class="archive-project archive-project--photos" aria-label="Dark Mode posters">
+            <div class="archive-media">
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 0.8006fr) minmax(0, 0.8006fr)">
+                    <img src="projects/archive/ux-dark-3.webp" srcset="projects/archive/ux-dark-3-900.webp 900w, projects/archive/ux-dark-3.webp 1441w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1441" height="1800" loading="lazy" decoding="async" alt="Dark Mode poster: orange heat-map face" />
+                    <img src="projects/archive/ux-dark-1.webp" srcset="projects/archive/ux-dark-1-900.webp 900w, projects/archive/ux-dark-1.webp 1441w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1441" height="1800" loading="lazy" decoding="async" alt="Dark Mode poster in orange flame tones" />
+                </div>
+            </div>
+        </article>
+        <article class="archive-project archive-project--photos" aria-label="Senior Game and poster series">
+            <div class="archive-media">
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 0.8000fr) minmax(0, 0.8000fr)">
+                    <img src="projects/archive/ux-screens-1.webp" srcset="projects/archive/ux-screens-1-900.webp 900w, projects/archive/ux-screens-1.webp 1200w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1200" height="1500" loading="lazy" decoding="async" alt="Senior Game poster, blue and orange, Oct 25" />
+                    <img src="projects/archive/ux-screens-2.webp" srcset="projects/archive/ux-screens-2-900.webp 900w, projects/archive/ux-screens-2.webp 1200w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1200" height="1500" loading="lazy" decoding="async" alt="Senior Game poster, blue on white" />
+                </div>
+                <div class="archive-solo archive-solo--half fade-in"><img src="projects/archive/ux-real.webp" srcset="projects/archive/ux-real-900.webp 900w, projects/archive/ux-real.webp 1350w" sizes="(max-width: 768px) calc(100vw - 32px), 546px" width="1350" height="1800" loading="lazy" decoding="async" alt="Poster: They hate me at my lowest, then act like they know me when I’m up" /></div>
+            </div>
+        </article>
+        <article class="archive-project archive-project--photos" aria-label="String-art signs">
+            <div class="archive-media">
+                <img class="fade-in" src="projects/archive/photo-0826.webp" srcset="projects/archive/photo-0826-900.webp 900w, projects/archive/photo-0826.webp 2400w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2400" height="1601" loading="lazy" decoding="async" alt="Red string-art signs reading a strand from a larger thread, leaning on two wooden chairs" />
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1.4988fr) minmax(0, 1.4988fr)">
+                    <img src="projects/archive/photo-0725.webp" srcset="projects/archive/photo-0725-900.webp 900w, projects/archive/photo-0725.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1800" height="1201" loading="lazy" decoding="async" alt="Close-up of the string-art letters" />
+                    <img src="projects/archive/photo-0707.webp" srcset="projects/archive/photo-0707-900.webp 900w, projects/archive/photo-0707.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1800" height="1201" loading="lazy" decoding="async" alt="The two string-art signs side by side" />
+                </div>
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1.5000fr) minmax(0, 1.4988fr)">
+                    <img src="projects/archive/photo-9798.webp" srcset="projects/archive/photo-9798-900.webp 900w, projects/archive/photo-9798.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1800" height="1200" loading="lazy" decoding="async" alt="Close-up of the word strand in string art" />
+                    <img src="projects/archive/photo-0714.webp" srcset="projects/archive/photo-0714-900.webp 900w, projects/archive/photo-0714.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1800" height="1201" loading="lazy" decoding="async" alt="The string-art signs laid on grass" />
+                </div>
+            </div>
+        </article>
+        <article class="archive-project archive-project--photos" aria-label="Toy blaster clock">
+            <div class="archive-media">
+                <img class="fade-in" src="projects/archive/clock.webp" srcset="projects/archive/clock-900.webp 900w, projects/archive/clock.webp 2400w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2400" height="1601" loading="lazy" decoding="async" alt="Clock made from blue and orange toy blaster parts" />
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1.4988fr) minmax(0, 1.4988fr)">
+                    <img src="projects/archive/clock-0583.webp" srcset="projects/archive/clock-0583-900.webp 900w, projects/archive/clock-0583.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1800" height="1201" loading="lazy" decoding="async" alt="Side view of the toy blaster clock" />
+                    <img src="projects/archive/clock-0579.webp" srcset="projects/archive/clock-0579-900.webp 900w, projects/archive/clock-0579.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1800" height="1201" loading="lazy" decoding="async" alt="Angled view of the toy blaster clock" />
+                </div>
+            </div>
+        </article>
+
+        <article class="archive-project">
+            <div class="archive-copy fade-in">
+                <h3>The Creative Act: Bookmarks</h3>
+                <p>My sister-in-law wanted Rick Rubin’s book, <em>The Creative Act: A Way Of Being</em> for Christmas, so to accompany her book, I made her these bookmarks to match. On the back of each bookmark is a list of the pages that I found most important when I first read the book. The list was made from my annotations in my own copy.</p>
+            </div>
+            <div class="archive-media">
+                <img class="fade-in" src="projects/archive/bookmarks-book.webp" srcset="projects/archive/bookmarks-book-900.webp 900w, projects/archive/bookmarks-book.webp 2400w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2400" height="1600" loading="lazy" decoding="async" alt="The Creative Act book cover beside the front and back of its matching bookmark" />
+                <img class="fade-in" src="projects/archive/bookmarks-set.webp" srcset="projects/archive/bookmarks-set-900.webp 900w, projects/archive/bookmarks-set.webp 2400w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2400" height="1600" loading="lazy" decoding="async" alt="The set of five bookmarks: the title bookmark and four circle patterns" />
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1.4988fr) minmax(0, 0.75fr)">
+                    <img src="projects/archive/bookmarks-front-back.webp" srcset="projects/archive/bookmarks-front-back-900.webp 900w, projects/archive/bookmarks-front-back.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 750px" width="1800" height="1201" loading="lazy" decoding="async" alt="The printed bookmarks, front and back, on a white table" />
+                    <img src="projects/archive/bookmarks-notes.webp" srcset="projects/archive/bookmarks-notes-900.webp 900w, projects/archive/bookmarks-notes.webp 1350w" sizes="(max-width: 768px) calc(100vw - 32px), 375px" width="1350" height="1800" loading="lazy" decoding="async" alt="Handwritten page annotations from my own copy of the book" />
+                </div>
+            </div>
+        </article>
+
+        <article class="archive-project">
+            <div class="archive-copy fade-in">
+                <h3>Killer Kudzu</h3>
+                <p>This bound book was a visual study of the Kudzu Vine. The book itself was made with leather and cloth made from kudzu to cover it. Surrounding the book in these photos is straw made from kudzu and leaves from its vines.</p>
+            </div>
+            <div class="archive-media">
+                <img class="fade-in" src="projects/archive/kudzu-stage.webp" srcset="projects/archive/kudzu-stage-900.webp 900w, projects/archive/kudzu-stage.webp 2000w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2000" height="1600" loading="lazy" decoding="async" alt="The Killer Kudzu book surrounded by kudzu straw and leaves" />
+                <img class="fade-in" src="projects/archive/kudzu-book.webp" srcset="projects/archive/kudzu-book-900.webp 900w, projects/archive/kudzu-book.webp 2000w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2000" height="1601" loading="lazy" decoding="async" alt="Close view of the Killer Kudzu book's leather and kudzu-cloth cover" />
+            </div>
+        </article>
+
+        <article class="archive-project">
+            <div class="archive-copy fade-in">
+                <h3>Knievel Kerosene: a dangerously spicy sauce</h3>
+                <p>This sauce was made to embody the spirit of Robert Craig Knievel, the motorcycle stunt performer who went by the name Evel Knievel. This hot sauce not only matches his americana aesthetic, but also features a helmet and cape to match his look.</p>
+            </div>
+            <div class="archive-media">
+                <img class="fade-in" src="projects/archive/knievel-board.webp" srcset="projects/archive/knievel-board-900.webp 900w, projects/archive/knievel-board.webp 2400w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2400" height="1599" loading="lazy" decoding="async" alt="Knievel Kerosene bottle with its helmet cap and cape on a wooden board of pink salt" />
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 0.6672fr) minmax(0, 1.4988fr)">
+                    <img src="projects/archive/knievel-back.webp" srcset="projects/archive/knievel-back-900.webp 900w, projects/archive/knievel-back.webp 1201w" sizes="(max-width: 768px) calc(100vw - 32px), 345px" width="1201" height="1800" loading="lazy" decoding="async" alt="Back label with nutrition facts" />
+                    <img src="projects/archive/knievel-label.webp" srcset="projects/archive/knievel-label-900.webp 900w, projects/archive/knievel-label.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 775px" width="1800" height="1201" loading="lazy" decoding="async" alt="Close-up of the Knievel Kerosene front label" />
+                </div>
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1fr) minmax(0, 1fr)">
+                    <img src="projects/archive/knievel-front.webp" srcset="projects/archive/knievel-front-900.webp 900w, projects/archive/knievel-front.webp 1201w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1201" height="1800" loading="lazy" decoding="async" alt="Front label: Knievel Kerosene hot sauce, 1,000,000 Scoville" />
+                    <img src="projects/archive/knievel-legend.webp" srcset="projects/archive/knievel-legend-900.webp 900w, projects/archive/knievel-legend.webp 1201w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1201" height="1800" loading="lazy" decoding="async" alt="Side label telling the legend of Evel Knievel" />
+                </div>
+            </div>
+        </article>
+        <article class="archive-project archive-project--photos" aria-label="To Destroy All the Text in the World poster">
+            <div class="archive-media">
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 0.7000fr) minmax(0, 0.6775fr)">
+                    <img src="projects/archive/chatbot.webp" srcset="projects/archive/chatbot-900.webp 900w, projects/archive/chatbot.webp 1260w" sizes="(max-width: 768px) calc(100vw - 32px), 569px" width="1260" height="1800" loading="lazy" decoding="async" alt="Poster: To destroy all the text in the world, a phone in a paper shredder" />
+                    <img src="projects/archive/chatbot-detail.webp" srcset="projects/archive/chatbot-detail-900.webp 900w, projects/archive/chatbot-detail.webp 1338w" sizes="(max-width: 768px) calc(100vw - 32px), 551px" width="1338" height="1975" loading="lazy" decoding="async" alt="Detail of the poster’s type, turned and enlarged" />
+                </div>
+            </div>
+        </article>
+        <article class="archive-project archive-project--photos" aria-label="Sky Pond poster">
+            <div class="archive-media">
+                <div class="archive-solo fade-in"><img src="projects/archive/skypond.webp" srcset="projects/archive/skypond-900.webp 900w, projects/archive/skypond.webp 1201w" sizes="(max-width: 768px) calc(100vw - 32px), 640px" width="1201" height="1800" loading="lazy" decoding="async" alt="Sky Pond trail poster with cloud-shaped lettering" /></div>
+            </div>
+        </article>
+        <article class="archive-project archive-project--photos" aria-label="Posters">
+            <div class="archive-media">
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 0.8000fr) minmax(0, 0.7500fr)">
+                    <img src="projects/archive/mich-ultra.webp" srcset="projects/archive/mich-ultra-900.webp 900w, projects/archive/mich-ultra.webp 1440w" sizes="(max-width: 768px) calc(100vw - 32px), 578px" width="1440" height="1800" loading="lazy" decoding="async" alt="Michelob Ultra poster with red script lettering" />
+                    <img src="projects/archive/bed-net.webp" srcset="projects/archive/bed-net-900.webp 900w, projects/archive/bed-net.webp 1350w" sizes="(max-width: 768px) calc(100vw - 32px), 542px" width="1350" height="1800" loading="lazy" decoding="async" alt="Poster: Fight malaria with bed nets" />
+                </div>
+            </div>
+        </article>
+        <article class="archive-project archive-project--photos" aria-label="Abstract posters">
+            <div class="archive-media">
+                <div class="archive-three fade-in"><img src="projects/archive/ut-poster-1.webp" srcset="projects/archive/ut-poster-1-900.webp 900w, projects/archive/ut-poster-1.webp 1350w" sizes="(max-width: 768px) calc(100vw - 32px), 370px" width="1350" height="1800" loading="lazy" decoding="async" alt="Abstract poster: orange and white smoke shape on black" /><img src="projects/archive/ut-poster-2.webp" srcset="projects/archive/ut-poster-2-900.webp 900w, projects/archive/ut-poster-2.webp 1350w" sizes="(max-width: 768px) calc(100vw - 32px), 370px" width="1350" height="1800" loading="lazy" decoding="async" alt="Abstract poster: blurred orange shape on black" /><img src="projects/archive/ut-poster-3.webp" srcset="projects/archive/ut-poster-3-900.webp 900w, projects/archive/ut-poster-3.webp 1350w" sizes="(max-width: 768px) calc(100vw - 32px), 370px" width="1350" height="1800" loading="lazy" decoding="async" alt="Abstract poster: white and orange smoke shape on black" /></div>
+            </div>
+        </article>
+        <article class="archive-project archive-project--photos" aria-label="Ink blot posters">
+            <div class="archive-media">
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 0.8006fr) minmax(0, 0.8006fr)">
+                    <img src="projects/archive/ink-1.webp" srcset="projects/archive/ink-1-900.webp 900w, projects/archive/ink-1.webp 1441w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1441" height="1800" loading="lazy" decoding="async" alt="Black ink blot on white" />
+                    <img src="projects/archive/ink-m.webp" srcset="projects/archive/ink-m-900.webp 900w, projects/archive/ink-m.webp 1441w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1441" height="1800" loading="lazy" decoding="async" alt="Orange and red ink shape on navy" />
+                </div>
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 0.8006fr) minmax(0, 0.8006fr)">
+                    <img src="projects/archive/ink-p.webp" srcset="projects/archive/ink-p-900.webp 900w, projects/archive/ink-p.webp 1441w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1441" height="1800" loading="lazy" decoding="async" alt="Multicolour ink blot on black" />
+                    <img src="projects/archive/ink-color.webp" srcset="projects/archive/ink-color-900.webp 900w, projects/archive/ink-color.webp 1441w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1441" height="1800" loading="lazy" decoding="async" alt="White and colour ink blot on black" />
+                </div>
+                <div class="archive-three fade-in"><img src="projects/archive/ink-poster-3.webp" srcset="projects/archive/ink-poster-3-900.webp 900w, projects/archive/ink-poster-3.webp 1350w" sizes="(max-width: 768px) calc(100vw - 32px), 370px" width="1350" height="1800" loading="lazy" decoding="async" alt="Ink blot poster with silver curves on white" /><img src="projects/archive/ink-poster-red.webp" srcset="projects/archive/ink-poster-red-900.webp 900w, projects/archive/ink-poster-red.webp 1350w" sizes="(max-width: 768px) calc(100vw - 32px), 370px" width="1350" height="1800" loading="lazy" decoding="async" alt="Blurred orange ink poster with silver curves" /><img src="projects/archive/ink-poster-2.webp" srcset="projects/archive/ink-poster-2-900.webp 900w, projects/archive/ink-poster-2.webp 1350w" sizes="(max-width: 768px) calc(100vw - 32px), 370px" width="1350" height="1800" loading="lazy" decoding="async" alt="Blurred colour ink poster with silver curves" /></div>
+            </div>
+        </article>
+    </section>
+    </main>
+    <script src="portfolio-closing.js?v=20261222d"></script>   <!-- About + Contact block, like every project page -->
+
+
+    <script src="portfolio-fade-split.js"></script>
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.querySelectorAll('.theme-switch').forEach(function (b) { b.setAttribute('aria-checked', savedTheme === 'light'); });
+        setTimeout(function () { document.documentElement.classList.add('theme-ready'); }, 50);   /* the switch slides only on clicks, not on load */
+
+        let lastScrollTop = 0;
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            const st = window.pageYOffset;
+            if (st > 100) {
+                header.classList.toggle('hidden', st > lastScrollTop);
+            } else {
+                header.classList.remove('hidden');
+            }
+            lastScrollTop = st <= 0 ? 0 : st;
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Mobile nav
+        function openMobileNav() {
+            document.getElementById('mobile-nav').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileNav() {
+            document.getElementById('mobile-nav').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+    <script src="portfolio-grain.js"></script>
+  </body>
+</html>

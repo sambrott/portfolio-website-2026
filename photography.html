@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="favicon.ico" sizes="120x120" />
+    <link rel="icon" href="favicon.png" type="image/png" sizes="120x120" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="portfolio-scrollbar.css" />
+    <link rel="stylesheet" href="portfolio-header.css?v=20261223a" />
+    <link rel="stylesheet" href="portfolio-grain.css" />
+    <script src="portfolio-rag.js" defer></script>
+    <title>Photography | sam.brott</title>
+    <meta property="og:title" content="sam.brott" />
+    <meta property="og:description" content="Film and phone photography by Sam Brott." />
+    <meta property="og:image" content="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772918552/green_glasses_tt8fwv.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="sam.brott" />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dz9d0grpe/image/upload/v1772868648/portfolio_thumbnail_enxqyt.jpg" />
+    <style>
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --text-muted: #888;
+            --border: #222;
+            --card-bg: #111;
+        }
+
+        [data-theme="light"] {
+            --bg: #fff;
+            --text: #21211F;
+            --text-muted: #666;
+            --border: #e0e0e0;
+            --card-bg: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background 0.3s ease, color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--bg);
+            padding: 30px 0;
+            border-bottom: none;
+            transition: background 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: normal;
+            line-height: normal;
+            font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: normal;
+            line-height: normal;
+            font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.6;
+        }
+
+        main {
+            flex: 1;
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .about-layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 48px;
+        }
+
+        .profile-photo {
+            /* flex-shrink: 0; */
+            width: 375px;
+            height: 375px;
+            border-radius: 4px;
+            object-fit: cover;
+            object-position: 40% top;
+        }
+
+        .about-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-top: -0.15em;
+            margin-bottom: 32px;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .about-text p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1001;
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text);
+            transition: opacity 0.3s ease;
+        }
+
+        .moon-icon { display: block; }
+        .sun-icon { display: none; }
+
+        [data-theme="light"] .moon-icon { display: none; }
+        [data-theme="light"] .sun-icon { display: block; }
+
+        /* Mobile menu button */
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1002;
+        }
+        .menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg);
+            z-index: 1001;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+        .mobile-nav.active { display: flex; }
+        .mobile-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 500;
+        }
+        .close-menu {
+            position: absolute;
+            top: 24px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 32px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .header-content, .about-content {
+                padding: 0 16px;
+            }
+            header { padding: 20px 0; }
+            nav { display: none; }
+            .menu-btn { display: block; }
+            main { padding-top: 80px; padding-bottom: 60px; }
+            .about-layout {
+                flex-direction: column;
+                align-items: center;
+                gap: 32px;
+            }
+            .profile-photo {
+                width: 320px;
+                height: 320px;
+                object-position: center top;
+            }
+            .about-text h1 { font-size: 32px; margin-bottom: 24px; }
+            .about-text p { font-size: 16px; margin-bottom: 20px; }
+            .theme-toggle { bottom: 16px; right: 16px; width: 44px; height: 44px; }
+        }
+        @media (max-width: 480px) {
+            .about-text h1 { font-size: 28px; }
+            .about-text p { font-size: 15px; }
+            .profile-photo {
+                width: 256px;
+                height: 256px;
+                object-position: center top;
+            }
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        main.collection-page { padding-top: 0; padding-bottom: 0; }   /* the section sets its own spacing, like a project hero */
+    </style>
+    <link rel="stylesheet" href="portfolio-closing.css?v=20261223a" />
+    <link rel="stylesheet" href="landing-archives.css?v=20261226a" />
+    <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css" />
+    <link rel="stylesheet" href="portfolio-zoom.css?v=20261225b" />
+    <script type="module" src="portfolio-zoom.js?v=20261225f"></script>
+  </head>
+  <body>
+    <header id="main-header">
+        <div class="header-content">
+            <a href="index.html" class="logo">sam.brott</a>
+            <nav>
+                <a href="index.html">Work</a>
+                <a href="archives.html">Archives</a>
+                <a href="photography.html">Photography</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode" onclick="toggleTheme(); this.setAttribute('aria-checked', document.documentElement.getAttribute('data-theme') === 'light')">
+                <span class="theme-switch__knob">
+                    <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+                </span>
+            </button>
+            <button class="menu-btn" onclick="openMobileNav()" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-nav" id="mobile-nav">
+        <button class="close-menu" onclick="closeMobileNav()" aria-label="Close menu">&times;</button>
+        <a href="index.html" onclick="closeMobileNav()">Work</a>
+        <a href="archives.html" onclick="closeMobileNav()">Archives</a>
+        <a href="photography.html" onclick="closeMobileNav()">Photography</a>
+        <a href="about.html" onclick="closeMobileNav()">About</a>
+        <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+    </div>
+
+    <main class="collection-page">
+    <section class="archives archives--page photography" id="photography" aria-labelledby="photography-title">
+        <div class="archives-intro fade-in">
+            <h1 id="photography-title">Photography</h1>
+        </div>
+
+        <article class="archive-project archive-project--photos" aria-label="Campus banners">
+            <div class="archive-media">
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1.4988fr) minmax(0, 0.6672fr)">
+                    <img src="projects/photography/bw-clara.webp" srcset="projects/photography/bw-clara-900.webp 900w, projects/photography/bw-clara.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 775px" width="1800" height="1201" loading="lazy" decoding="async" alt="Banner reading Don’t overthink it, hung in a campus atrium" />
+                    <img src="projects/photography/bw-gracie.webp" srcset="projects/photography/bw-gracie-900.webp 900w, projects/photography/bw-gracie.webp 1201w" sizes="(max-width: 768px) calc(100vw - 32px), 345px" width="1201" height="1800" loading="lazy" decoding="async" alt="Banner reading Mess is more on a balcony rail" />
+                </div>
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1.4996fr) minmax(0, 0.6672fr)">
+                    <video poster="projects/photography/bw-mia-poster.webp" width="1600" height="1066" muted loop playsinline webkit-playsinline autoplay preload="metadata" aria-label="A walk past the banner reading Can I put this in my portfolio?"><source src="projects/photography/bw-mia-960.mp4" media="(max-width: 768px)" type="video/mp4" /><source src="projects/photography/bw-mia.mp4" type="video/mp4" /></video>
+                    <img src="projects/photography/bw-sam.webp" srcset="projects/photography/bw-sam-900.webp 900w, projects/photography/bw-sam.webp 1201w" sizes="(max-width: 768px) calc(100vw - 32px), 345px" width="1201" height="1800" loading="lazy" decoding="async" alt="Banner reading Made you look around a column" />
+                </div>
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1.4988fr) minmax(0, 1.4988fr)">
+                    <img src="projects/photography/bw-dallas.webp" srcset="projects/photography/bw-dallas-900.webp 900w, projects/photography/bw-dallas.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1800" height="1201" loading="lazy" decoding="async" alt="Banner reading Go with the flow over the stairs" />
+                    <img src="projects/photography/bw-group.webp" srcset="projects/photography/bw-group-900.webp 900w, projects/photography/bw-group.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1800" height="1201" loading="lazy" decoding="async" alt="Banners reading Don’t be a turd and final_retry" />
+                </div>
+            </div>
+        </article>
+
+        <article class="archive-project archive-project--photos" aria-label="Film and phone photos">
+            <div class="archive-media">
+                <div class="photo-cols">
+                    <div class="photo-cols__col">
+                        <img class="fade-in" src="projects/photography/000401720005.webp" srcset="projects/photography/000401720005-900.webp 900w, projects/photography/000401720005.webp 1565w" sizes="(max-width: 768px) calc(100vw - 32px), 633px" width="1565" height="1037" loading="lazy" decoding="async" alt="Film photo: Neyland Stadium at sunset" />
+                        <img class="fade-in" src="projects/photography/000401720006.webp" srcset="projects/photography/000401720006-900.webp 900w, projects/photography/000401720006.webp 982w" sizes="(max-width: 768px) calc(100vw - 32px), 633px" width="982" height="1483" loading="lazy" decoding="async" alt="Film photo: Neyland Stadium and the crowd outside at dusk" />
+                        <img class="fade-in" src="projects/photography/000401720009.webp" srcset="projects/photography/000401720009-900.webp 900w, projects/photography/000401720009.webp 1093w" sizes="(max-width: 768px) calc(100vw - 32px), 633px" width="1093" height="724" loading="lazy" decoding="async" alt="Film photo: the stadium lit up during a night game" />
+                        <img class="fade-in" src="projects/photography/img-6298.webp" srcset="projects/photography/img-6298-900.webp 900w, projects/photography/img-6298.webp 900w" sizes="(max-width: 768px) calc(100vw - 32px), 633px" width="900" height="596" loading="lazy" decoding="async" alt="Flyover trails above the stadium and the flag on the field" />
+                        <div class="photo-cols__pair"><img class="fade-in" src="projects/photography/000345260001.webp" srcset="projects/photography/000345260001-900.webp 900w, projects/photography/000345260001.webp 687w" sizes="(max-width: 768px) calc(100vw - 32px), 308px" width="687" height="1037" loading="lazy" decoding="async" alt="Film photo: rainbow ribbons hanging in a garden" /><img class="fade-in" src="projects/photography/000345260019.webp" srcset="projects/photography/000345260019-900.webp 900w, projects/photography/000345260019.webp 687w" sizes="(max-width: 768px) calc(100vw - 32px), 308px" width="687" height="1037" loading="lazy" decoding="async" alt="Film photo: a man petting a dog on the sidewalk" /></div>
+                    </div>
+                    <div class="photo-cols__col">
+                        <img class="fade-in" src="projects/photography/000401720012.webp" srcset="projects/photography/000401720012-900.webp 900w, projects/photography/000401720012.webp 1174w" sizes="(max-width: 768px) calc(100vw - 32px), 471px" width="1174" height="778" loading="lazy" decoding="async" alt="Film photo: VOLS sign lit over the stadium at night" />
+                        <img class="fade-in" src="projects/photography/000401720004.webp" srcset="projects/photography/000401720004-900.webp 900w, projects/photography/000401720004.webp 1380w" sizes="(max-width: 768px) calc(100vw - 32px), 471px" width="1380" height="914" loading="lazy" decoding="async" alt="Film photo: the stadium press box at sunset" />
+                        <img class="fade-in" src="projects/photography/000401720010.webp" srcset="projects/photography/000401720010-900.webp 900w, projects/photography/000401720010.webp 1037w" sizes="(max-width: 768px) calc(100vw - 32px), 471px" width="1037" height="1565" loading="lazy" decoding="async" alt="Film photo: two friends in orange in the stands" />
+                        <img class="fade-in" src="projects/photography/img-6306.webp" srcset="projects/photography/img-6306-900.webp 900w, projects/photography/img-6306.webp 900w" sizes="(max-width: 768px) calc(100vw - 32px), 471px" width="900" height="596" loading="lazy" decoding="async" alt="The stadium press box against blue sky" />
+                        <img class="fade-in" src="projects/photography/img-6295.webp" srcset="projects/photography/img-6295-900.webp 900w, projects/photography/img-6295.webp 900w" sizes="(max-width: 768px) calc(100vw - 32px), 471px" width="900" height="596" loading="lazy" decoding="async" alt="The stadium upper deck and clouds" />
+                        <img class="fade-in" src="projects/photography/000305560018.webp" srcset="projects/photography/000305560018-900.webp 900w, projects/photography/000305560018.webp 1037w" sizes="(max-width: 768px) calc(100vw - 32px), 471px" width="1037" height="1565" loading="lazy" decoding="async" alt="Film photo: a friend in a car, legs and tattoo" />
+                    </div>
+                </div>
+                <div class="archive-three fade-in"><img src="projects/photography/img-5428.webp" srcset="projects/photography/img-5428-900.webp 900w, projects/photography/img-5428.webp 1194w" sizes="(max-width: 768px) calc(100vw - 32px), 370px" width="1194" height="1800" loading="lazy" decoding="async" alt="A tiered modern building beside a red bridge" /><img src="projects/photography/img-5434.webp" srcset="projects/photography/img-5434-900.webp 900w, projects/photography/img-5434.webp 1194w" sizes="(max-width: 768px) calc(100vw - 32px), 370px" width="1194" height="1800" loading="lazy" decoding="async" alt="Narrow city alley with neon signs" /><img src="projects/photography/img-5430.webp" srcset="projects/photography/img-5430-900.webp 900w, projects/photography/img-5430.webp 1194w" sizes="(max-width: 768px) calc(100vw - 32px), 370px" width="1194" height="1800" loading="lazy" decoding="async" alt="Tall buildings and blue sky, looking up" /></div>
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 0.6633fr) minmax(0, 1.5075fr)">
+                    <img src="projects/photography/img-5442.webp" srcset="projects/photography/img-5442-900.webp 900w, projects/photography/img-5442.webp 1194w" sizes="(max-width: 768px) calc(100vw - 32px), 342px" width="1194" height="1800" loading="lazy" decoding="async" alt="Glowing light blur in the dark with figures below" />
+                    <img src="projects/photography/img-5427.webp" srcset="projects/photography/img-5427-900.webp 900w, projects/photography/img-5427.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 778px" width="1800" height="1194" loading="lazy" decoding="async" alt="Graffiti-covered box truck in a parking lot" />
+                </div>
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1.5092fr) minmax(0, 1.5092fr)">
+                    <img src="projects/photography/000288960015.webp" srcset="projects/photography/000288960015-900.webp 900w, projects/photography/000288960015.webp 1565w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1565" height="1037" loading="lazy" decoding="async" alt="Film photo: a man in a white shirt under string lights at night" />
+                    <img src="projects/photography/img-1741.webp" srcset="projects/photography/img-1741-900.webp 900w, projects/photography/img-1741.webp 1565w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1565" height="1037" loading="lazy" decoding="async" alt="A small cactus and a mug on a windowsill" />
+                </div>
+            </div>
+        </article>
+
+        <article class="archive-project archive-project--photos" aria-label="Animated photo">
+            <div class="archive-media">
+                <div class="archive-solo archive-solo--half fade-in"><video poster="projects/photography/ux-anim-poster.webp" width="1200" height="1600" muted loop playsinline webkit-playsinline autoplay preload="metadata" aria-label="Animated poster in orange and yellow flames"><source src="projects/photography/ux-anim-720.mp4" media="(max-width: 768px)" type="video/mp4" /><source src="projects/photography/ux-anim.mp4" type="video/mp4" /></video></div>
+            </div>
+        </article>
+    </section>
+    </main>
+    <script src="portfolio-closing.js?v=20261222d"></script>   <!-- About + Contact block, like every project page -->
+
+
+    <script src="portfolio-fade-split.js"></script>
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.querySelectorAll('.theme-switch').forEach(function (b) { b.setAttribute('aria-checked', savedTheme === 'light'); });
+        setTimeout(function () { document.documentElement.classList.add('theme-ready'); }, 50);   /* the switch slides only on clicks, not on load */
+
+        let lastScrollTop = 0;
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            const st = window.pageYOffset;
+            if (st > 100) {
+                header.classList.toggle('hidden', st > lastScrollTop);
+            } else {
+                header.classList.remove('hidden');
+            }
+            lastScrollTop = st <= 0 ? 0 : st;
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Mobile nav
+        function openMobileNav() {
+            document.getElementById('mobile-nav').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileNav() {
+            document.getElementById('mobile-nav').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+    <script src="portfolio-grain.js"></script>
+  </body>
+</html>

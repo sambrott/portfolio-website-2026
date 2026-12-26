@@ -117,3 +117,81 @@
   .photo-cols__pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* one photo per row */
   .photo-cols__pair img { height: auto; }
 }
+
+/* ── Archives / Photography as their own pages (archives.html, photography.html) ──
+   The section opens the page like a project hero: title top matches the project pages (~100px / 88px on phones). */
+.archives--page {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 97px;
+  padding-bottom: 0;
+}
+.archives h1 {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+.photography .archives-intro h1 { margin-bottom: 0; }
+
+/* ── Landing-page previews: one row of work + "See more" ── */
+.teaser-row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 16px;
+  margin-top: 40px;
+}
+.teaser-item { display: block; border-radius: 4px; overflow: hidden; }
+.teaser-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .teaser-item:hover img { transform: scale(1.02); }
+}
+.teaser-more { margin-top: 32px; }
+
+/* Same family as the contact buttons: card background, thin border, inverts on hover / focus */
+.see-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px 0 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.see-more svg { width: 18px; height: 18px; transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.see-more:hover, .see-more:focus-visible { background: var(--text); color: var(--bg); border-color: var(--text); }
+.see-more:hover svg, .see-more:focus-visible svg { transform: translateX(3px); }
+.see-more:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .archives--page { padding-top: 85px; }
+  .archives h1 { font-size: 28px; }
+  /* Phones: the first two pieces side by side, at one height */
+  .teaser-row { grid-template-columns: var(--cols-phone, 1fr 1fr); gap: 12px; margin-top: 24px; }
+  .teaser-row > :nth-child(n+3) { display: none; }
+  .teaser-more { margin-top: 24px; }
+  .see-more { height: 44px; padding: 0 18px 0 22px; font-size: 15px; }
+}
+@media (max-width: 480px) {
+  .archives h1 { font-size: 24px; }
+}
