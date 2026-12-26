@@ -1,4 +1,4 @@
-/* Landing page only: Archives section reveal + viewer, and the top bar's Work / Archives links,
+/* Landing page only: Archives section reveal (the zoom viewer is portfolio-zoom.js), and the top bar's Work / Archives links,
    which glide the page to their section with the browser's own smooth scroll, the way the
    Banquet bottle-cap site's buttons move (scrollIntoView({ behavior: 'smooth' })). */
 (function () {
@@ -12,40 +12,6 @@
   } else {
     fades.forEach((el) => el.classList.add('visible'));
   }
-
-  /* ── Viewer ── */
-  const images = Array.from(document.querySelectorAll('.archive-media img'));
-  const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightbox-img');
-  const counter = document.getElementById('lightbox-counter');
-  let current = 0;
-  const phone = () => matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-  const full = (img) => img.getAttribute('src');                       // largest copy
-  function show(i) {
-    current = (i + images.length) % images.length;
-    const img = images[current];
-    lbImg.src = full(img);                                             // ≤2400px, safe for phones too
-    lbImg.alt = img.alt;
-    counter.textContent = (current + 1) + ' / ' + images.length;
-  }
-  window.openLightbox = function (i) {
-    show(i);
-    lb.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  };
-  window.closeLightbox = function () {
-    lb.classList.remove('active');
-    document.body.style.overflow = '';
-  };
-  window.navigateLightbox = function (d) { show(current + d); };
-  images.forEach((img, i) => img.addEventListener('click', () => window.openLightbox(i)));
-  document.addEventListener('keydown', (e) => {
-    if (!lb.classList.contains('active')) return;
-    if (e.key === 'Escape') window.closeLightbox();
-    if (e.key === 'ArrowLeft') window.navigateLightbox(-1);
-    if (e.key === 'ArrowRight') window.navigateLightbox(1);
-  });
-  lb.addEventListener('click', (e) => { if (e.target === lb) window.closeLightbox(); });
 
   /* ── Work / Archives: smooth travel up and down the landing page ── */
   const header = document.getElementById('main-header');

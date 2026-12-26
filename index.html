@@ -12,8 +12,7 @@
     <link rel="stylesheet" href="portfolio-header.css?v=20261223a" />
     <link rel="stylesheet" href="portfolio-closing.css?v=20261223a" />
     <link rel="stylesheet" href="portfolio-grain.css" />
-    <link rel="stylesheet" href="portfolio-viewer.css?v=20261222c" />
-    <link rel="stylesheet" href="landing-archives.css?v=20261225b" />
+    <link rel="stylesheet" href="landing-archives.css?v=20261225c" />
     <script src="portfolio-rag.js?v=2" defer></script>
     <title>sam.brott</title>
     <meta property="og:title" content="sam.brott" />
@@ -706,6 +705,9 @@
             to   { opacity: 1; transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1); }
         }
     </style>
+    <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css" />
+    <link rel="stylesheet" href="portfolio-zoom.css?v=20261225a" />
+    <script type="module" src="portfolio-zoom.js?v=20261225c"></script>
 </head>
 <body>
     <header id="main-header">
@@ -882,7 +884,7 @@
                     <img src="projects/archive/bw-gracie.webp" srcset="projects/archive/bw-gracie-900.webp 900w, projects/archive/bw-gracie.webp 1201w" sizes="(max-width: 768px) calc(100vw - 32px), 345px" width="1201" height="1800" loading="lazy" decoding="async" alt="Banner reading Mess is more on a balcony rail" />
                 </div>
                 <div class="archive-pair fade-in" style="--cols: minmax(0, 1.4996fr) minmax(0, 0.6672fr)">
-                    <img src="projects/archive/bw-mia.webp" srcset="projects/archive/bw-mia-900.webp 900w, projects/archive/bw-mia.webp 1876w" sizes="(max-width: 768px) calc(100vw - 32px), 775px" width="1876" height="1251" loading="lazy" decoding="async" alt="Banner reading Can I put this in my portfolio?" />
+                    <video poster="projects/archive/bw-mia-poster.webp" width="1600" height="1066" muted loop playsinline webkit-playsinline autoplay preload="metadata" aria-label="A walk past the banner reading Can I put this in my portfolio?"><source src="projects/archive/bw-mia-960.mp4" media="(max-width: 768px)" type="video/mp4" /><source src="projects/archive/bw-mia.mp4" type="video/mp4" /></video>
                     <img src="projects/archive/bw-sam.webp" srcset="projects/archive/bw-sam-900.webp 900w, projects/archive/bw-sam.webp 1201w" sizes="(max-width: 768px) calc(100vw - 32px), 345px" width="1201" height="1800" loading="lazy" decoding="async" alt="Banner reading Made you look around a column" />
                 </div>
                 <div class="archive-pair fade-in" style="--cols: minmax(0, 1.4988fr) minmax(0, 1.4988fr)">
@@ -997,15 +999,6 @@
             </div>
         </article>
     </section>
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close"><svg class="viewer-icon viewer-icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-        <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Previous"><svg class="viewer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="lightbox-content" id="lightbox-content">
-            <img id="lightbox-img" src="" alt="" />
-        </div>
-        <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="Next"><svg class="viewer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="lightbox-counter" id="lightbox-counter"></div>
-    </div>
     <footer>sam.brott © All Rights Reserved.</footer>
     <script src="nets-crt.js?v=20261225d" defer></script>
     <script src="portfolio-closing.js?v=20261222d"></script>   <!-- after the footer, so it does not add a second one -->
@@ -1317,8 +1310,7 @@
     </script>
     <script src="portfolio-grain.js"></script>
     <script src="portfolio-fade-split.js?v=20261225a"></script>
-    <script src="landing-archives.js?v=20261225a"></script>
-    <script src="portfolio-viewer.js?v=20261222c"></script>
+    <script src="landing-archives.js?v=20261225b"></script>
     <script>
         /* Bangin' Booch banner: pause its animation while it is off screen */
         (function () {

@@ -1,0 +1,15 @@
+/* PhotoSwipe viewer in the site's style: always dark, bare white icons with a soft shadow,
+   Helvetica counter (BRAND_SYSTEM.md §5). Loaded after vendor/photoswipe/photoswipe.css. */
+.pswp {
+  --pswp-bg: #000;
+  --pswp-icon-color: #fff;
+  --pswp-icon-color-secondary: rgba(0, 0, 0, 0.35);
+  --pswp-icon-stroke-color: rgba(0, 0, 0, 0.35);
+  font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+}
+.pswp__img { border-radius: 4px; }
+.pswp__counter { font-size: 14px; opacity: 0.7; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+.pswp__button .pswp__icn { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5)); }
+@media (max-width: 768px) {
+  .pswp__counter { font-size: 12px; }
+}

@@ -1,0 +1,4 @@
+PhotoSwipe 5.4.4 (MIT), https://photoswipe.com
+From the npm tarball photoswipe-5.4.4.tgz
+sha512-WNFHoKrkZNnvFFhbHL93WDkW3ifwVOXSW3w1UuZZelSmgXpIGiZSNlZJq37rR8YejqME2rHs9EhH9ZvlvFH2NA== (matches the npm registry)
+Vetted 2026-12-25: no dependencies, no install scripts, no network/eval/storage calls.
