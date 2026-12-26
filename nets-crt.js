@@ -4,16 +4,20 @@
    (2080 x 1169, sitting 176 / 134 px up and left of the 1728 x 900 banner), so the curve, mask and
    vignette land where they do in Figma at any card size. Without WebGL the plain video shows.
    SHIFT moves the banner down a touch on wide cards (MacBook Pro 16") to even out the logo; it is
-   capped at what the crop leaves spare, so it never opens a gap, and the shader follows it. */
+   capped at what the crop leaves spare, so it never opens a gap, and the shader follows it.
+   LIFT raises the logos a little on phone-width cards (≤768px) so they clear the card title;
+   the grey screen's bottom edge is extended below the banner so no gap opens there. */
 (function () {
   const card = document.getElementById('nets-card');
   if (!card) return;
   const video = card.querySelector('video');
   const SHIFT = 8;   // CSS px
+  const LIFT = 0.06;  // share of the card's height, phones only
   const BAN_ASPECT = 1728 / 900;
-  let shiftCss = 0;
+  let shiftCss = 0, liftCss = 0;
   function place() {
     const r = video.getBoundingClientRect();
+    liftCss = r.width <= 768 ? LIFT * r.height : 0;
     const spare = r.width / BAN_ASPECT - r.height;          // banner height cropped away by object-fit: cover
     shiftCss = spare > 0 ? Math.min(SHIFT, spare / 2) : 0;
     video.style.objectPosition = shiftCss ? `50% calc(50% + ${shiftCss.toFixed(2)}px)` : '';
@@ -33,6 +37,7 @@ uniform sampler2D tex;
 uniform vec2 res;
 uniform float t;
 uniform float shift;   // canvas px
+uniform float lift;    // canvas px, phones: raises the banner, extends its bottom edge
 const vec2 V = vec2(2080.0, 1169.0);      // Title Slide (the layer carrying the effect)
 const vec2 OFF = vec2(176.0, 134.0);      // banner's position inside it
 const vec2 BAN = vec2(1728.0, 900.0);     // banner frame
@@ -78,6 +83,7 @@ float coverage(vec2 p, vec2 texel) {
 vec4 sampleRaw(vec2 p) {
   p = clamp(p, 0.0, 1.0);
   vec2 b = (p * V - OFF) / BAN;
+  if (lift > 0.0) b.y = clamp(b.y, 0.0, 1.0);
   if (b.x < 0.0 || b.y < 0.0 || b.x > 1.0 || b.y > 1.0) return vec4(1.0);
   return texture2D(tex, b);
 }
@@ -93,7 +99,7 @@ void main() {
   float cardAspect = res.x / res.y, banAspect = BAN.x / BAN.y;
   vec2 b = c;
   if (cardAspect > banAspect) { float hi = res.x / banAspect; b.y = (c.y * res.y - ((res.y - hi) * 0.5 + shift)) / hi; }
-  else b.x = 0.5 + (c.x - 0.5) * (cardAspect / banAspect);
+  else { b.x = 0.5 + (c.x - 0.5) * (cardAspect / banAspect); b.y = c.y + lift / res.y; }
   vec2 uv = (b * BAN + OFF) / V;
 
   vec2 inTexel = 1.0 / V;
@@ -193,7 +199,7 @@ void main() {
   const loc = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const uRes = gl.getUniformLocation(prog, 'res'), uT = gl.getUniformLocation(prog, 't'), uShift = gl.getUniformLocation(prog, 'shift');
+  const uRes = gl.getUniformLocation(prog, 'res'), uT = gl.getUniformLocation(prog, 't'), uShift = gl.getUniformLocation(prog, 'shift'), uLift = gl.getUniformLocation(prog, 'lift');
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -218,6 +224,7 @@ void main() {
       size();
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uShift, shiftCss * canvas.height / Math.max(1, video.getBoundingClientRect().height));
+      gl.uniform1f(uLift, liftCss * canvas.height / Math.max(1, video.getBoundingClientRect().height));
       gl.uniform1f(uT, (now * 0.001 * 0.78) % 1024);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       if (!canvas.isConnected) video.insertAdjacentElement('afterend', canvas);
