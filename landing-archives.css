@@ -112,3 +112,15 @@
   .lightbox-close { top: 12px; right: 12px; }
   .lightbox-counter { bottom: 12px; font-size: 12px; }
 }
+
+/* Photo-only groups (their titles and copy come later) */
+.archive-media video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 4px; }
+.archive-solo { width: 57.14%; }                       /* Figma: 800 of 1400 wide, left-aligned */
+.archive-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.archive-three img { height: 100%; object-fit: cover; }
+@media (max-width: 768px) {
+  .archive-solo { width: 100%; }
+  .archive-three { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .archive-three img { height: auto; }
+  .archive-media video { height: auto; }
+}
