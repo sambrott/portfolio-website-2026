@@ -3,14 +3,14 @@
    Settings are the ones on the banner's Title Slide layer; the effect works in that layer's space
    (2080 x 1169, sitting 176 / 134 px up and left of the 1728 x 900 banner), so the curve, mask and
    vignette land where they do in Figma at any card size. Without WebGL the plain video shows.
-   SHIFT moves the banner on wide cards (desktop): negative is up. It now sits 8px above centre
-   (it was 8px below), lifting the logos away from the card title; it is capped at what the crop
-   leaves spare, so it never opens a gap, and the shader follows it. */
+   SHIFT moves the banner down on wide cards (desktop) so the top of the BRK LYN mark isn't cut
+   off: 18px below centre (was 8px); it is capped at what the crop leaves spare, so it never opens
+   a gap, and the shader follows it. */
 (function () {
   const card = document.getElementById('nets-card');
   if (!card) return;
   const video = card.querySelector('video');
-  const SHIFT = -8;   // CSS px, negative = up
+  const SHIFT = 18;   // CSS px, positive = down
   const BAN_ASPECT = 1728 / 900;
   let shiftCss = 0;
   function place() {
