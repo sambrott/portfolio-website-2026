@@ -7,7 +7,10 @@
   --pswp-icon-stroke-color: rgba(0, 0, 0, 0.35);
   font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
 }
-.pswp__img { border-radius: 4px; }
+.pswp__img, .pswp__video { border-radius: 4px; }
+.pswp__video { display: block; object-fit: contain; background: #000; cursor: pointer; }
+/* Page videos that open in the viewer show it with the cursor (portfolio-zoom.js). */
+main video:not([data-formats]):not(a video), .archives video { cursor: zoom-in; }
 .pswp__counter { font-size: 14px; opacity: 0.7; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
 .pswp__button .pswp__icn { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5)); }
 @media (max-width: 768px) {

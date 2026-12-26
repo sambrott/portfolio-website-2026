@@ -88,3 +88,32 @@
   .archive-three img { height: auto; }
   .archive-media video { height: auto; }
 }
+
+/* Archives: "They hate me" poster alone at Figma's half width (682 of 1400) */
+.archive-solo--half { width: 48.75%; }
+
+/* Photography (Figma Portfolio website › Photography, 876:2054): same section style as Archives */
+.photography .archives-intro h2 { margin-bottom: 0; }
+
+/* Two-column film block: column widths chosen so both columns come out the same height at 1120px;
+   the last piece in each column stretches (cropping a few px at most) so the bottoms always line up. */
+.photo-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 633fr) minmax(0, 471fr);
+  gap: 16px;
+}
+.photo-cols__col { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.photo-cols__col > :last-child { flex: 1 1 auto; min-height: 0; }
+.photo-cols__col > img:last-child { height: 100%; object-fit: cover; }
+.photo-cols__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.photo-cols__pair img { height: 100%; object-fit: cover; }
+
+@media (max-width: 768px) {
+  .archive-solo--half { width: 100%; }
+  .photo-cols { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .photo-cols__col { gap: 12px; }
+  .photo-cols__col > :last-child { flex: none; }
+  .photo-cols__col > img:last-child { height: auto; }
+  .photo-cols__pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* one photo per row */
+  .photo-cols__pair img { height: auto; }
+}

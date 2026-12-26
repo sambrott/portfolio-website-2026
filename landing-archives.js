@@ -34,8 +34,19 @@
 
   /* While the page glides, the bar stays on screen so the links remain in reach. */
   let doneTimer = 0, lastY = -1;
+  /* After a jump the bar stays on screen until the visitor scrolls on their own
+     (wheel, touch drag or keys); stray scroll events from the glide or late layout never hide it. */
+  function hold() {
+    window.__navHold = true;
+    if (header) header.classList.remove('hidden');
+    const release = () => { window.__navHold = false; ['wheel', 'touchmove', 'keydown'].forEach((t) => window.removeEventListener(t, release)); };
+    setTimeout(() => ['wheel', 'touchmove', 'keydown'].forEach((t) => window.addEventListener(t, release, { passive: true })), 50);
+  }
+  if (location.hash === '#archives' || location.hash === '#photography') hold();   // arrived from another page's link
+
   function done() {
     window.__navScrolling = false;
+    hold();
     window.removeEventListener('scroll', watch);
     if ('onscrollend' in window) window.removeEventListener('scrollend', done);
   }
@@ -48,6 +59,7 @@
     y = Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight));
     if (Math.abs(y - window.scrollY) < 2) return;
     window.__navScrolling = true;
+    window.__navHold = true;
     if (header) header.classList.remove('hidden');
     if (!nativeSmooth) { easeTo(y); return; }
     window.scrollTo({ top: y, behavior: 'smooth' });
@@ -62,7 +74,7 @@
     try { url = new URL(href, location.href); } catch (e) { return null; }
     const here = location.pathname.replace(/index\.html$/, '');
     if (url.pathname.replace(/index\.html$/, '') !== here) return null;   // another page: normal link
-    if (url.hash === '#archives') return document.getElementById('archives');
+    if (url.hash === '#archives' || url.hash === '#photography') return document.getElementById(url.hash.slice(1));
     if (!url.hash || url.hash === '#work' || url.hash === '#top') return 'top';
     return null;
   }
@@ -73,7 +85,7 @@
       if (!t) return;
       e.preventDefault();
       if (typeof window.closeMobileNav === 'function') window.closeMobileNav();
-      if (history.replaceState) history.replaceState(null, '', t === 'top' ? location.pathname : '#archives');
+      if (history.replaceState) history.replaceState(null, '', t === 'top' ? location.pathname : '#' + t.id);
       requestAnimationFrame(() => glide(t === 'top' ? 0 : t.getBoundingClientRect().top + window.scrollY - barHeight()));
     });
   });
