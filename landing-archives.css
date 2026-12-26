@@ -1,0 +1,114 @@
+/* Landing page: Archives section, below About + Contact (Figma Portfolio website › Archives, 875:1398).
+   Built on the site tokens in BRAND_SYSTEM.md: 1200px column, 40/16px sides, 42/28/24px titles,
+   20/17px muted copy, 16/12px gaps, 4px image radius, 60/40px between sections. */
+.archives {
+  max-width: 1200px;
+  margin: 60px auto 0;
+  padding: 60px 40px 0;
+  border-top: 1px solid var(--border);     /* same line as the ones above About and Contact */
+  scroll-margin-top: 91px;                  /* the top bar never covers the title after a jump */
+}
+
+.archives h2,
+.archives h3 {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.archives p {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 570px;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.archive-project { margin-top: 60px; }
+.archive-project .archive-copy { margin-bottom: 24px; }
+
+.archive-media { display: grid; gap: 16px; }
+
+.archive-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Two photos at one height, uncropped: each column is as wide as its photo's shape (--cols). */
+.archive-pair {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 16px;
+}
+.archive-pair img { height: 100%; object-fit: cover; }
+
+/* Scroll reveal, same timing as the newer project pages */
+.archives .fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.archives .fade-in.visible { opacity: 1; transform: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .archive-media img { transition: transform 0.2s ease; }
+  .archive-media img:hover { transform: scale(1.01); }
+}
+
+@media (max-width: 768px) {
+  .archives { margin-top: 60px; padding: 40px 16px 0; scroll-margin-top: 82px; }
+  .archives h2, .archives h3 { font-size: 28px; }
+  .archives p { font-size: 17px; }
+  .archive-project { margin-top: 40px; }
+  .archive-project .archive-copy { margin-bottom: 16px; }
+  .archive-media { gap: 12px; }
+  .archive-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* one photo per row */
+  .archive-pair img { height: auto; }
+}
+
+@media (max-width: 480px) {
+  .archives h2, .archives h3 { font-size: 24px; }
+}
+
+/* Viewer (same as the project pages; buttons styled by portfolio-viewer.css) */
+.lightbox {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 2000;
+  align-items: center; justify-content: center;
+}
+.lightbox.active { display: flex; }
+.lightbox-content {
+  position: relative;
+  width: 90vw; height: 90vh;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.lightbox-content img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+.lightbox-close, .lightbox-nav {
+  position: absolute; z-index: 2001;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; cursor: pointer;
+}
+.lightbox-close { top: 20px; right: 20px; }
+.lightbox-nav { top: 50%; transform: translateY(-50%); }
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+.lightbox-counter {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+  color: #fff; font-size: 14px; opacity: 0.7;
+}
+@media (max-width: 768px) {
+  .lightbox-prev { left: 8px; }
+  .lightbox-next { right: 8px; }
+  .lightbox-close { top: 12px; right: 12px; }
+  .lightbox-counter { bottom: 12px; font-size: 12px; }
+}

@@ -12,6 +12,9 @@
     <link rel="stylesheet" href="portfolio-header.css?v=20261223a" />
     <link rel="stylesheet" href="portfolio-closing.css?v=20261223a" />
     <link rel="stylesheet" href="portfolio-grain.css" />
+    <link rel="stylesheet" href="portfolio-viewer.css?v=20261222c" />
+    <link rel="stylesheet" href="landing-archives.css?v=20261225a" />
+    <script src="portfolio-rag.js?v=2" defer></script>
     <title>sam.brott</title>
     <meta property="og:title" content="sam.brott" />
     <meta property="og:description" content="Portfolio of Sam Brott — branding, graphics, and web design." />
@@ -710,6 +713,7 @@
             <a href="index.html" class="logo">sam.brott</a>
             <nav>
                 <a href="index.html">Work</a>
+                <a href="index.html#archives">Archives</a>
                 <a href="about.html">About</a>
                 <a href="contact.html">Contact</a>
             </nav>
@@ -729,6 +733,7 @@
     <div class="mobile-nav" id="mobile-nav">
         <button class="close-menu" onclick="closeMobileNav()" aria-label="Close menu">&times;</button>
         <a href="index.html" onclick="closeMobileNav()">Work</a>
+        <a href="index.html#archives" onclick="closeMobileNav()">Archives</a>
         <a href="about.html" onclick="closeMobileNav()">About</a>
         <a href="contact.html" onclick="closeMobileNav()">Contact</a>
     </div>
@@ -844,6 +849,65 @@
             </div>
         </div>
     </main>
+    <section class="archives" id="archives" aria-labelledby="archives-title">
+        <div class="archives-intro fade-in">
+            <h2 id="archives-title">Archives</h2>
+            <p>Works I love that don’t always fit into their own space</p>
+        </div>
+
+        <article class="archive-project">
+            <div class="archive-copy fade-in">
+                <h3>The Creative Act: Bookmarks</h3>
+                <p>My sister-in-law wanted Rick Rubin’s book, <em>The Creative Act: A Way Of Being</em> for Christmas, so to accompany her book, I made her these bookmarks to match. On the back of each bookmark is a list of the pages that I found most important when I first read the book. The list was made from my annotations in my own copy.</p>
+            </div>
+            <div class="archive-media">
+                <img class="fade-in" src="projects/archive/bookmarks-book.webp" srcset="projects/archive/bookmarks-book-900.webp 900w, projects/archive/bookmarks-book.webp 2400w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2400" height="1600" loading="lazy" decoding="async" alt="The Creative Act book cover beside the front and back of its matching bookmark" />
+                <img class="fade-in" src="projects/archive/bookmarks-set.webp" srcset="projects/archive/bookmarks-set-900.webp 900w, projects/archive/bookmarks-set.webp 2400w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2400" height="1600" loading="lazy" decoding="async" alt="The set of five bookmarks: the title bookmark and four circle patterns" />
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1.4988fr) minmax(0, 0.75fr)">
+                    <img src="projects/archive/bookmarks-front-back.webp" srcset="projects/archive/bookmarks-front-back-900.webp 900w, projects/archive/bookmarks-front-back.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 750px" width="1800" height="1201" loading="lazy" decoding="async" alt="The printed bookmarks, front and back, on a white table" />
+                    <img src="projects/archive/bookmarks-notes.webp" srcset="projects/archive/bookmarks-notes-900.webp 900w, projects/archive/bookmarks-notes.webp 1350w" sizes="(max-width: 768px) calc(100vw - 32px), 375px" width="1350" height="1800" loading="lazy" decoding="async" alt="Handwritten page annotations from my own copy of the book" />
+                </div>
+            </div>
+        </article>
+
+        <article class="archive-project">
+            <div class="archive-copy fade-in">
+                <h3>Killer Kudzu</h3>
+                <p>This bound book was a visual study of the Kudzu Vine. The book itself was made with leather and cloth made from kudzu to cover it. Surrounding the book in these photos is straw made from kudzu and leaves from its vines.</p>
+            </div>
+            <div class="archive-media">
+                <img class="fade-in" src="projects/archive/kudzu-stage.webp" srcset="projects/archive/kudzu-stage-900.webp 900w, projects/archive/kudzu-stage.webp 2000w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2000" height="1600" loading="lazy" decoding="async" alt="The Killer Kudzu book surrounded by kudzu straw and leaves" />
+                <img class="fade-in" src="projects/archive/kudzu-book.webp" srcset="projects/archive/kudzu-book-900.webp 900w, projects/archive/kudzu-book.webp 2000w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2000" height="1601" loading="lazy" decoding="async" alt="Close view of the Killer Kudzu book's leather and kudzu-cloth cover" />
+            </div>
+        </article>
+
+        <article class="archive-project">
+            <div class="archive-copy fade-in">
+                <h3>Knievel Kerosene: a dangerously spicy sauce</h3>
+                <p>This sauce was made to embody the spirit of Robert Craig Knievel, the motorcycle stunt performer who went by the name Evel Knievel. This hot sauce not only matches his americana aesthetic, but also features a helmet and cape to match his look.</p>
+            </div>
+            <div class="archive-media">
+                <img class="fade-in" src="projects/archive/knievel-board.webp" srcset="projects/archive/knievel-board-900.webp 900w, projects/archive/knievel-board.webp 2400w" sizes="(max-width: 768px) calc(100vw - 32px), min(1120px, calc(100vw - 80px))" width="2400" height="1599" loading="lazy" decoding="async" alt="Knievel Kerosene bottle with its helmet cap and cape on a wooden board of pink salt" />
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 0.6672fr) minmax(0, 1.4988fr)">
+                    <img src="projects/archive/knievel-back.webp" srcset="projects/archive/knievel-back-900.webp 900w, projects/archive/knievel-back.webp 1201w" sizes="(max-width: 768px) calc(100vw - 32px), 345px" width="1201" height="1800" loading="lazy" decoding="async" alt="Back label with nutrition facts" />
+                    <img src="projects/archive/knievel-label.webp" srcset="projects/archive/knievel-label-900.webp 900w, projects/archive/knievel-label.webp 1800w" sizes="(max-width: 768px) calc(100vw - 32px), 775px" width="1800" height="1201" loading="lazy" decoding="async" alt="Close-up of the Knievel Kerosene front label" />
+                </div>
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1fr) minmax(0, 1fr)">
+                    <img src="projects/archive/knievel-front.webp" srcset="projects/archive/knievel-front-900.webp 900w, projects/archive/knievel-front.webp 1201w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1201" height="1800" loading="lazy" decoding="async" alt="Front label: Knievel Kerosene hot sauce, 1,000,000 Scoville" />
+                    <img src="projects/archive/knievel-legend.webp" srcset="projects/archive/knievel-legend-900.webp 900w, projects/archive/knievel-legend.webp 1201w" sizes="(max-width: 768px) calc(100vw - 32px), 560px" width="1201" height="1800" loading="lazy" decoding="async" alt="Side label telling the legend of Evel Knievel" />
+                </div>
+            </div>
+        </article>
+    </section>
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close"><svg class="viewer-icon viewer-icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Previous"><svg class="viewer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="lightbox-content" id="lightbox-content">
+            <img id="lightbox-img" src="" alt="" />
+        </div>
+        <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="Next"><svg class="viewer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
     <footer>sam.brott © All Rights Reserved.</footer>
     <script src="nets-crt.js?v=20261225d" defer></script>
     <script src="portfolio-closing.js?v=20261222d"></script>   <!-- after the footer, so it does not add a second one -->
@@ -886,12 +950,10 @@
         const scrollThreshold = 100;
         window.addEventListener('scroll', function() {
             const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            if (scrollTop > scrollThreshold) {
-                if (scrollTop > lastScrollTop) {
-                    header.classList.add('hidden');
-                } else if (scrollTop === 0) {
-                    header.classList.remove('hidden');
-                }
+            if (window.__navScrolling) {             /* Work / Archives glide: keep the bar in view */
+                header.classList.remove('hidden');
+            } else if (scrollTop > scrollThreshold) {
+                header.classList.toggle('hidden', scrollTop > lastScrollTop);   /* hide going down, show going up (as on every page) */
             } else {
                 header.classList.remove('hidden');
             }
@@ -1156,6 +1218,9 @@
         })();
     </script>
     <script src="portfolio-grain.js"></script>
+    <script src="portfolio-fade-split.js?v=20261225a"></script>
+    <script src="landing-archives.js?v=20261225a"></script>
+    <script src="portfolio-viewer.js?v=20261222c"></script>
     <script>
         /* Bangin' Booch banner: pause its animation while it is off screen */
         (function () {
