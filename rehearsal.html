@@ -662,8 +662,8 @@
         }
     </style>
       <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css" />
-    <link rel="stylesheet" href="portfolio-zoom.css?v=20261225b" />
-    <script type="module" src="portfolio-zoom.js?v=20261225f"></script>
+    <link rel="stylesheet" href="portfolio-zoom.css?v=20261227b" />
+    <script type="module" src="portfolio-zoom.js?v=20261227b"></script>
 </head>
   <body>
     <header id="main-header">
@@ -844,22 +844,6 @@
         }, { threshold: 0.1 });
         fadeElements.forEach(el => observer.observe(el));
 
-        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-        if (isMobile) {
-            document.querySelectorAll('.content video').forEach(vid => {
-                const poster = vid.getAttribute('poster');
-                if (poster) {
-                    const img = document.createElement('img');
-                    img.src = poster;
-                    img.alt = 'Video frame';
-                    img.style.width = '100%';
-                    img.style.height = 'auto';
-                    img.style.display = 'block';
-                    img.style.borderRadius = '4px';
-                    vid.parentNode.replaceChild(img, vid);
-                }
-            });
-        }
 
         const videoObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {

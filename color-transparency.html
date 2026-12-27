@@ -179,7 +179,7 @@
             text-wrap: pretty;
         }
         .copy p + p { margin-top: 20px; }
-        .handle { color: inherit; font-weight: 700; text-decoration: none; transition: color 0.2s; }
+        .handle { color: var(--text); font-weight: 700; text-decoration: none; transition: color 0.2s; }
         .handle:hover, .handle:focus-visible { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
         /* Rows: split = big item + stacked column, ratios from the Figma widths */
@@ -193,6 +193,19 @@
             height: 100%;
             object-fit: cover;
         }
+        /* "Click to view all" under The Story: opens the slide archive (same pill as the landing page's See more) */
+        .view-all {
+            display: inline-flex; align-items: center; gap: 10px;
+            height: 48px; padding: 0 22px 0 26px; margin-top: 32px;
+            border-radius: 999px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text);
+            font: inherit; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer;
+            transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+        .view-all svg { width: 16px; height: 16px; }
+        .view-all:hover, .view-all:focus-visible { background: var(--text); color: var(--bg); border-color: var(--text); }
+        .view-all:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+        @media (max-width: 768px) { .view-all { height: 44px; font-size: 15px; margin-top: 24px; } }
+        .solo-square { width: 100%; }   /* the slides photo: full column width */
         .stack {
             display: flex;
             flex-direction: column;
@@ -628,8 +641,8 @@
         }
     </style>
       <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css" />
-    <link rel="stylesheet" href="portfolio-zoom.css?v=20261225b" />
-    <script type="module" src="portfolio-zoom.js?v=20261225f"></script>
+    <link rel="stylesheet" href="portfolio-zoom.css?v=20261227b" />
+    <script type="module" src="portfolio-zoom.js?v=20261227b"></script>
 </head>
   <body>
     <header id="main-header">
@@ -696,6 +709,7 @@
               <h2>The Story</h2>
               <p>Through film photography, my grandfather documented the lives of his family, his career as a cardiothoracic surgeon and as an artist, preserving hundreds of memories as film slides.</p>
               <p>I digitized these slides and adapted them into various mediums including posters, books, and animations. These works retell old stories that otherwise would have been lost to time.</p>
+              <button type="button" class="view-all" id="view-all">View all slides<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5v5H3zM9.5 3h5v5h-5zM16 3h5v5h-5zM3 9.5h5v5H3zM9.5 9.5h5v5h-5zM16 9.5h5v5h-5zM3 16h5v5H3zM9.5 16h5v5h-5zM16 16h5v5h-5z" fill="currentColor" /></svg></button>
             </div>
             <img src="projects/color-transparency/story-slide.webp?v=2" alt="A family photo mounted in a 35 mm film slide" loading="lazy" width="912" height="910" />
           </div>
@@ -802,6 +816,9 @@
           <video class="fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/eyeball-square-poster.webp" style="aspect-ratio: 1 / 1; object-fit: cover; width: 100%; max-width: 640px; margin: 0 auto;">
             <source src="projects/color-transparency/eyeball-square.mp4" type="video/mp4" />
           </video>
+          <div class="section-head fade-in">
+            <p style="max-width: 630px;">I printed out each frame onto sheets of transparent film paper, cut them using a rototrim, and individually placed them into film slides in number order.</p>
+          </div>
           <div class="split fade-in" style="--cols: 827fr 543fr;">
             <video muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/slides-window-poster.webp" style="aspect-ratio: 3 / 4;">
               <source src="projects/color-transparency/slides-window.mp4" type="video/mp4" />
@@ -815,15 +832,15 @@
             </video>
             </div>
           </div>
+          <img class="fade-in solo-square" src="projects/color-transparency/motion-slides.webp" alt="Custom film slides for the animation" loading="lazy" width="1559" height="1610" srcset="projects/color-transparency/motion-slides-sm.webp 1200w, projects/color-transparency/motion-slides.webp 1559w" sizes="(max-width: 768px) 100vw, 1120px" />
           <!-- Handheld projector: copy only, no heading -->
           <div class="section-head fade-in">
             <p style="max-width: 630px;" data-rag-below="630">This is a handheld projector made from 3D-printed parts, a flashlight, and multiple adapters that connect it all to a camera lens. I can put any film slide into it, and it projects onto any surface. I use my phone’s camera to capture all of the slides frame by frame.</p>
           </div>
-          <video class="fade-in" muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/projector-assembly-poster.webp" style="aspect-ratio: 4 / 3;">
-            <source src="projects/color-transparency/projector-assembly.mp4" type="video/mp4" />
-          </video>
-          <div class="split fade-in" style="--cols: 779fr 598fr;">
-            <img src="projects/color-transparency/motion-slides.webp" alt="Custom film slides for the animation" loading="lazy" width="1559" height="1610" srcset="projects/color-transparency/motion-slides-sm.webp 1200w, projects/color-transparency/motion-slides.webp 1559w" sizes="(max-width: 768px) 100vw, 1120px" />
+          <div class="split fade-in" style="--cols: 1.3333fr 0.75fr;">
+            <video muted loop playsinline webkit-playsinline preload="none" poster="projects/color-transparency/projector-assembly-poster.webp" style="aspect-ratio: 4 / 3;">
+              <source src="projects/color-transparency/projector-assembly.mp4" type="video/mp4" />
+            </video>
             <img src="projects/color-transparency/motion-projector-hand.webp" alt="The handheld projector" loading="lazy" width="1200" height="1600" />
           </div>
 
@@ -881,7 +898,7 @@
 
       <!-- Archive view: every digitized slide -->
       <div class="archive-view" id="archive-view" hidden>
-        <div class="archive-grid" id="archive-grid"></div>
+        <div class="archive-grid" id="archive-grid" data-gallery></div>
       </div>
 
       <div class="project-nav fade-in">
@@ -1131,6 +1148,8 @@
                 b.dataset.i = i;
                 const img = document.createElement('img');
                 img.src = sm(n);
+                img.dataset.full = lg(n);         // the viewer shows the large copy
+                img.dataset.fullWidth = 1600;
                 img.alt = 'Film slide ' + n;
                 img.width = 640;
                 img.height = 640;
@@ -1161,6 +1180,11 @@
             history.replaceState(null, '', on ? '#archive' : location.pathname);
         }
         toggle.onclick = () => setArchive(toggle.getAttribute('aria-pressed') !== 'true');
+        document.getElementById('view-all').onclick = () => {
+            setArchive(true);
+            archiveView.scrollIntoView({ block: 'start' });   // the grid replaces the project, so start at its top
+            window.scrollBy(0, -100);                          // clear of the top bar
+        };
         if (location.hash === '#archive') setArchive(true);
 
         /* Full-screen trail mode */
