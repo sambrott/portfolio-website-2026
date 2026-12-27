@@ -146,20 +146,20 @@
             object-position: 40% top;
         }
 
-        .about-text h1 {
-            font-size: 48px;
+        .about-text h1 {               /* brand title: 42 / 28 / 24px, line-height 1.15, 12px to the copy */
+            font-size: 42px;
             font-weight: 700;
-            margin-top: -0.15em;
-            margin-bottom: 32px;
+            margin-top: -0.22em;           /* cap tops line up with the photo's top edge */
+            margin-bottom: 12px;
             letter-spacing: -0.03em;
-            line-height: 1;
+            line-height: 1.15;
         }
 
-        .about-text p {
-            font-size: 18px;
+        .about-text p {                /* brand copy: 20 / 17px, line-height 1.5 (as in the About + Contact block) */
+            font-size: 20px;
             color: var(--text-muted);
-            margin-bottom: 24px;
-            line-height: 1.8;
+            margin-bottom: 20px;
+            line-height: 1.5;
         }
 
         .about-text p:last-of-type {
@@ -267,13 +267,12 @@
                 height: 320px;
                 object-position: center top;
             }
-            .about-text h1 { font-size: 32px; margin-bottom: 24px; }
-            .about-text p { font-size: 16px; margin-bottom: 20px; }
+            .about-text h1 { font-size: 28px; }
+            .about-text p { font-size: 17px; }
             .theme-toggle { bottom: 16px; right: 16px; width: 44px; height: 44px; }
         }
         @media (max-width: 480px) {
-            .about-text h1 { font-size: 28px; }
-            .about-text p { font-size: 15px; }
+            .about-text h1 { font-size: 24px; }
             .profile-photo {
                 width: 256px;
                 height: 256px;

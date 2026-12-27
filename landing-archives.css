@@ -93,7 +93,6 @@
 .archive-solo--half { width: 48.75%; }
 
 /* Photography (Figma Portfolio website › Photography, 876:2054): same section style as Archives */
-.photography .archives-intro h2 { margin-bottom: 0; }
 
 /* Two-column film block: column widths chosen so both columns come out the same height at 1120px;
    the last piece in each column stretches (cropping a few px at most) so the bottoms always line up. */
@@ -134,7 +133,6 @@
   margin: 0 0 12px;
   color: var(--text);
 }
-.photography .archives-intro h1 { margin-bottom: 0; }
 
 /* ── Landing-page previews: one row of work + "See more" ── */
 .teaser-row {
