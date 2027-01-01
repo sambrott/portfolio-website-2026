@@ -92,6 +92,14 @@
 /* Archives: "They hate me" poster alone at Figma's half width (682 of 1400) */
 .archive-solo--half { width: 48.75%; }
 
+/* A piece beside the small picture it was made from, tops level (Figma: 683 + 298 of 1400) */
+.archive-source { display: grid; grid-template-columns: 48.75% 21.3%; gap: 16px; align-items: start; }
+
+/* Two-paragraph copy, and links inside it */
+.archive-copy p + p { margin-top: 20px; }
+.archive-copy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s; }
+.archive-copy a:hover, .archive-copy a:focus-visible { color: var(--text); }
+
 /* Photography (Figma Portfolio website › Photography, 876:2054): same section style as Archives */
 
 /* Two-column film block: column widths chosen so both columns come out the same height at 1120px;
@@ -109,6 +117,7 @@
 
 @media (max-width: 768px) {
   .archive-solo--half { width: 100%; }
+  .archive-source { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .photo-cols { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .photo-cols__col { gap: 12px; }
   .photo-cols__col > :last-child { flex: none; }
