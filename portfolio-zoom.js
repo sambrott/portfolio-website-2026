@@ -56,11 +56,11 @@ function resolve(target) {
 
 /* ---------- slide data ---------- */
 
-/* Formats from file names: -11, -45, -916 (with an optional -720 phone suffix). */
+/* Formats from file names: -11 (or no suffix), -45, -916 (with an optional -720 phone suffix). */
 const FORMAT = { 11: ['1:1', 1], 45: ['4:5', 4 / 5], 916: ['9:16', 9 / 16] };
 function formatOf(src) {
   const m = /-(11|45|916)(?:-\d+)?\.(?:mp4|webm|webp|jpe?g|png|gif)(?:$|\?)/.exec(src);
-  return m ? FORMAT[m[1]] : ['', 1];
+  return m ? FORMAT[m[1]] : FORMAT[11];                               // no suffix: the square original
 }
 
 function multiData(el) {
