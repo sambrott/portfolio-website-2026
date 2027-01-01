@@ -30,12 +30,14 @@
   main.appendChild(section);
 
   /* Archives + Photography previews under Contact on every works page, as on the landing page.
-     The landing page has its own copy in index.html (keep the two the same), and archives.html /
-     photography.html are the real thing, so pages that already have an .archives section are skipped.
+     archives.html shows only the Photography preview and photography.html only the Archives one, so the
+     two lead to each other. The landing page has its own copy in index.html (keep the two the same) and is skipped.
      Styles: landing-archives.css, linked in each page's <head>. */
-  if (!document.querySelector('.archives')) {
+  const collection = document.querySelector('.archives--page');      // archives.html or photography.html
+  if (collection || !document.querySelector('.archives')) {
     main.style.paddingBottom = '0';                    // the previews bring their own spacing, as on the landing page
-    main.insertAdjacentHTML('afterend', `
+    const previews = document.createElement('template');
+    previews.innerHTML = `
     <section class="archives archives--teaser" aria-label="Archives">
         <div class="archives-intro fade-in">
             <h2>Archives</h2>
@@ -63,7 +65,10 @@
         <div class="teaser-more fade-in">
             <a class="see-more" href="photography.html">See more<span class="visually-hidden"> photography</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-    </section>`);
+    </section>`;
+    if (collection) previews.content.querySelector('.see-more[href="' + collection.id + '.html"]').closest('section').remove();   // not a preview of the page itself
+    previews.content.querySelectorAll('section').forEach((el) => { el.style.width = '100%'; });   // these two pages lay out as a flex column, which would shrink it
+    main.after(previews.content);
   }
 
   const labels = document.createElement('script');   // hover names under the contact icons
