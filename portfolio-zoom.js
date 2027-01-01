@@ -2,6 +2,8 @@
    Clicking a piece opens it in PhotoSwipe (vendor/photoswipe, MIT): pinch, double-tap,
    scroll wheel or the zoom button to zoom, drag to pan, swipe or arrows between pieces, Esc to close.
    - Videos and GIFs play muted and looping (like on the page), pause when you swipe away; a tap pauses / plays.
+   - Videos marked data-sound play with their sound here (and only here), stopping when you swipe away or close.
+     Their volume is set in the files, since iPhones ignore volume set by a page.
    - Ads made in several formats (data-formats) get 1:1 / 4:5 / 9:16 buttons, and ads made in two
      colours (data-colors) colour buttons. Every version of a video plays on one clock, so switching is instant.
    - Angled detail crops (.tilt-crop) open at the same angle and crop, zoomable to full detail.
@@ -92,7 +94,7 @@ function videoData(v) {
   if (!w || !h) { const r = v.getBoundingClientRect(); w = r.width; h = r.height; }
   const k = Math.max(1, 2400 / Math.max(w, h));       // sized up so it fills the frame like the photos
   return { type: 'video', videoSrc: src, poster: v.getAttribute('poster') || v.dataset.poster || '', width: Math.round(w * k), height: Math.round(h * k),
-           alt: v.getAttribute('aria-label') || '', element: v, thumbCropped: coverFit(v) };
+           alt: v.getAttribute('aria-label') || '', element: v, thumbCropped: coverFit(v), sound: v.dataset.sound !== undefined };
 }
 
 /* An angled detail crop: the same frame, larger, with the full-size picture inside. */
@@ -328,6 +330,18 @@ function makeVideo(src, poster, alt) {
   return v;
 }
 
+/* Play a video slide, with sound if it has any. If the browser refuses sound, it plays silent and the next tap turns the sound on. */
+function playSlide(v, sound) {
+  if (sound) v.muted = false;
+  v.soundBlocked = false;
+  return v.play().catch((err) => {
+    if (!sound || !err || err.name !== 'NotAllowedError') return;
+    v.muted = true;
+    v.soundBlocked = true;
+    v.play().catch(() => {});
+  });
+}
+
 /* ---------- open ---------- */
 
 let opening = false;
@@ -384,7 +398,7 @@ async function open(clicked, shown) {
       e.preventDefault();
       const v = makeVideo(d.videoSrc, d.poster, d.alt);
       v.className = 'pswp__video';
-      v.addEventListener('click', () => { v.paused ? v.play().catch(() => {}) : v.pause(); });
+      v.addEventListener('click', () => { v.paused || v.soundBlocked ? playSlide(v, d.sound) : v.pause(); });
       if (d.startAt) v.addEventListener('loadedmetadata', () => { try { v.currentTime = d.startAt % (v.duration || Infinity); } catch (err) { /* ignore */ } }, { once: true });
       holdSnapshot(content, d, v);
       content.element = v;
@@ -470,7 +484,7 @@ async function open(clicked, shown) {
   });
 
   pswp.on('contentActivate', ({ content }) => {
-    if (content.type === 'video' && content.element) content.element.play().catch(() => {});
+    if (content.type === 'video' && content.element) playSlide(content.element, content.data.sound);
     if (content.type === 'multi' && content.data.video && content.layers) {
       content.layers.forEach((x) => x.play().catch(() => {}));
       clearInterval(content.sync);
@@ -478,9 +492,10 @@ async function open(clicked, shown) {
     }
   });
   pswp.on('contentDeactivate', ({ content }) => {
-    if (content.type === 'video' && content.element) content.element.pause();
+    if (content.type === 'video' && content.element) { content.element.pause(); content.element.muted = true; }
     if (content.type === 'multi' && content.layers) { clearInterval(content.sync); content.layers.forEach((x) => x.pause && x.pause()); }
   });
+  pswp.on('close', () => { const c = pswp.currSlide && pswp.currSlide.content; if (c && c.type === 'video' && c.element) c.element.muted = true; });   // no sound while it zooms back
   pswp.on('contentDestroy', ({ content }) => {
     clearInterval(content.sync);
     const vids = content.type === 'video' && content.element ? [content.element]
