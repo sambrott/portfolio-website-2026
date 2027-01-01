@@ -195,25 +195,15 @@
         .content .solo { width: 62%; margin: 0 auto; }
         .content .solo--narrow { width: 51%; }
 
-        /* Mango and Blueberry: photos to come, shown as blurred cards in each flavour's colours */
-        .soon {
-            position: relative;
-            width: 100%;
-            border-radius: 4px;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-        .soon span {
-            color: #fff;
-            font-size: 20px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
-        }
+        .content .solo--wide { width: 80%; }                 /* the four-bottle photo (1122 of 1400) */
+
+        /* Flavour sets: a wide photo, then two stacked close-ups beside a tall one.
+           Mango and Blueberry sit slightly inside the strips, as in Figma (1295 of 1400). */
+        .content .inset { width: 92.5%; margin: 0 auto; }
+        .split { display: grid; grid-template-columns: var(--cols, 1fr 1fr); gap: 16px; align-items: stretch; }
+        .split > img { height: 100%; object-fit: cover; }
+        .stack { display: flex; flex-direction: column; gap: 16px; min-height: 0; contain: size; }   /* the tall photo sets the row height */
+        .stack > img { flex: var(--f, 1) 1 0; min-height: 0; height: 100%; object-fit: cover; }
         .content video {
             width: 100%;
             height: auto;
@@ -480,8 +470,12 @@
             .two-col { grid-template-columns: minmax(0, 1fr); gap: 12px; }
             .photo-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* phones: one piece per row */
             .photo-pair > * { height: auto; }
-            .content .solo, .content .solo--narrow { width: 100%; }
-            .soon span { font-size: 17px; }
+            .content .solo, .content .solo--narrow, .content .solo--wide, .content .inset { width: 100%; }
+            .split { grid-template-columns: minmax(0, 1fr); gap: 12px; }        /* phones: one photo per row */
+            .stack { contain: none; gap: 12px; }
+            .stack > img { flex: none; }
+            .split > img, .stack > img { height: auto; }
+            .content .flavor-top { aspect-ratio: 2 / 3; object-fit: cover; object-position: center; }   /* phones: the same photo, cropped upright */
             .section-head { margin-top: 28px; }   /* 12 + 28 = 40px on phones */
             .section-head h2 { font-size: 28px; }
             .section-head p { font-size: 17px; }
@@ -550,7 +544,7 @@
 
       <div class="content">
         <video class="fade-in" data-src="projects/booch/narrow.mp4" data-src-sm="projects/booch/narrow-960.mp4" data-sm-w="960" data-poster="projects/booch/narrow-poster.webp" width="1920" height="704" muted loop playsinline preload="none" aria-label="Rows of BANGIN with BOOCH! slamming across, cycling through the strawberry, mango and blueberry colourways"></video>
-        <img class="solo fade-in" src="projects/booch/bottles.webp" alt="Four swing-top bottles of Bangin’ Booch in different flavours, each with a Bangin’ Booch label" width="1800" height="2400" srcset="projects/booch/bottles-900.webp 900w, projects/booch/bottles.webp 1800w" sizes="(max-width: 768px) 100vw, 700px" loading="lazy" />
+        <img class="solo solo--wide fade-in" src="projects/booch/flight.webp" alt="The four flavours of Bangin’ Booch, Strawberry, Rainbow Riot, Blueberry and Mango, lined up on a sunlit kitchen counter" width="1800" height="2700" srcset="projects/booch/flight-1200.webp 1200w, projects/booch/flight.webp 1800w" sizes="(max-width: 768px) 100vw, 896px" loading="lazy" />
         <video class="fade-in" data-src="projects/booch/strip-strawberry.mp4" data-src-sm="projects/booch/strip-strawberry-960.mp4" data-sm-w="960" data-poster="projects/booch/strip-strawberry-poster.webp" width="1920" height="704" muted loop playsinline preload="none" aria-label="Strawberry flavour strip: rows of STRAWBERRY scrolling in pink and green"></video>
         <img class="solo solo--narrow fade-in" src="projects/booch/bang.webp" alt="A bottle of Strawberry Bangin’ Booch and a glass over strawberries, in front of a BANG comic burst" width="724" height="1086" sizes="(max-width: 768px) 100vw, 570px" loading="lazy" />
         <div class="photo-pair fade-in" style="--cols: minmax(0, 1fr) minmax(0, 1fr);">
@@ -559,20 +553,32 @@
         </div>
         <img class="fade-in" src="projects/booch/wide.webp" alt="Strawberry Bangin’ Booch bottle and a full glass with strawberries" width="1086" height="724" sizes="(max-width: 768px) 100vw, 1120px" loading="lazy" />
         <video class="fade-in" data-src="projects/booch/strip-mango.mp4" data-src-sm="projects/booch/strip-mango-960.mp4" data-sm-w="960" data-poster="projects/booch/strip-mango-poster.webp" width="1920" height="704" muted loop playsinline preload="none" aria-label="Mango flavour strip: rows of MANGO scrolling in the mango colourway"></video>
-        <div class="soon solo solo--narrow fade-in" style="aspect-ratio: 712 / 1069; background-image: url(projects/booch/soon-mango-tall-0.webp);" role="img" aria-label="Mango photos coming soon"><span>Coming soon</span></div>
-        <div class="photo-pair fade-in" style="--cols: minmax(0, 1fr) minmax(0, 1fr);">
-          <div class="soon" style="aspect-ratio: 686 / 1029; background-image: url(projects/booch/soon-mango-tall-1.webp);" role="img" aria-label="Mango photos coming soon"><span>Coming soon</span></div>
-          <div class="soon" style="aspect-ratio: 681 / 1021; background-image: url(projects/booch/soon-mango-tall-2.webp);" role="img" aria-label="Mango photos coming soon"><span>Coming soon</span></div>
+        <img class="flavor-top inset fade-in" src="projects/booch/mango-top.webp" alt="A bottle of Mango Bangin’ Booch on a sunlit kitchen counter with rainbow light across the tiles" width="2400" height="1600" srcset="projects/booch/mango-top-1600.webp 1600w, projects/booch/mango-top.webp 2400w" sizes="(max-width: 768px) 225vw, 1036px" loading="lazy" />
+        <div class="split inset fade-in" style="--cols: 639fr 640fr;">
+          <div class="stack">
+            <img style="--f: 519;" src="projects/booch/mango-back.webp" alt="Close-up of the Mango back label: Raw cultures, bold flavor, brewed to offend" width="1600" height="1299" srcset="projects/booch/mango-back-900.webp 900w, projects/booch/mango-back.webp 1600w" sizes="(max-width: 768px) 100vw, 510px" loading="lazy" />
+            <img style="--f: 426;" src="projects/booch/mango-side.webp" alt="Close-up of the Mango side label: Riot in a bottle" width="1600" height="1067" srcset="projects/booch/mango-side-900.webp 900w, projects/booch/mango-side.webp 1600w" sizes="(max-width: 768px) 100vw, 510px" loading="lazy" />
+          </div>
+          <img src="projects/booch/mango-hand.webp" alt="A hand holding a tilted bottle of Mango Bangin’ Booch in the sun" width="1600" height="2400" srcset="projects/booch/mango-hand-900.webp 900w, projects/booch/mango-hand.webp 1600w" sizes="(max-width: 768px) 100vw, 510px" loading="lazy" />
         </div>
-        <div class="soon fade-in" style="aspect-ratio: 1399 / 933; background-image: url(projects/booch/soon-mango-wide.webp);" role="img" aria-label="Mango photos coming soon"><span>Coming soon</span></div>
         <video class="fade-in" data-src="projects/booch/strip-blueberry.mp4" data-src-sm="projects/booch/strip-blueberry-960.mp4" data-sm-w="960" data-poster="projects/booch/strip-blueberry-poster.webp" width="1920" height="704" muted loop playsinline preload="none" aria-label="Blueberry flavour strip: rows of BLUEBERRY scrolling in the blueberry colourway"></video>
-        <div class="soon solo solo--narrow fade-in" style="aspect-ratio: 712 / 1069; background-image: url(projects/booch/soon-blueberry-tall-0.webp);" role="img" aria-label="Blueberry photos coming soon"><span>Coming soon</span></div>
-        <div class="photo-pair fade-in" style="--cols: minmax(0, 1fr) minmax(0, 1fr);">
-          <div class="soon" style="aspect-ratio: 686 / 1029; background-image: url(projects/booch/soon-blueberry-tall-1.webp);" role="img" aria-label="Blueberry photos coming soon"><span>Coming soon</span></div>
-          <div class="soon" style="aspect-ratio: 681 / 1021; background-image: url(projects/booch/soon-blueberry-tall-2.webp);" role="img" aria-label="Blueberry photos coming soon"><span>Coming soon</span></div>
+        <img class="flavor-top inset fade-in" src="projects/booch/blueberry-top.webp" alt="A bottle of Blueberry Bangin’ Booch on a sunlit kitchen counter with rainbow light across the tiles" width="2400" height="1599" srcset="projects/booch/blueberry-top-1600.webp 1600w, projects/booch/blueberry-top.webp 2400w" sizes="(max-width: 768px) 225vw, 1036px" loading="lazy" />
+        <div class="split inset fade-in" style="--cols: 639fr 640fr;">
+          <div class="stack">
+            <img style="--f: 519;" src="projects/booch/blueberry-back.webp" alt="Close-up of the Blueberry label: nutrition facts and barcode" width="1600" height="1299" srcset="projects/booch/blueberry-back-900.webp 900w, projects/booch/blueberry-back.webp 1600w" sizes="(max-width: 768px) 100vw, 510px" loading="lazy" />
+            <img style="--f: 431;" src="projects/booch/blueberry-side.webp" alt="Close-up of the Blueberry side label: Riot in a bottle" width="1600" height="1083" srcset="projects/booch/blueberry-side-900.webp 900w, projects/booch/blueberry-side.webp 1600w" sizes="(max-width: 768px) 100vw, 510px" loading="lazy" />
+          </div>
+          <img src="projects/booch/blueberry-bottle.webp" alt="A bottle of Blueberry Bangin’ Booch leaning in rainbow light" width="1600" height="2402" srcset="projects/booch/blueberry-bottle-900.webp 900w, projects/booch/blueberry-bottle.webp 1600w" sizes="(max-width: 768px) 100vw, 510px" loading="lazy" />
         </div>
-        <div class="soon fade-in" style="aspect-ratio: 1399 / 933; background-image: url(projects/booch/soon-blueberry-wide.webp);" role="img" aria-label="Blueberry photos coming soon"><span>Coming soon</span></div>
         <video class="fade-in" data-src="projects/booch/banner.mp4" data-src-sm="projects/booch/banner-960.mp4" data-sm-w="960" data-poster="projects/booch/banner-poster.webp" width="1920" height="994" muted loop playsinline preload="none" aria-label="Bangin’ Booch logo animation cycling through the strawberry, mango and blueberry colourways"></video>
+        <img class="flavor-top fade-in" src="projects/booch/rainbow-top.webp" alt="A bottle of Rainbow Riot Bangin’ Booch on a sunlit kitchen counter with rainbow light across the tiles" width="2400" height="1600" srcset="projects/booch/rainbow-top-1600.webp 1600w, projects/booch/rainbow-top.webp 2400w" sizes="(max-width: 768px) 225vw, 1120px" loading="lazy" />
+        <div class="split fade-in" style="--cols: 682fr 684fr;">
+          <div class="stack">
+            <img style="--f: 554;" src="projects/booch/rainbow-back.webp" alt="Close-up of the Rainbow Riot label: nutrition facts and barcode" width="1600" height="1299" srcset="projects/booch/rainbow-back-900.webp 900w, projects/booch/rainbow-back.webp 1600w" sizes="(max-width: 768px) 100vw, 552px" loading="lazy" />
+            <img style="--f: 455;" src="projects/booch/rainbow-lips.webp" alt="Close-up of the mouth illustration on the Rainbow Riot label, ringed by the words Refrigerate at all times, warm bottles build pressure" width="1600" height="1066" srcset="projects/booch/rainbow-lips-900.webp 900w, projects/booch/rainbow-lips.webp 1600w" sizes="(max-width: 768px) 100vw, 552px" loading="lazy" />
+          </div>
+          <img src="projects/booch/rainbow-bottle.webp" alt="A bottle of Rainbow Riot Bangin’ Booch seen from above in rainbow light" width="1600" height="2400" srcset="projects/booch/rainbow-bottle-900.webp 900w, projects/booch/rainbow-bottle.webp 1600w" sizes="(max-width: 768px) 100vw, 552px" loading="lazy" />
+        </div>
       </div>
 
       <div class="project-nav fade-in">
