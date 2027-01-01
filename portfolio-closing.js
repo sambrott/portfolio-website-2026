@@ -1,4 +1,4 @@
-/* About + Contact block for the end of every project page.
+/* About + Contact block, then the Archives + Photography previews, for the end of every project page.
    Include right after </main> (before the page's own scripts) together with
    portfolio-closing.css. Copy lives here so every page stays identical. */
 (function () {
@@ -29,6 +29,43 @@
     </div>`;
   main.appendChild(section);
 
+  /* Archives + Photography previews under Contact on every works page, as on the landing page.
+     The landing page has its own copy in index.html (keep the two the same), and archives.html /
+     photography.html are the real thing, so pages that already have an .archives section are skipped.
+     Styles: landing-archives.css, linked in each page's <head>. */
+  if (!document.querySelector('.archives')) {
+    main.style.paddingBottom = '0';                    // the previews bring their own spacing, as on the landing page
+    main.insertAdjacentHTML('afterend', `
+    <section class="archives archives--teaser" aria-label="Archives">
+        <div class="archives-intro fade-in">
+            <h2>Archives</h2>
+                <p>Works I love that don't always fit into their own space</p>
+        </div>
+            <div class="teaser-row fade-in" data-gallery style="--cols: minmax(0, 0.8006fr) minmax(0, 0.6672fr) minmax(0, 0.7500fr); --cols-phone: minmax(0, 0.8006fr) minmax(0, 0.6672fr)">
+                <div class="teaser-item"><img src="projects/archive/ux-dark-3.webp" srcset="projects/archive/ux-dark-3-900.webp 900w, projects/archive/ux-dark-3.webp 1441w" sizes="(max-width: 768px) 50vw, 404px" width="1441" height="1800" loading="lazy" decoding="async" alt="Dark Mode poster" /></div>
+                <div class="teaser-item"><img src="projects/archive/skypond.webp" srcset="projects/archive/skypond-900.webp 900w, projects/archive/skypond.webp 1201w" sizes="(max-width: 768px) 50vw, 337px" width="1201" height="1800" loading="lazy" decoding="async" alt="Sky Pond poster" /></div>
+                <div class="teaser-item"><img src="projects/archive/ink-poster-red.webp" srcset="projects/archive/ink-poster-red-900.webp 900w, projects/archive/ink-poster-red.webp 1350w" sizes="(max-width: 768px) 50vw, 379px" width="1350" height="1800" loading="lazy" decoding="async" alt="Red ink blot poster" /></div>
+            </div>
+        <div class="teaser-more fade-in">
+            <a class="see-more" href="archives.html">See more<span class="visually-hidden"> archives</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+    </section>
+    <section class="archives archives--teaser" aria-label="Photography">
+        <div class="archives-intro fade-in">
+            <h2>Photography</h2>
+                <p>Digital and film photography captured through daily life</p>
+        </div>
+            <div class="teaser-row fade-in" data-gallery style="--cols: minmax(0, 1.5092fr) minmax(0, 1.5075fr) minmax(0, 0.6626fr); --cols-phone: minmax(0, 1.5092fr) minmax(0, 1.5075fr)">
+                <div class="teaser-item"><img src="projects/photography/000401720005.webp" srcset="projects/photography/000401720005-900.webp 900w, projects/photography/000401720005.webp 1565w" sizes="(max-width: 768px) 50vw, 459px" width="1565" height="1037" loading="lazy" decoding="async" alt="Film photo: Neyland Stadium at sunset" /></div>
+                <div class="teaser-item"><img src="projects/photography/img-5427.webp" srcset="projects/photography/img-5427-900.webp 900w, projects/photography/img-5427.webp 1800w" sizes="(max-width: 768px) 50vw, 459px" width="1800" height="1194" loading="lazy" decoding="async" alt="Graffiti-covered box truck in a parking lot" /></div>
+                <div class="teaser-item"><img src="projects/photography/000401720010.webp" srcset="projects/photography/000401720010-900.webp 900w, projects/photography/000401720010.webp 1037w" sizes="(max-width: 768px) 50vw, 202px" width="1037" height="1565" loading="lazy" decoding="async" alt="Film photo: two friends in orange in the stands" /></div>
+            </div>
+        <div class="teaser-more fade-in">
+            <a class="see-more" href="photography.html">See more<span class="visually-hidden"> photography</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+    </section>`);
+  }
+
   const labels = document.createElement('script');   // hover names under the contact icons
   labels.src = 'portfolio-contact-labels.js?v=20261222d';
   document.body.appendChild(labels);
@@ -37,6 +74,7 @@
     const footer = document.createElement('footer');
     footer.className = 'closing-footer';
     footer.textContent = 'sam.brott © All Rights Reserved.';
-    main.insertAdjacentElement('afterend', footer);
+    const previews = document.querySelectorAll('.archives--teaser');
+    (previews[previews.length - 1] || main).insertAdjacentElement('afterend', footer);
   }
 })();
