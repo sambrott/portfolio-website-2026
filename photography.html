@@ -422,13 +422,24 @@
             </div>
         </article>
 
-        <article class="archive-project archive-project--photos" aria-labelledby="color-transparency-title">
+        <article class="archive-project archive-project--photos" aria-labelledby="kodak-charmera-title">
             <div class="archive-copy fade-in">
-                <h3 id="color-transparency-title">Color Transparency</h3>
-                <p>My research on the interaction between light and color, through the use of transparent film. I took family film slides from the 1960-90’s and adapted them into mediums like posters, books, motion and furniture, helping me learn more about where I come from and how I can tell that story.</p>
+                <h3 id="kodak-charmera-title">Kodak Charmera</h3>
+                <p>This keychain-sized 2.4 megapixel camera makes it a challenge to take good photos, but super easy to have a good time trying. The camera itself is the novelty and is sure to get everyone excited the first time they see it.</p>
             </div>
             <div class="archive-media">
-                <div class="archive-solo archive-solo--half fade-in"><video poster="projects/photography/ux-anim-poster.webp" width="1200" height="1600" muted loop playsinline webkit-playsinline autoplay preload="metadata" aria-label="Animated poster in orange and yellow flames"><source src="projects/photography/ux-anim-720.mp4" media="(max-width: 768px)" type="video/mp4" /><source src="projects/photography/ux-anim.mp4" type="video/mp4" /></video></div>
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 0.8fr) minmax(0, 0.75fr)">
+                    <video data-src="projects/photography/charmera.mp4" data-src-sm="projects/photography/charmera-720.mp4" data-poster="projects/photography/charmera-poster.webp" width="1200" height="1500" muted loop playsinline webkit-playsinline preload="none" aria-label="The red Kodak Charmera keychain camera, front and back, its screen flipping through photos"></video>
+                    <video poster="projects/photography/ux-anim-poster.webp" width="1200" height="1600" muted loop playsinline webkit-playsinline autoplay preload="metadata" aria-label="Animated Kodak Charmera poster in flame reds and yellows"><source src="projects/photography/ux-anim-720.mp4" media="(max-width: 768px)" type="video/mp4" /><source src="projects/photography/ux-anim.mp4" type="video/mp4" /></video>
+                </div>
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1fr) minmax(0, 1fr)">
+                    <video data-src="projects/photography/charmera-subway.mp4" data-src-sm="projects/photography/charmera-subway-720.mp4" data-poster="projects/photography/charmera-subway-poster.webp" width="1280" height="960" muted loop playsinline webkit-playsinline preload="none" aria-label="Charmera video: a New York subway train pulling in and its doors opening"></video>
+                    <video data-src="projects/photography/charmera-tvs.mp4" data-src-sm="projects/photography/charmera-tvs-720.mp4" data-poster="projects/photography/charmera-tvs-poster.webp" width="1280" height="960" muted loop playsinline webkit-playsinline preload="none" aria-label="Charmera video: a tower of old televisions in a shop window"></video>
+                </div>
+                <div class="archive-pair fade-in" style="--cols: minmax(0, 1fr) minmax(0, 1fr)">
+                    <video data-src="projects/photography/charmera-screens.mp4" data-src-sm="projects/photography/charmera-screens-720.mp4" data-poster="projects/photography/charmera-screens-poster.webp" width="1280" height="960" muted loop playsinline webkit-playsinline preload="none" aria-label="Charmera video: a large two-sided video screen in a gallery"></video>
+                    <video data-src="projects/photography/charmera-park.mp4" data-src-sm="projects/photography/charmera-park-720.mp4" data-poster="projects/photography/charmera-park-poster.webp" width="1280" height="960" muted loop playsinline webkit-playsinline preload="none" aria-label="Charmera video: sparrows on a park fence"></video>
+                </div>
             </div>
         </article>
     </section>
@@ -472,6 +483,26 @@
             });
         }, { threshold: 0.1 });
         fadeElements.forEach(el => observer.observe(el));
+
+        // Charmera videos: load and play near the screen, pause away from it; phones and standard screens get the 720 copy
+        const lazyVideos = document.querySelectorAll('.archive-media video[data-src]');
+        const phone = matchMedia('(max-width: 768px)').matches;
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(({ target: v, isIntersecting }) => {
+                if (isIntersecting) {
+                    if (!v.src) v.src = phone || v.clientWidth * devicePixelRatio <= 760 ? v.dataset.srcSm : v.dataset.src;
+                    v.play().catch(() => {});
+                } else if (v.src) {
+                    v.pause();
+                }
+            });
+        }, { rootMargin: '300px 0px' });
+        const posterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(({ target: v, isIntersecting }) => {
+                if (isIntersecting) { v.poster = v.dataset.poster; posterObserver.unobserve(v); }
+            });
+        }, { rootMargin: '900px 0px' });
+        lazyVideos.forEach((v) => { videoObserver.observe(v); posterObserver.observe(v); });
 
         // Mobile nav
         function openMobileNav() {
