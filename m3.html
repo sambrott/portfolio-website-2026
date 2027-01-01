@@ -228,6 +228,7 @@
             .marquee-track { flex-direction: column; width: auto; gap: 12px; animation: none; }
             .content .marquee-track img { width: 100%; margin-right: 0; will-change: auto; }
             .content .marquee-track img[data-dup] { display: none; }
+            .content .marquee-track img.phone-first { order: -1; }   /* the two Miggie ads lead the stack on phones */
         }
 
         /* Viewer format switch */
@@ -563,8 +564,8 @@
         }
     </style>
       <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css" />
-    <link rel="stylesheet" href="portfolio-zoom.css?v=20261227b" />
-    <script type="module" src="portfolio-zoom.js?v=20261227b"></script>
+    <link rel="stylesheet" href="portfolio-zoom.css?v=20261228a" />
+    <script type="module" src="portfolio-zoom.js?v=20261228c"></script>
 </head>
   <body>
     <header id="main-header">
@@ -692,8 +693,8 @@
               <img src="projects/m3/miggie-neighbor-45.webp" data-formats="projects/m3/miggie-neighbor.webp|projects/m3/miggie-neighbor-45.webp|projects/m3/miggie-neighbor-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Hi neighbor! Let’s talk mortgages" width="1200" height="1518" srcset="projects/m3/miggie-neighbor-45-700.webp 700w, projects/m3/miggie-neighbor-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
               <img src="projects/m3/miggie-rate-45.webp" data-formats="projects/m3/miggie-rate.webp|projects/m3/miggie-rate-45.webp|projects/m3/miggie-rate-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Here’s what your rate actually means" width="1200" height="1518" srcset="projects/m3/miggie-rate-45-700.webp 700w, projects/m3/miggie-rate-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
               <img src="projects/m3/miggie-delivered-45.webp" data-formats="projects/m3/miggie-delivered.webp|projects/m3/miggie-delivered-45.webp|projects/m3/miggie-delivered-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Peace of mind, delivered" width="1200" height="1518" srcset="projects/m3/miggie-delivered-45-700.webp 700w, projects/m3/miggie-delivered-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
-              <img src="projects/m3/miggie-experience-45.webp" data-formats="projects/m3/miggie-experience.webp|projects/m3/miggie-experience-45.webp|projects/m3/miggie-experience-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Local expertise. Personal service. Better mortgage experience." width="1200" height="1518" srcset="projects/m3/miggie-experience-45-700.webp 700w, projects/m3/miggie-experience-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
-              <img src="projects/m3/mig-info-45.webp" data-formats="projects/m3/mig-info.webp|projects/m3/mig-info-45.webp|projects/m3/mig-info-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Fast pre-approvals, local underwriters, competitive rates" width="1200" height="1518" srcset="projects/m3/mig-info-45-700.webp 700w, projects/m3/mig-info-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+              <img class="phone-first" src="projects/m3/miggie-experience-45.webp" data-formats="projects/m3/miggie-experience.webp|projects/m3/miggie-experience-45.webp|projects/m3/miggie-experience-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Local expertise. Personal service. Better mortgage experience." width="1200" height="1518" srcset="projects/m3/miggie-experience-45-700.webp 700w, projects/m3/miggie-experience-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
+              <img class="phone-first" src="projects/m3/mig-info-45.webp" data-formats="projects/m3/mig-info.webp|projects/m3/mig-info-45.webp|projects/m3/mig-info-916.webp" alt="Mortgage Investors Group ad with Miggie the koala: Fast pre-approvals, local underwriters, competitive rates" width="1200" height="1518" srcset="projects/m3/mig-info-45-700.webp 700w, projects/m3/mig-info-45.webp 1200w" sizes="(max-width: 768px) 60vw, 521px" loading="lazy" />
             </div>
           </div>
       </div>

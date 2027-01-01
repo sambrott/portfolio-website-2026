@@ -75,9 +75,9 @@ function multiData(el) {
   if (!(format >= 0 && format < formats.length)) format = 0;
   let color = 0;
   if (colors) color = Math.max(0, colors.indexOf(document.documentElement.getAttribute('data-theme') === 'light' ? 'Orange' : 'White'));
-  const W = 1600;
+  const W = 2400;
   return { type: 'multi', video, sets, colors, formats, format, color, alt: el.getAttribute('alt') || el.getAttribute('aria-label') || '',
-           width: W, height: Math.round(W / formats[format][1]), element: el };
+           width: W, height: Math.round(W / formats[format][1]), element: el, thumbCropped: coverFit(el) };
 }
 
 /* A video: the full-size source on laptops, the phone copy on phones. Its real size, scaled up to fill a big screen. */
@@ -90,9 +90,9 @@ function videoData(v) {
   let w = v.videoWidth || +v.getAttribute('width');
   let h = v.videoHeight || +v.getAttribute('height');
   if (!w || !h) { const r = v.getBoundingClientRect(); w = r.width; h = r.height; }
-  const k = Math.max(1, 1600 / Math.max(w, h));
+  const k = Math.max(1, 2400 / Math.max(w, h));       // sized up so it fills the frame like the photos
   return { type: 'video', videoSrc: src, poster: v.getAttribute('poster') || v.dataset.poster || '', width: Math.round(w * k), height: Math.round(h * k),
-           alt: v.getAttribute('aria-label') || '', element: v };
+           alt: v.getAttribute('aria-label') || '', element: v, thumbCropped: coverFit(v) };
 }
 
 /* An angled detail crop: the same frame, larger, with the full-size picture inside. */
@@ -131,7 +131,49 @@ function imageData(img) {
     src = src.replace('/image/upload/', `/image/upload/f_auto,q_auto:good,c_limit,w_${cap},h_${cap}/`);
     w = Math.round(W * k);
   }
-  return { src, width: w, height: Math.round(w * ratio), alt: img.alt, msrc: img.currentSrc || img.src, element: img };
+  /* Small originals are sized up, so every photo opens at the same full frame (the viewer never enlarges past this size). */
+  const k = Math.max(1, 2400 / Math.max(w, w * ratio));
+  w = Math.round(w * k);
+  return { src, width: w, height: Math.round(w * ratio), alt: img.alt, msrc: img.currentSrc || img.src, element: img, thumbCropped: coverFit(img) };
+}
+
+/* A thumbnail cropped by object-fit: cover, so the zoom starts from the part the page shows. */
+function coverFit(el) {
+  return getComputedStyle(el).objectFit === 'cover';
+}
+
+/* The frame a page video is showing, drawn once, so the viewer can zoom out of it before its own copy plays. */
+function snapshot(v) {
+  if (!(v instanceof HTMLVideoElement) || v.readyState < 2 || !v.videoWidth) return null;
+  try {
+    const k = Math.min(1, 1280 / v.videoWidth);
+    const c = document.createElement('canvas');
+    c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    c.className = 'pswp__snap';
+    return c;
+  } catch (e) { return null; }
+}
+
+/* What the opening zoom shows until the viewer's own copy is ready: the page's frame, poster or picture. */
+function prepareOpening(d) {
+  const el = d.element;
+  if (!el) return;
+  if (d.type === 'video' || (d.type === 'multi' && d.video)) {
+    d.snap = snapshot(el);
+    if (!d.snap && (el.getAttribute('poster') || el.dataset.poster)) d.msrc = el.getAttribute('poster') || el.dataset.poster;
+    d.startAt = el.currentTime || 0;
+  } else if (d.type === 'multi') {
+    d.msrc = el.currentSrc || el.src;
+  }
+}
+
+/* Wait (briefly) until a picture is decoded, so the zoom never starts on an empty frame. */
+function decoded(src, ms) {
+  if (!src) return Promise.resolve();
+  const im = new Image();
+  im.src = src;
+  return Promise.race([im.decode ? im.decode().catch(() => {}) : Promise.resolve(), new Promise((r) => setTimeout(r, ms))]);
 }
 
 function itemData(el) {
@@ -168,6 +210,11 @@ function gallery(el) {
   const pool = block
     ? Array.from(block.querySelectorAll('img, video, .tilt-crop')).filter((x) => isItem(x, true))
     : Array.from(document.querySelectorAll(MEDIA)).filter((x) => !x.closest('[data-gallery]') && !x.closest(AWARD) && isItem(x));
+  /* on phones, swipe in the order the page shows (stacks there can be reordered with CSS order) */
+  if (matchMedia('(max-width: 768px)').matches) {
+    const pos = new Map(pool.map((x) => { const r = x.getBoundingClientRect(); return [x, [r.top, r.left]]; }));
+    pool.sort((a, b) => (pos.get(a)[0] - pos.get(b)[0]) || (pos.get(a)[1] - pos.get(b)[1]));
+  }
   return { data: pool.map(itemData), index: Math.max(0, pool.indexOf(el)) };
 }
 
@@ -261,6 +308,16 @@ function bottomRoom(data, vw) {
   return 20;
 }
 
+/* Put the page's frame in the slide's placeholder, and drop it once the viewer's own copy shows. */
+function holdSnapshot(content, d, media) {
+  const ph = content.placeholder && content.placeholder.element;
+  if (ph && d.snap && ph.tagName === 'DIV') { ph.classList.add('pswp__img--snap'); ph.appendChild(d.snap); }
+  const done = () => content.removePlaceholder();
+  if (media instanceof HTMLVideoElement) media.addEventListener('playing', done, { once: true });
+  else if (media instanceof HTMLImageElement && !media.complete) media.addEventListener('load', done, { once: true });
+  else done();
+}
+
 function makeVideo(src, poster, alt) {
   const v = document.createElement('video');
   Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto' });
@@ -273,9 +330,16 @@ function makeVideo(src, poster, alt) {
 
 /* ---------- open ---------- */
 
-function open(clicked) {
+let opening = false;
+async function open(clicked, shown) {
+  if (opening || document.querySelector('.pswp')) return;
   const { data, index } = gallery(clicked);
   if (!data.length) return;
+  const first = data[index];
+  if (shown && shown !== clicked && bigEnough(shown)) first.element = shown;   // a marquee copy: zoom out of the one clicked
+  prepareOpening(first);
+  opening = true;
+  try { await decoded(first.msrc, 400); } finally { opening = false; }
   const pswp = new PhotoSwipe({
     dataSource: data,
     index,
@@ -296,7 +360,7 @@ function open(clicked) {
     paddingFn: (vp, item) => ({ top: 20, bottom: bottomRoom(item, vp.x), left: 0, right: 0 }),
   });
   pswp.addFilter('thumbEl', (el, d) => (d.element && d.element.isConnected && bigEnough(d.element) ? d.element : el));
-  pswp.addFilter('useContentPlaceholder', (use, content) => (content.type === 'image' ? use : false));
+  pswp.addFilter('useContentPlaceholder', () => true);                 // every kind of slide zooms out of the page
   pswp.addFilter('isContentZoomable', (z, content) => (content.type === 'crop' ? true : z));
 
   /* Switches and award text live in the viewer's own UI layer. */
@@ -321,6 +385,8 @@ function open(clicked) {
       const v = makeVideo(d.videoSrc, d.poster, d.alt);
       v.className = 'pswp__video';
       v.addEventListener('click', () => { v.paused ? v.play().catch(() => {}) : v.pause(); });
+      if (d.startAt) v.addEventListener('loadedmetadata', () => { try { v.currentTime = d.startAt % (v.duration || Infinity); } catch (err) { /* ignore */ } }, { once: true });
+      holdSnapshot(content, d, v);
       content.element = v;
       content.state = 'loaded';
       /* Correct the size if the page had not loaded the video's own dimensions yet. */
@@ -357,12 +423,19 @@ function open(clicked) {
       });
       if (d.video) {
         /* start every version together once all can play, then hold them together */
+        /* pick up where the page's copy was, so the opening frame carries straight on */
+        const at = (x) => (d.startAt || 0) % (x.duration || Infinity);
+        content.layers.forEach((v) => v.addEventListener('loadedmetadata', () => { if (d.startAt) v.currentTime = at(v); }, { once: true }));
         let ready = 0;
         content.layers.forEach((v) => v.addEventListener('canplay', function go() {
           v.removeEventListener('canplay', go);
-          if (++ready === content.layers.length) content.layers.forEach((x) => { x.currentTime = 0; if (content.isActive) x.play().catch(() => {}); });
+          if (++ready === content.layers.length) {
+            const lead = content.layers[activeLayer(d)];
+            content.layers.forEach((x) => { if (x !== lead) x.currentTime = lead.currentTime; if (content.isActive) x.play().catch(() => {}); });
+          }
         }));
       }
+      holdSnapshot(content, d, content.layers[activeLayer(d)]);
       content.element = box;
       content.state = 'loaded';
       showLayer(pswp, content);
@@ -376,9 +449,23 @@ function open(clicked) {
       copy.removeAttribute('style');
       copy.classList.add('pswp__crop');
       const pic = copy.querySelector('img');
-      if (pic) { pic.removeAttribute('srcset'); pic.removeAttribute('sizes'); pic.loading = 'eager'; pic.draggable = false; }
+      if (pic) {
+        const page = d.crop.querySelector('img');
+        const full = pic.getAttribute('src');
+        pic.removeAttribute('srcset'); pic.removeAttribute('sizes'); pic.loading = 'eager'; pic.draggable = false;
+        /* show the copy the page already decoded, then the full-size one once it has loaded */
+        if (page && page.currentSrc && page.currentSrc !== pic.src) {
+          pic.src = page.currentSrc;
+          const pre = new Image();
+          pre.onload = () => { pic.src = full; };
+          pre.src = full;
+        }
+      }
       content.element = copy;
       content.state = 'loaded';
+      /* the frame itself zooms out of the page (it is in place before the opening animation) */
+      if (content.placeholder && content.placeholder.element) content.placeholder.element.style.display = 'none';
+      if (content.slide && content.slide.container && !copy.parentNode) content.slide.container.appendChild(copy);
     }
   });
 
@@ -410,5 +497,6 @@ document.addEventListener('click', (e) => {
   if (!(el.matches(AWARD) || isItem(el, !!el.closest('[data-gallery]')))) return;
   e.preventDefault();
   e.stopImmediatePropagation();
-  open(el);
+  const shown = e.target instanceof Element ? e.target.closest('.tilt-crop, img, video') : null;
+  open(el, shown);
 }, true);
