@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="portfolio-header.css?v=20261223a" />
     <link rel="stylesheet" href="portfolio-grain.css" />
     <script src="portfolio-rag.js" defer></script>
-    <link rel="stylesheet" href="portfolio-closing.css?v=20261223a" />
+    <link rel="stylesheet" href="portfolio-closing.css?v=20270102a" />
     <link rel="stylesheet" href="landing-archives.css?v=20261231a" />
     <link rel="stylesheet" href="portfolio-viewer.css?v=20261222c" />
     <title>Bangin’ Booch | sam.brott</title>
@@ -478,6 +478,7 @@
             .section-head h2 { font-size: 28px; }
             .section-head p { font-size: 17px; }
             .three-col { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            .content .lead-banner { aspect-ratio: 1920 / 994; }
             .project-nav { margin-top: 40px; gap: 16px; }
             .project-nav a { font-size: 14px; }
             .lightbox-nav { width: 44px; height: 44px; font-size: 20px; }
@@ -498,8 +499,8 @@
         }
     </style>
       <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css" />
-    <link rel="stylesheet" href="portfolio-zoom.css?v=20261228a" />
-    <script type="module" src="portfolio-zoom.js?v=20270101a"></script>
+    <link rel="stylesheet" href="portfolio-zoom.css?v=20270102a" />
+    <script type="module" src="portfolio-zoom.js?v=20270102a"></script>
 </head>
   <body>
     <header id="main-header">
@@ -541,7 +542,7 @@
       </section>
 
       <div class="content">
-        <video class="fade-in" data-src="projects/booch/narrow.mp4" data-src-sm="projects/booch/narrow-960.mp4" data-sm-w="960" data-poster="projects/booch/narrow-poster.webp" width="1920" height="704" muted loop playsinline preload="none" aria-label="Rows of BANGIN with BOOCH! slamming across, cycling through the strawberry, mango and blueberry colourways"></video>
+        <video class="lead-banner fade-in" data-src="projects/booch/narrow.mp4" data-src-sm="projects/booch/narrow-960.mp4" data-sm-w="960" data-poster="projects/booch/narrow-poster.webp" width="1920" height="704" data-phone-src="projects/booch/banner-960.mp4" data-phone-poster="projects/booch/banner-poster.webp" muted loop playsinline preload="none" aria-label="Rows of BANGIN with BOOCH! slamming across, cycling through the strawberry, mango and blueberry colourways"></video>
         <img class="fade-in" src="projects/booch/flight.webp?v=2" alt="The four flavours of Bangin’ Booch, Strawberry, Rainbow Riot, Blueberry and Mango, lined up on a sunlit kitchen counter" width="2400" height="2337" srcset="projects/booch/flight-1200.webp?v=2 1200w, projects/booch/flight.webp?v=2 2400w" sizes="(max-width: 768px) 100vw, 1120px" loading="lazy" />
         <video class="fade-in" data-src="projects/booch/strip-strawberry.mp4" data-src-sm="projects/booch/strip-strawberry-960.mp4" data-sm-w="960" data-poster="projects/booch/strip-strawberry-poster.webp" width="1920" height="704" muted loop playsinline preload="none" aria-label="Strawberry flavour strip: rows of STRAWBERRY scrolling in pink and green"></video>
         <img class="solo solo--narrow fade-in" src="projects/booch/bang.webp" alt="A bottle of Strawberry Bangin’ Booch and a glass over strawberries, in front of a BANG comic burst" width="724" height="1086" sizes="(max-width: 768px) 100vw, 570px" loading="lazy" />
@@ -580,8 +581,8 @@
       </div>
 
       <div class="project-nav fade-in">
-        <a href="bottlecap.html" class="prev-project">← Back: Coors Banquet</a>
-        <a href="color-transparency.html" class="next-project">Next: Color Transparency →</a>
+        <a href="bottlecap.html" class="prev-project"><span class="nav-way"><span class="nav-arrow" aria-hidden="true">←</span> Back</span> <span class="nav-title">Coors Banquet</span></a>
+        <a href="color-transparency.html" class="next-project"><span class="nav-way">Next <span class="nav-arrow" aria-hidden="true">→</span></span> <span class="nav-title">Color Transparency</span> <span class="nav-arrow" aria-hidden="true">→</span></a>
       </div>
     </main>
     <script src="portfolio-closing.js?v=20261231b"></script>
@@ -652,6 +653,11 @@
 
         // Animations: load when near the screen (smaller files on phones), play only while visible
         const videos = Array.from(document.querySelectorAll('.content video'));
+        if (phone) videos.filter((v) => v.dataset.phoneSrc).forEach((v) => {   // phones: the taller banner in place of the narrow strip
+            v.dataset.src = v.dataset.srcSm = v.dataset.phoneSrc;
+            v.dataset.poster = v.dataset.phonePoster;
+            v.width = 1920; v.height = 994;
+        });
         const videoObserver = new IntersectionObserver((entries) => {
             entries.forEach(({ target: v, isIntersecting }) => {
                 if (isIntersecting) {

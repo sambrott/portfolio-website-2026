@@ -96,15 +96,36 @@
   .closing-footer { padding: 40px 16px; }
 }
 
-/* Back / Next, 30% larger than the pages' own 15px (14px under 768) */
-main .project-nav a { font-size: 19.5px; }
+/* Back / Next: a band of its own between two lines, so it isn't scrolled past.
+   Web: one line each, "← Back  Title" and "Next  Title →".
+   Under 769: the arrow and Back / Next on the first line, the title below it; Next sits on the right edge. */
+main .project-nav {
+  box-sizing: border-box;
+  margin-top: 80px;
+  padding-top: 56px;
+  border-top: 1px solid var(--border);
+  gap: 40px;
+}
+main .project-nav + .closing, main + .closing { margin-top: 56px; }
+main .project-nav a { display: flex; align-items: baseline; gap: 0.5em; font-size: 20px; line-height: 1.25; }
+.nav-way { color: var(--text-muted); white-space: nowrap; }
+.nav-title { font-weight: 700; letter-spacing: -0.02em; }
+.next-project .nav-way .nav-arrow { display: none; }      /* web: Next's arrow follows the title */
+
 @media (max-width: 768px) {
-  main .project-nav a { font-size: 18.2px; }
+  main .project-nav { margin-top: 48px; padding-top: 32px; gap: 24px; align-items: flex-start; }
+  main .project-nav + .closing, main + .closing { margin-top: 40px; }
+  main .project-nav a { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 20px; }
+  main .project-nav .next-project { align-items: flex-end; text-align: right; }
+  .nav-way { font-size: 17px; }
+  .nav-title { text-wrap: balance; }
+  .next-project > .nav-arrow { display: none; }
+  .next-project .nav-way .nav-arrow { display: inline; }
+  /* Contact: the icon names take less room on phones, so the block doesn't end in a gap */
+  .closing-contact .icon-label { margin: 8px 0 -24px; font-size: 22px; }
 }
 
 @media (max-width: 480px) {
-  main .project-nav { gap: 16px; align-items: flex-start; }
-  main .project-nav a { font-size: 16.9px; letter-spacing: -0.01em; white-space: normal; max-width: calc(50% - 8px); text-wrap: balance; }   /* at this size two names can't share a line: each wraps in its own half */
   .closing h2 { font-size: 24px; }
   .closing-photo { width: 256px; }
 }

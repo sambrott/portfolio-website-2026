@@ -1,7 +1,8 @@
 /* Zoomable media viewer, every page (BRAND_SYSTEM.md). One viewer for every photo, video and GIF.
-   Clicking a piece opens it in PhotoSwipe (vendor/photoswipe, MIT): pinch, double-tap,
+   Clicking a piece opens it in PhotoSwipe (vendor/photoswipe, MIT): pinch, click or tap,
    scroll wheel or the zoom button to zoom, drag to pan, swipe or arrows between pieces, Esc to close.
-   - Videos and GIFs play muted and looping (like on the page), pause when you swipe away; a tap pauses / plays.
+   - A click or tap zooms in on that spot, and again zooms out: photos, videos and crops alike. The zoom shows as a % by the counter.
+   - Videos and GIFs play muted and looping (like on the page) and keep playing while zoomed; they pause when you swipe away.
    - Videos marked data-sound play with their sound here (and only here), stopping when you swipe away or close.
      Their volume is set in the files, since iPhones ignore volume set by a page.
    - Ads made in several formats (data-formats) get 1:1 / 4:5 / 9:16 buttons, and ads made in two
@@ -342,6 +343,29 @@ function playSlide(v, sound) {
   });
 }
 
+/* ---------- zoom ---------- */
+
+/* First zoom. Laptops: full detail (1:1), or 2.5x for small images. Phones: 3x the opening size;
+   a page can set its own amount with <body data-phone-zoom="4.9"> (Hot Sauce). */
+function firstZoom(z) {
+  if (phone()) return z.fit * (+document.body.dataset.phoneZoom || 3);
+  return Math.min(4, Math.max(1, z.fit * 2.5));
+}
+
+/* Zoom in on a point, or back out. A second tap right after the first is ignored, so a double tap zooms once. */
+function zoomAt(pswp, point) {
+  const now = performance.now();
+  if (now - (pswp.lastZoom || -1e4) < 350 || !pswp.currSlide || !pswp.currSlide.isZoomable()) return;
+  pswp.lastZoom = now;
+  pswp.currSlide.toggleZoom(point);
+}
+
+/* Phones: pictures already fill the width, so there is little to grow. The tapped one dips first, then springs open from there. */
+function pressDip(el) {
+  if (!el || !el.animate || !phone() || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  return el.animate([{ scale: '1' }, { scale: '0.86' }], { duration: 130, easing: 'ease-out', fill: 'forwards' });
+}
+
 /* ---------- open ---------- */
 
 let opening = false;
@@ -353,20 +377,23 @@ async function open(clicked, shown) {
   if (shown && shown !== clicked && bigEnough(shown)) first.element = shown;   // a marquee copy: zoom out of the one clicked
   prepareOpening(first);
   opening = true;
-  try { await decoded(first.msrc, 400); } finally { opening = false; }
+  const dip = pressDip(first.element);
+  try { await Promise.all([decoded(first.msrc, 400), dip && dip.finished.catch(() => {})]); } finally { opening = false; }
   const pswp = new PhotoSwipe({
     dataSource: data,
     index,
     bgOpacity: 0.95,
     showHideAnimationType: 'zoom',
-    maxZoomLevel: 4,
-    secondaryZoomLevel: (z) => Math.min(4, Math.max(1, z.fit * 2.5)),   // first zoom: full detail (1:1), or 2.5x for small images
+    showAnimationDuration: phone() ? 420 : 333,
+    maxZoomLevel: (z) => (phone() ? z.fit * 6 : 4),
+    secondaryZoomLevel: firstZoom,
     wheelToZoom: true,                     // scroll wheel / trackpad pinch zooms, like a map
     imageClickAction: 'zoom',
+    doubleTapAction: false,                // a single tap zooms, with no wait for a second one
     tapAction: (pt, e) => {
       const t = e.target instanceof Element ? e.target : null;
-      if (!t || t instanceof HTMLVideoElement || t.closest('.pswp-switch, .pswp-caption')) return;   // videos pause / play themselves
-      if (t.closest('.pswp__img, .pswp__crop, .pswp__multi')) pswp.element.classList.toggle('pswp--ui-visible');
+      if (!t || t instanceof HTMLVideoElement || t.closest('.pswp-switch, .pswp-caption, .pswp__crop, .pswp__multi')) return;   // these zoom through the click handler below
+      if (t.closest('.pswp__img')) zoomAt(pswp, pt);
       else pswp.close();
     },
     bgClickAction: 'close',                // a click in the dark area closes it (site rule)
@@ -375,10 +402,20 @@ async function open(clicked, shown) {
   });
   pswp.addFilter('thumbEl', (el, d) => (d.element && d.element.isConnected && bigEnough(d.element) ? d.element : el));
   pswp.addFilter('useContentPlaceholder', () => true);                 // every kind of slide zooms out of the page
-  pswp.addFilter('isContentZoomable', (z, content) => (content.type === 'crop' ? true : z));
+  pswp.addFilter('isContentZoomable', (z, content) => (['crop', 'video', 'multi'].includes(content.type) ? true : z));
+  /* The library drops its zoom animations when a phone has Reduce Motion on; here they are kept (Sam's call, 2027-01-02). */
+  pswp.options.showHideAnimationType = 'zoom';
+  pswp.options.zoomAnimationDuration = 333;
 
   /* Switches and award text live in the viewer's own UI layer. */
   pswp.on('uiRegister', () => {
+    pswp.ui.registerElement({                                          // "100%" beside the counter: 100 is the whole piece on screen
+      name: 'zoom-level', order: 6, isButton: false, tagName: 'div', className: 'pswp__zoom-level',
+      onInit: (el) => {
+        const show = () => { const s = pswp.currSlide; if (s && s.zoomLevels.initial) el.textContent = Math.round(s.currZoomLevel / s.zoomLevels.initial * 100) + '%'; };
+        pswp.on('zoomPanUpdate', show); pswp.on('change', show);
+      },
+    });
     pswp.ui.registerElement({
       name: 'switches', appendTo: 'root', order: 9, isButton: false, tagName: 'div', className: 'pswp-switch',
       onInit: (el) => { pswp.switchBar = el; el.hidden = true; pswp.on('change', () => renderSwitches(pswp)); },
@@ -398,7 +435,7 @@ async function open(clicked, shown) {
       e.preventDefault();
       const v = makeVideo(d.videoSrc, d.poster, d.alt);
       v.className = 'pswp__video';
-      v.addEventListener('click', () => { v.paused || v.soundBlocked ? playSlide(v, d.sound) : v.pause(); });
+      v.addEventListener('click', () => { if (v.paused || v.soundBlocked) playSlide(v, d.sound); });   // the same click zooms, below
       if (d.startAt) v.addEventListener('loadedmetadata', () => { try { v.currentTime = d.startAt % (v.duration || Infinity); } catch (err) { /* ignore */ } }, { once: true });
       holdSnapshot(content, d, v);
       content.element = v;
@@ -423,10 +460,6 @@ async function open(clicked, shown) {
         let m;
         if (d.video) {
           m = makeVideo(src, '', d.alt);
-          m.addEventListener('click', () => {
-            const all = content.layers;
-            if (all[activeLayer(d)].paused) all.forEach((x) => x.play().catch(() => {})); else all.forEach((x) => x.pause());
-          });
         } else {
           m = document.createElement('img');
           m.alt = d.alt; m.decoding = 'async'; m.src = src;
@@ -503,6 +536,18 @@ async function open(clicked, shown) {
     vids.forEach((v) => { v.pause(); v.removeAttribute('src'); v.load(); });
   });
   pswp.init();
+
+  if (dip) pswp.on('openingAnimationEnd', () => dip.cancel());
+  if (dip) pswp.on('destroy', () => dip.cancel());
+
+  /* Videos, format pieces and crops zoom like photos. A drag that ends on one is a pan, not a click. */
+  let down = null;
+  pswp.element.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; }, true);
+  pswp.element.addEventListener('click', (e) => {
+    if (!(e.target instanceof Element) || !e.target.closest('.pswp__video, .pswp__multi, .pswp__crop')) return;
+    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) return;
+    zoomAt(pswp, { x: e.clientX, y: e.clientY });
+  });
 }
 
 /* Capture phase: runs before the page's own click handlers, so they never open the old viewer. */

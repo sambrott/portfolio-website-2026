@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="portfolio-header.css?v=20261223a" />
     <link rel="stylesheet" href="portfolio-grain.css" />
     <script src="portfolio-rag.js" defer></script>
-    <link rel="stylesheet" href="portfolio-closing.css?v=20261223a" />
+    <link rel="stylesheet" href="portfolio-closing.css?v=20270102a" />
     <link rel="stylesheet" href="landing-archives.css?v=20261231a" />
     <link rel="stylesheet" href="portfolio-viewer.css?v=20261222c" />
     <title>Coors Banquet | sam.brott</title>
@@ -303,6 +303,9 @@
         .lightbox-prev { left: 20px; }
         .lightbox-next { right: 20px; }
 
+        .site-note { margin-top: 44px; font-size: 20px; line-height: 1.5; color: var(--text-muted); max-width: 570px; text-wrap: pretty; }
+        @media (max-width: 768px) { .site-note { margin-top: 28px; font-size: 17px; } }
+
         .banquet-hero {
             position: relative;
             background-color: #AE122A;
@@ -570,8 +573,8 @@
         }
     </style>
       <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css" />
-    <link rel="stylesheet" href="portfolio-zoom.css?v=20261228a" />
-    <script type="module" src="portfolio-zoom.js?v=20270101a"></script>
+    <link rel="stylesheet" href="portfolio-zoom.css?v=20270102a" />
+    <script type="module" src="portfolio-zoom.js?v=20270102a"></script>
 </head>
   <body>
     <header id="main-header">
@@ -617,6 +620,7 @@
           <source media="(max-width: 768px)" src="https://res.cloudinary.com/dz9d0grpe/video/upload/f_mp4,vc_h264,q_auto:good,c_limit,w_900/v1770047293/Banquet_Anim._V6_copy_2_yzkdab.mp4" type="video/mp4" />
           <source src="https://res.cloudinary.com/dz9d0grpe/video/upload/v1770047293/Banquet_Anim._V6_copy_2_yzkdab.mp4" type="video/mp4" />
         </video>
+        <p class="site-note fade-in">This website tells the history of the banquet beer and the family that created it.</p>
         <a href="https://banquetbottlecaps.com" target="_blank" rel="noopener noreferrer" class="banquet-hero fade-in">
             <svg class="banquet-hero__external-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -645,8 +649,8 @@
       </div>
 
       <div class="project-nav fade-in">
-        <a href="rehearsal.html" class="prev-project">← Back: The Rehearsal</a>
-        <a href="booch.html" class="next-project">Next: Bangin’ Booch →</a>
+        <a href="rehearsal.html" class="prev-project"><span class="nav-way"><span class="nav-arrow" aria-hidden="true">←</span> Back</span> <span class="nav-title">The Rehearsal</span></a>
+        <a href="booch.html" class="next-project"><span class="nav-way">Next <span class="nav-arrow" aria-hidden="true">→</span></span> <span class="nav-title">Bangin’ Booch</span> <span class="nav-arrow" aria-hidden="true">→</span></a>
       </div>
     </main>
     <script src="portfolio-closing.js?v=20261231b"></script>
