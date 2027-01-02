@@ -331,9 +331,27 @@ function makeVideo(src, poster, alt) {
   return v;
 }
 
+/* iPhones only let a video play with sound if the page touched that very video during a tap. The viewer opens a moment
+   after the tap (it waits for the zoom), so each clip with sound gets its player here, inside the tap, and keeps it. */
+const soundPlayers = new Map();
+function readySound(data) {
+  data.forEach((d) => {
+    if (!d.sound || soundPlayers.has(d.videoSrc)) return;
+    const v = makeVideo(d.videoSrc, d.poster, d.alt);
+    v.preload = 'none';
+    v.load();                                                          // this call, during a tap, is what lifts the block
+    soundPlayers.set(d.videoSrc, v);
+  });
+}
+
+/* iPhones: count a clip's sound as playback (like a video app), so the silent switch doesn't mute it; back to normal after. */
+function soundSession(on) {
+  try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto'; } catch (e) { /* older phones */ }
+}
+
 /* Play a video slide, with sound if it has any. If the browser refuses sound, it plays silent and the next tap turns the sound on. */
 function playSlide(v, sound) {
-  if (sound) v.muted = false;
+  if (sound) { soundSession(true); v.muted = false; }
   v.soundBlocked = false;
   return v.play().catch((err) => {
     if (!sound || !err || err.name !== 'NotAllowedError') return;
@@ -375,10 +393,11 @@ async function open(clicked, shown) {
   if (!data.length) return;
   const first = data[index];
   if (shown && shown !== clicked && bigEnough(shown)) first.element = shown;   // a marquee copy: zoom out of the one clicked
+  readySound(data);                                                    // before anything that waits
   prepareOpening(first);
   opening = true;
   const dip = pressDip(first.element);
-  try { await Promise.all([decoded(first.msrc, 400), dip && dip.finished.catch(() => {})]); } finally { opening = false; }
+  try { await Promise.all([decoded(first.msrc, 400), dip && new Promise((r) => setTimeout(r, 130))]); } finally { opening = false; }
   const pswp = new PhotoSwipe({
     dataSource: data,
     index,
@@ -433,10 +452,16 @@ async function open(clicked, shown) {
     /* Video slides: a muted, looping, inline <video> sized by PhotoSwipe like a photo. */
     if (content.type === 'video') {
       e.preventDefault();
-      const v = makeVideo(d.videoSrc, d.poster, d.alt);
+      const kept = d.sound && soundPlayers.get(d.videoSrc);
+      const v = kept || makeVideo(d.videoSrc, d.poster, d.alt);
+      if (kept) {                                                        // the same player every time this clip comes up
+        v.preload = 'auto';
+        if (v.readyState) v.currentTime = 0;
+      }
       v.className = 'pswp__video';
-      v.addEventListener('click', () => { if (v.paused || v.soundBlocked) playSlide(v, d.sound); });   // the same click zooms, below
-      if (d.startAt) v.addEventListener('loadedmetadata', () => { try { v.currentTime = d.startAt % (v.duration || Infinity); } catch (err) { /* ignore */ } }, { once: true });
+      v.onclick = () => { if (v.paused || v.soundBlocked) playSlide(v, d.sound); };   // the same click zooms, below
+      if (d.startAt && v.readyState) v.currentTime = d.startAt % (v.duration || Infinity);
+      else if (d.startAt) v.addEventListener('loadedmetadata', () => { try { v.currentTime = d.startAt % (v.duration || Infinity); } catch (err) { /* ignore */ } }, { once: true });
       holdSnapshot(content, d, v);
       content.element = v;
       content.state = 'loaded';
@@ -525,15 +550,19 @@ async function open(clicked, shown) {
     }
   });
   pswp.on('contentDeactivate', ({ content }) => {
-    if (content.type === 'video' && content.element) { content.element.pause(); content.element.muted = true; }
+    if (content.type === 'video' && content.element) { content.element.pause(); content.element.muted = true; setTimeout(() => soundSession(!!(pswp.currSlide && pswp.currSlide.data.sound && !pswp.isDestroying)), 0); }
     if (content.type === 'multi' && content.layers) { clearInterval(content.sync); content.layers.forEach((x) => x.pause && x.pause()); }
   });
-  pswp.on('close', () => { const c = pswp.currSlide && pswp.currSlide.content; if (c && c.type === 'video' && c.element) c.element.muted = true; });   // no sound while it zooms back
+  pswp.on('close', () => { const c = pswp.currSlide && pswp.currSlide.content; if (c && c.type === 'video' && c.element) { c.element.muted = true; if (c.data.sound) soundSession(false); } });   // no sound while it zooms back
   pswp.on('contentDestroy', ({ content }) => {
     clearInterval(content.sync);
     const vids = content.type === 'video' && content.element ? [content.element]
       : content.type === 'multi' && content.layers ? content.layers.filter((x) => x.tagName === 'VIDEO') : [];
-    vids.forEach((v) => { v.pause(); v.removeAttribute('src'); v.load(); });
+    vids.forEach((v) => {
+      v.pause();
+      if (content.data.sound && soundPlayers.get(content.data.videoSrc) === v) return;   // kept for the next time
+      v.removeAttribute('src'); v.load();
+    });
   });
   pswp.init();
 
